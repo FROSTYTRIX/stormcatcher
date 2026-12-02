@@ -16,6 +16,8 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> STORM_WISP_SHOOT = register("entity.storm_wisp.shoot");
     public static final DeferredHolder<SoundEvent, SoundEvent> STORM_COLLECTOR_CHARGE = register("block.storm_collector.charge");
     public static final DeferredHolder<SoundEvent, SoundEvent> LIGHTNING_ARC = register("item.stormcaller_hammer.arc");
+    /** Metal gear crackling just before lightning finds its wearer. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> METAL_CRACKLE = register("entity.player.metal_crackle");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(Stormcatcher.id(name)));

@@ -1,0 +1,27 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "hidden": false,
+    "title": {
+      "translate": "advancements.stormcatcher.storm_caller.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.storm_caller.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:storm_kite"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ]
+}

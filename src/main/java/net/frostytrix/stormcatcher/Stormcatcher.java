@@ -41,6 +41,7 @@ import net.frostytrix.stormcatcher.registry.ModVillagers;
 import net.frostytrix.stormcatcher.util.ChargeLeakage;
 import net.frostytrix.stormcatcher.weather.AshStorms;
 import net.frostytrix.stormcatcher.weather.CloudJump;
+import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
 import net.frostytrix.stormcatcher.weather.CloudWhales;
 import net.frostytrix.stormcatcher.weather.DryStatic;
 import net.frostytrix.stormcatcher.weather.RiptideDash;
@@ -102,6 +103,7 @@ public final class Stormcatcher {
         NeoForge.EVENT_BUS.addListener(VillagerEvents::onVillagerTrades);
         NeoForge.EVENT_BUS.addListener(VillagerEvents::onWandererTrades);
         NeoForge.EVENT_BUS.addListener(StormTicker::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(ConductiveStrikes::onTagsUpdated);
         NeoForge.EVENT_BUS.addListener(StormcatcherCommand::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(CloudJump::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CloudJump::onRightClickItem);

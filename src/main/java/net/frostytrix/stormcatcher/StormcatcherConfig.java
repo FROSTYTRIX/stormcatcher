@@ -20,6 +20,8 @@ public final class StormcatcherConfig {
 
     public static final ModConfigSpec.IntValue KITE_STRIKE_CHANCE;
     public static final ModConfigSpec.IntValue KITE_CHARGE_PER_STRIKE;
+    public static final ModConfigSpec.BooleanValue KITE_SEEDS_STORMS;
+    public static final ModConfigSpec.IntValue KITE_SEED_SECONDS;
 
     public static final ModConfigSpec.IntValue FULGURITE_RADIUS;
     public static final ModConfigSpec.DoubleValue FULGURITE_CHANCE;
@@ -35,6 +37,8 @@ public final class StormcatcherConfig {
 
     public static final ModConfigSpec.DoubleValue STATIC_OVERLOAD_DAMAGE;
 
+    public static final ModConfigSpec.DoubleValue THUNDERSTORM_CHANCE;
+    public static final ModConfigSpec.DoubleValue CLEAR_WEATHER_SCALE;
     public static final ModConfigSpec.BooleanValue CONDUCTIVE_TARGETING;
     public static final ModConfigSpec.IntValue CONDUCTIVE_STRIKE_CHANCE;
     public static final ModConfigSpec.DoubleValue BALL_LIGHTNING_CHANCE;
@@ -129,8 +133,8 @@ public final class StormcatcherConfig {
                 .comment("Strikes burn branching Lichtenberg figures into grass. The marks heal back into grass over a few minutes.")
                 .define("scorchMarks", true);
         CHAR_TREES = builder
-                .comment("Lightning chars the trunk of the tree it hits into Thunderstruck Logs. Note: log-built walls and roofs count",
-                        "as trunks; lightning rods keep strikes off them.")
+                .comment("Lightning chars the trunk of the tree it hits into Thunderstruck Logs. Only trees with natural leaves near",
+                        "the strike burn, so log-built walls and roofs are spared.")
                 .define("charTrees", true);
         DRY_STATIC = builder
                 .comment("Sprinting over wool or carpet in dry weather, in metal boots enchanted with Conductivity, builds static;",
@@ -145,6 +149,13 @@ public final class StormcatcherConfig {
         KITE_CHARGE_PER_STRIKE = builder
                 .comment("Charge that runs down the string each time the kite is struck.")
                 .defineInRange("kiteChargePerStrike", 3, 1, 64);
+        KITE_SEEDS_STORMS = builder
+                .comment("A kite flown in plain rain draws the thunder in: the rain turns into a thunderstorm after kiteSeedSeconds,",
+                        "unless every kite comes down first. Once per rain.")
+                .define("kiteSeedsStorms", true);
+        KITE_SEED_SECONDS = builder
+                .comment("Seconds a kite has to fly in the rain before the storm it calls breaks.")
+                .defineInRange("kiteSeedSeconds", 60, 5, 3600);
         builder.pop();
 
         builder.comment("Stormcaller Hammer").push("stormcaller_hammer");
@@ -175,18 +186,27 @@ public final class StormcatcherConfig {
         builder.pop();
 
         builder.comment("Storm fronts").push("storm_front");
+        THUNDERSTORM_CHANCE = builder
+                .comment("Chance that a rain comes as a thunderstorm. Vanilla's own timers only make one now and then (one storm",
+                        "every 17 in-game days on average); at 0.5 one rain in two brings thunder, about three times as many storms.",
+                        "0 leaves vanilla's weather alone.")
+                .defineInRange("thunderstormChance", 0.5, 0.0, 1.0);
+        CLEAR_WEATHER_SCALE = builder
+                .comment("How long clear spells last, as a fraction of vanilla's. Lower values bring rain, and storms, more often.")
+                .defineInRange("clearWeatherScale", 1.0, 0.1, 1.0);
         CONDUCTIVE_TARGETING = builder
                 .comment("During thunderstorms, players in the open wearing or holding #stormcatcher:conductive_gear draw lightning.")
                 .define("conductiveTargeting", true);
         CONDUCTIVE_STRIKE_CHANCE = builder
                 .comment("Each piece of conductive gear gives a 1 in N chance per tick of being struck (scaled by the storm's tier,",
-                        "doubled above y = 100).")
+                        "doubled above y = 100; never on Peaceful, half as often on Easy, half again as often on Hard).")
                 .defineInRange("conductiveStrikeChance", 6000, 100, 1000000);
         BALL_LIGHTNING_CHANCE = builder
                 .comment("Chance that a natural strike during a Supercell or Tempest leaves a Ball Lightning behind.")
                 .defineInRange("ballLightningChance", 0.08, 0.0, 1.0);
         HAIL = builder
-                .comment("Supercells and Tempests hail around players. Helmets, roofs and trees keep it off.")
+                .comment("Supercells and Tempests hail around players. Helmets, roofs and trees keep it off. It stings for half a",
+                        "heart on Normal (a quarter on Easy, more on Hard, none on Peaceful).")
                 .define("hail", true);
         HAIL_PER_SECOND = builder
                 .comment("Hailstones falling per second around each player in a Supercell (twice as many in a Tempest).")

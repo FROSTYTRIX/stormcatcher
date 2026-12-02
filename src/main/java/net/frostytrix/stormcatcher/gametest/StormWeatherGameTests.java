@@ -1,0 +1,139 @@
+package net.frostytrix.stormcatcher.gametest;
+
+import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
+import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
+
+import net.frostytrix.stormcatcher.Stormcatcher;
+import net.frostytrix.stormcatcher.entity.StormKite;
+import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
+import net.frostytrix.stormcatcher.weather.Hazards;
+import net.frostytrix.stormcatcher.weather.StormSchedule;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Storms that come more often, kites that call them, metal that crackles before lightning finds it, difficulty. */
+@GameTestHolder(Stormcatcher.MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class StormWeatherGameTests {
+    private StormWeatherGameTests() {
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void clearSpellsCanEndInThunder(GameTestHelper helper) {
+        StormSchedule.Plan storm = StormSchedule.plan(100_000, 0.3, 0.5, 0.5);
+        helper.assertTrue(storm.clearTicks() == 50_000, "Clear spells shrink by the configured scale");
+        helper.assertTrue(storm.thunderstorm(), "A roll under the chance makes the next rain a thunderstorm");
+        StormSchedule.Plan rain = StormSchedule.plan(100_000, 0.7, 1.0, 0.5);
+        helper.assertTrue(rain.clearTicks() == 100_000 && !rain.thunderstorm(), "...and a roll over it leaves plain rain");
+        helper.assertFalse(StormSchedule.plan(100_000, 0.0, 1.0, 0.0).thunderstorm(), "A chance of 0 leaves vanilla's weather alone");
+        helper.assertTrue(StormSchedule.plan(1, 0.5, 0.1, 0.5).clearTicks() == 1, "A clear spell never drops to nothing");
+        helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void stormHazardsScaleWithDifficulty(GameTestHelper helper) {
+        helper.assertTrue(Hazards.scale(Difficulty.PEACEFUL) == 0.0F, "Peaceful: no lightning seeks you, hail doesn't hurt");
+        helper.assertTrue(Hazards.scale(Difficulty.EASY) < Hazards.scale(Difficulty.NORMAL), "Easy is gentler");
+        helper.assertTrue(Hazards.scale(Difficulty.NORMAL) == 1.0F, "Normal plays as configured");
+        helper.assertTrue(Hazards.scale(Difficulty.HARD) > 1.0F, "Hard is harsher");
+        helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void otherModsMetalCountsAsConductive(GameTestHelper helper) {
+        helper.assertTrue(ConductiveStrikes.mendedWithIngot(Items.IRON_SWORD), "Iron gear is mended with an ingot");
+        helper.assertTrue(ConductiveStrikes.mendedWithIngot(Items.GOLDEN_HELMET), "...so is gold");
+        helper.assertFalse(ConductiveStrikes.mendedWithIngot(Items.DIAMOND_CHESTPLATE), "Diamond is not an ingot");
+        helper.assertFalse(ConductiveStrikes.mendedWithIngot(Items.LEATHER_BOOTS), "Neither is leather");
+        helper.assertTrue(ConductiveStrikes.mendedWithIngot(Items.NETHERITE_SWORD), "Netherite is mended with an ingot...");
+        helper.assertFalse(ConductiveStrikes.isMetal(new ItemStack(Items.NETHERITE_SWORD)),
+                "...but vanilla gear only counts through the tag, and netherite isn't in it");
+        helper.assertTrue(ConductiveStrikes.isMetal(new ItemStack(Items.IRON_SWORD)), "Tagged gear is metal");
+        helper.succeed();
+    }
+
+    /**
+     * Own batch: it changes the global weather. Sky access lifts the barrier ceiling so the rain reaches the player.
+     * Without a helmet, the strike announces itself, follows its target, and fizzles if they are out of the rain.
+     */
+    @GameTest(template = PLATFORM, batch = "metal_crackle", skyAccess = true)
+    public static void metalCracklesBeforeLightningFindsItsWearer(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        try {
+            Vec3 start = helper.absoluteVec(Vec3.atBottomCenterOf(CENTER).add(0.0, 1.0, 0.0));
+            player.moveTo(start.x, start.y, start.z);
+            helper.assertTrue(ConductiveStrikes.scheduleSeekingStrike(level, player), "The metal starts to crackle");
+            helper.assertFalse(ConductiveStrikes.scheduleSeekingStrike(level, player), "One strike at a time");
+            for (int tick = 0; tick < ConductiveStrikes.TELL_TICKS; tick++) {
+                ConductiveStrikes.tickPending(level);
+            }
+            AABB around = player.getBoundingBox().inflate(2.0);
+            helper.assertTrue(ConductiveStrikes.pendingStrikes(level) == 0 && level.getEntitiesOfClass(LightningBolt.class, around).isEmpty(),
+                    "Out of the rain, the strike fizzles");
+
+            level.setWeatherParameters(0, 6000, true, true);
+            level.setRainLevel(1.0F);
+            level.setThunderLevel(1.0F);
+            helper.assertTrue(ConductiveStrikes.scheduleSeekingStrike(level, player), "In the storm the metal crackles again");
+            player.moveTo(start.x + 2.0, start.y, start.z);
+            for (int tick = 0; tick < ConductiveStrikes.TELL_TICKS; tick++) {
+                ConductiveStrikes.tickPending(level);
+            }
+            AABB moved = new AABB(player.blockPosition()).inflate(0.5);
+            helper.assertTrue(!level.getEntitiesOfClass(LightningBolt.class, moved).isEmpty(), "...and the bolt finds the player where they went");
+            helper.succeed();
+        } finally {
+            level.setWeatherParameters(6000, 0, false, false);
+            level.setRainLevel(0.0F);
+            level.setThunderLevel(0.0F);
+        }
+    }
+
+    /** Own batch: it turns the weather cycle on and changes the global weather. */
+    @GameTest(template = PLATFORM, batch = "kite_storm", timeoutTicks = 200)
+    public static void kiteCallsTheThunderIn(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        ServerLevelData weather = level.getServer().getWorldData().overworldData();
+        GameRules.BooleanValue cycle = level.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE);
+        boolean wasCycling = cycle.get();
+        cycle.set(true, level.getServer());
+        level.setWeatherParameters(0, 6000, true, false);
+        level.setRainLevel(1.0F);
+        StormKite kite = new StormKite(level, helper.makeMockPlayer(GameType.SURVIVAL));
+        Runnable restore = () -> {
+            level.setWeatherParameters(6000, 0, false, false);
+            level.setRainLevel(0.0F);
+            cycle.set(wasCycling, level.getServer());
+        };
+        helper.startSequence()
+                .thenExecuteFor(5, () -> StormSchedule.kiteFlying(level, kite))
+                .thenExecute(() -> {
+                    if (!StormSchedule.isSeeding(level) || weather.getThunderTime() > StormSchedule.seedTicks()
+                            || weather.getRainTime() <= weather.getThunderTime()) {
+                        restore.run();
+                        helper.fail("A kite in the rain should call the thunder in within a minute, and the rain should hold until then");
+                    }
+                })
+                .thenIdle(StormSchedule.KITE_GRACE_TICKS + 2)
+                .thenExecute(() -> {
+                    boolean cancelled = !StormSchedule.isSeeding(level) && weather.getThunderTime() > StormSchedule.seedTicks();
+                    restore.run();
+                    helper.assertTrue(cancelled, "With the kite down, the thunder goes back to its own time");
+                })
+                .thenSucceed();
+    }
+}

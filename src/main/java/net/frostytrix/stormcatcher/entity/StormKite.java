@@ -10,8 +10,11 @@ import net.frostytrix.stormcatcher.registry.ModEntities;
 import net.frostytrix.stormcatcher.registry.ModSounds;
 import net.frostytrix.stormcatcher.util.StormArcs;
 import net.frostytrix.stormcatcher.util.StormCharge;
+import net.frostytrix.stormcatcher.weather.Foreshadowing;
 import net.frostytrix.stormcatcher.weather.StormFront;
+import net.frostytrix.stormcatcher.weather.StormSchedule;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -33,8 +36,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * A kite flying on a string from its owner's hand. In a thunderstorm it draws real lightning onto itself; the charge
- * runs down the string into the owner's Leyden Jars, then a held Stormcaller Hammer, and otherwise into the owner.
+ * A kite flying on a string from its owner's hand. In plain rain it draws the thunder in ({@link StormSchedule}). In a
+ * thunderstorm it draws real lightning onto itself; the charge runs down the string into the owner's Leyden Jars, then
+ * a held Stormcaller Hammer, and otherwise into the owner.
  * Not saved: a kite only exists while someone is flying it.
  */
 public class StormKite extends Entity {
@@ -114,7 +118,21 @@ public class StormKite extends Entity {
         this.setPos(next);
         this.setYRot(player.getYRot());
 
-        if (this.level() instanceof ServerLevel serverLevel && serverLevel.isThundering() && serverLevel.isRainingAt(this.blockPosition())
+        if (this.level().isClientSide) {
+            // The string hums and the kite crackles as a storm draws near (one it may be calling in itself).
+            if (this.level().isRaining() && !this.level().isThundering() && Foreshadowing.clientTicksUntilStorm() > 0
+                    && this.random.nextInt(4) == 0) {
+                this.level().addParticle(ParticleTypes.ELECTRIC_SPARK, this.getX() + this.random.nextGaussian() * 0.3,
+                        this.getY() + this.random.nextGaussian() * 0.3, this.getZ() + this.random.nextGaussian() * 0.3, 0.0, 0.0, 0.0);
+            }
+            return;
+        }
+        ServerLevel serverLevel = (ServerLevel) this.level();
+        boolean inRain = serverLevel.isRainingAt(this.blockPosition());
+        if (inRain && !serverLevel.isThundering()) {
+            StormSchedule.kiteFlying(serverLevel, this);
+        }
+        if (inRain && serverLevel.isThundering()
                 && this.random.nextInt(StormFront.tier(serverLevel).scaledChance(StormcatcherConfig.KITE_STRIKE_CHANCE.get())) == 0) {
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel);
             if (bolt != null) {

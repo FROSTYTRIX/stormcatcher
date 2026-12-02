@@ -3,6 +3,7 @@ package net.frostytrix.stormcatcher.entity;
 import net.frostytrix.stormcatcher.registry.ModDamageTypes;
 import net.frostytrix.stormcatcher.registry.ModEntities;
 import net.frostytrix.stormcatcher.registry.ModItems;
+import net.frostytrix.stormcatcher.weather.Hazards;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -77,8 +78,15 @@ public class Hailstone extends ThrowableItemProjectile {
         }
     }
 
-    /** Hurts {@code target}, unless this is storm hail and a helmet takes the blow. Returns true if it was hurt. */
+    /**
+     * Hurts {@code target}, unless this is storm hail and a helmet takes the blow. Storm hail hits as hard as the
+     * difficulty says ({@link Hazards}): not at all on Peaceful. Returns true if it was hurt.
+     */
     public boolean pelt(LivingEntity target) {
+        float damage = isStormHail() ? DAMAGE * Hazards.scale(this.level()) : DAMAGE;
+        if (damage <= 0.0F) {
+            return false;
+        }
         ItemStack helmet = target.getItemBySlot(EquipmentSlot.HEAD);
         if (isStormHail() && !helmet.isEmpty()) {
             if (helmet.isDamageableItem()) {
@@ -87,7 +95,7 @@ public class Hailstone extends ThrowableItemProjectile {
             this.level().playSound(null, target.getX(), target.getEyeY(), target.getZ(), SoundEvents.GLASS_HIT, SoundSource.WEATHER, 0.6F, 1.8F);
             return false;
         }
-        return target.hurt(ModDamageTypes.hail(this.level(), this, this.getOwner()), DAMAGE);
+        return target.hurt(ModDamageTypes.hail(this.level(), this, this.getOwner()), damage);
     }
 
     @Override

@@ -30,6 +30,12 @@ public final class ModTags {
     /** Worn, each of these resists Static Charge and offsets one piece of metal gear (leather armour by default). */
     public static final TagKey<Item> INSULATING_GEAR = TagKey.create(Registries.ITEM, Stormcatcher.id("insulating_gear"));
 
+    /**
+     * Gear from other mods that lightning should leave alone even though it is mended with an ingot (other mods' metal
+     * otherwise counts as conductive; see {@code ConductiveStrikes#isMetal}).
+     */
+    public static final TagKey<Item> NON_CONDUCTIVE_GEAR = TagKey.create(Registries.ITEM, Stormcatcher.id("non_conductive_gear"));
+
     /** A roof of these shields everything beneath from lightning and static: a Faraday cage (every copper grate). */
     public static final TagKey<Block> FARADAY_MESH = TagKey.create(Registries.BLOCK, Stormcatcher.id("faraday_mesh"));
 

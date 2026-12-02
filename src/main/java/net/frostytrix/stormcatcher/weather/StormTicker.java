@@ -19,8 +19,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
- * Drives storm fronts from the overworld tick: rumbles of distant thunder before a storm, then the tier rolled as it
- * begins, and during it the tier's extra lightning (more still on mountain peaks) and its hail. It also turns the wind.
+ * Drives storm fronts from the overworld tick: when storms come ({@link StormSchedule}), rumbles of distant thunder
+ * before a storm, then the tier rolled as it begins, and during it the tier's extra lightning (more still on mountain
+ * peaks) and its hail. It also turns the wind.
  */
 public final class StormTicker {
     private static final int EXTRA_STRIKE_RANGE = 32;
@@ -34,6 +35,7 @@ public final class StormTicker {
         if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) {
             return;
         }
+        StormSchedule.tick(level);
         ConductiveStrikes.tickPending(level);
         Wind.get(level.getServer()).tick(level);
         StormFront front = StormFront.get(level.getServer());

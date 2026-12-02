@@ -3,7 +3,7 @@ package net.frostytrix.stormcatcher.recipe;
 import net.frostytrix.stormcatcher.registry.ModDataComponents;
 import net.frostytrix.stormcatcher.registry.ModItems;
 import net.frostytrix.stormcatcher.registry.ModRecipes;
-import net.frostytrix.stormcatcher.registry.ModTags;
+import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
@@ -49,7 +49,7 @@ public class GalvanizingRecipe extends CustomRecipe {
             }
             if (stack.is(ModItems.GALVANIZED_IRON_INGOT.get())) {
                 ingots++;
-            } else if (stack.is(ModTags.CONDUCTIVE_GEAR) && !stack.has(ModDataComponents.GALVANIZED.get()) && gear.isEmpty()) {
+            } else if (ConductiveStrikes.isMetal(stack) && !stack.has(ModDataComponents.GALVANIZED.get()) && gear.isEmpty()) {
                 gear = stack;
             } else {
                 return ItemStack.EMPTY;

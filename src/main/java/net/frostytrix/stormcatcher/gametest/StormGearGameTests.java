@@ -67,6 +67,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -299,13 +300,29 @@ public final class StormGearGameTests {
         for (int y = 2; y <= 4; y++) {
             helper.setBlock(new BlockPos(2, y, 2), Blocks.BIRCH_LOG);
         }
-        helper.assertTrue(LightningCharring.charAround(level, helper.absolutePos(new BlockPos(2, 4, 2))) == 3, "The whole trunk chars");
+        helper.assertTrue(LightningCharring.charAround(level, helper.absolutePos(new BlockPos(2, 4, 2))) == 0,
+                "A bare column of logs is a building, not a tree");
+        helper.setBlock(new BlockPos(2, 5, 2), Blocks.BIRCH_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 1));
+        helper.assertTrue(LightningCharring.charAround(level, helper.absolutePos(new BlockPos(2, 5, 2))) == 3, "The whole trunk chars");
         helper.assertBlockPresent(ModBlocks.THUNDERSTRUCK_LOG.get(), new BlockPos(2, 2, 2));
         BlockState log = helper.getBlockState(new BlockPos(2, 3, 2));
         BlockState stripped = WoodEvents.stripped(log);
         helper.assertTrue(stripped != null && stripped.is(ModBlocks.STRIPPED_THUNDERSTRUCK_LOG.get())
                 && stripped.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y, "Axes strip Thunderstruck logs");
         helper.assertTrue(ModBlocks.THUNDERSTRUCK_PLANKS.get().defaultBlockState().is(BlockTags.PLANKS), "Thunderstruck planks are planks");
+        helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void lightningSparesLogCabins(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        for (int y = 2; y <= 4; y++) {
+            helper.setBlock(new BlockPos(2, y, 2), Blocks.OAK_LOG);
+        }
+        // A player's hedge on the roof: placed leaves are persistent.
+        helper.setBlock(new BlockPos(2, 5, 2), Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+        helper.assertTrue(LightningCharring.charAround(level, helper.absolutePos(new BlockPos(2, 5, 2))) == 0, "Builds never char");
+        helper.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(2, 2, 2));
         helper.succeed();
     }
 

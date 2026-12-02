@@ -75,7 +75,7 @@ public final class DryStatic {
     /** Metal boots (from {@code #stormcatcher:conductive_gear}) enchanted with Conductivity. */
     public static boolean picksUpStatic(Player player) {
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
-        return boots.is(ModTags.CONDUCTIVE_GEAR) && ModEnchantments.level(boots, ModEnchantments.CONDUCTIVITY) > 0;
+        return ConductiveStrikes.isMetal(boots) && ModEnchantments.level(boots, ModEnchantments.CONDUCTIVITY) > 0;
     }
 
     private static boolean builds(ServerLevel level, Player player) {
