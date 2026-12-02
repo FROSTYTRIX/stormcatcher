@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:breeze_rod"
+    },
+    {
+      "item": "stormcatcher:bottled_lightning"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "stormcatcher:thunder_charge"
+  }
+}

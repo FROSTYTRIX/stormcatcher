@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.tools.name",
+  "icon": "stormcatcher:stormglass_spyglass",
+  "category": "stormcatcher:gear",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:stormglass_spyglass",
+      "text": "stormcatcher.almanac.entry.tools.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.tools.page2"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "stormcatcher:arc_smelting",
+  "ingredient": {
+    "item": "stormcatcher:scorched_sand"
+  },
+  "result": {
+    "id": "stormcatcher:fulgurite",
+    "count": 1
+  },
+  "sparks": 4
+}

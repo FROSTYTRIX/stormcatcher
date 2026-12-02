@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "E": {
+      "item": "stormcatcher:static_essence"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "CEC",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:electro_fishing_snare"
+  }
+}

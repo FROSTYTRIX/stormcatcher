@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "stormcatcher:block/tempest_engine_side",
+    "top": "stormcatcher:block/tempest_engine_top",
+    "bottom": "stormcatcher:block/tempest_engine_bottom"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "stormcatcher:lightning_transmutation",
+  "ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:bottled_lightning"
+  },
+  "chance": 0.5,
+  "natural_only": true
+}

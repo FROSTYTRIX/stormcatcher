@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "L": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "pattern": [
+    "C C",
+    "CLC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:tesla_receiver"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "tools",
+  "ingredients": [
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "stormcatcher:storm_barometer"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:storm_chart"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "P P",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:grounding_boots"
+  }
+}

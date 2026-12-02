@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "stormcatcher:glassed_sandstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:glassed_sandstone_stairs"
+  }
+}

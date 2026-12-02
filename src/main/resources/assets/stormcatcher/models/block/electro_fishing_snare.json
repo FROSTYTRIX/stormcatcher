@@ -1,0 +1,244 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "stormcatcher:block/electro_fishing_snare",
+    "cage": "stormcatcher:block/electro_fishing_snare",
+    "base": "stormcatcher:block/tesla_coil_base",
+    "core": "stormcatcher:block/tesla_coil_head"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "down": {
+          "texture": "#base",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "core",
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core"
+        },
+        "south": {
+          "texture": "#core"
+        },
+        "west": {
+          "texture": "#core"
+        },
+        "east": {
+          "texture": "#core"
+        },
+        "up": {
+          "texture": "#core"
+        },
+        "down": {
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "cage_north",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        10,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        },
+        "south": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        }
+      }
+    },
+    {
+      "name": "cage_south",
+      "from": [
+        3,
+        2,
+        13
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        },
+        "south": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        }
+      }
+    },
+    {
+      "name": "cage_west",
+      "from": [
+        3,
+        2,
+        3
+      ],
+      "to": [
+        3,
+        10,
+        13
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        },
+        "east": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        }
+      }
+    },
+    {
+      "name": "cage_east",
+      "from": [
+        13,
+        2,
+        3
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        },
+        "east": {
+          "uv": [
+            3,
+            6,
+            13,
+            14
+          ],
+          "texture": "#cage"
+        }
+      }
+    },
+    {
+      "name": "cage_top",
+      "from": [
+        3,
+        10,
+        3
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#cage"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#cage"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_boots"
+    },
+    {
+      "item": "stormcatcher:magnetite"
+    },
+    {
+      "item": "stormcatcher:magnetite"
+    },
+    {
+      "item": "stormcatcher:magnetite"
+    },
+    {
+      "item": "stormcatcher:magnetite"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:magnet_boots"
+  }
+}

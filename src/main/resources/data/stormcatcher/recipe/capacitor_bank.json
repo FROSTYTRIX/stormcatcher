@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "J": {
+      "item": "stormcatcher:leyden_jar"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "pattern": [
+    "CJC",
+    "CRC",
+    "CJC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:capacitor_bank"
+  }
+}

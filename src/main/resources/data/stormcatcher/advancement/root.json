@@ -1,0 +1,65 @@
+{
+  "criteria": {
+    "has_fulgurite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:fulgurite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fulgurite_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:fulgurite_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/smooth_basalt.png",
+    "description": {
+      "translate": "advancements.stormcatcher.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:fulgurite_shard"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.stormcatcher.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_fulgurite",
+      "has_fulgurite_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stormcatcher:storm_collector",
+      "stormcatcher:storm_barometer",
+      "stormcatcher:polished_fulgurite",
+      "stormcatcher:fulgurite_shard_from_polished_fulgurite",
+      "stormcatcher:grounding_rod",
+      "stormcatcher:lightning_detector",
+      "stormcatcher:fulgurite_bricks",
+      "stormcatcher:chiseled_fulgurite",
+      "stormcatcher:fulgurite_glass",
+      "stormcatcher:fulgurite_glass_pane",
+      "stormcatcher:polished_fulgurite_stairs",
+      "stormcatcher:polished_fulgurite_slab",
+      "stormcatcher:polished_fulgurite_wall",
+      "stormcatcher:fulgurite_brick_stairs",
+      "stormcatcher:fulgurite_brick_slab",
+      "stormcatcher:fulgurite_brick_wall"
+    ]
+  }
+}

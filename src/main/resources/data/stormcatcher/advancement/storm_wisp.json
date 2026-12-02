@@ -1,0 +1,30 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "killed_storm_wisp": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": { "type": "stormcatcher:storm_wisp" }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": { "translate": "advancements.stormcatcher.storm_wisp.description" },
+    "icon": { "count": 1, "id": "stormcatcher:static_essence" },
+    "title": { "translate": "advancements.stormcatcher.storm_wisp.title" }
+  },
+  "requirements": [
+    [ "killed_storm_wisp" ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stormcatcher:stormcaller_hammer"
+    ]
+  }
+}

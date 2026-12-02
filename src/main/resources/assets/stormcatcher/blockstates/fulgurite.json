@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": [
+      { "model": "stormcatcher:block/fulgurite" },
+      { "model": "stormcatcher:block/fulgurite", "y": 90 },
+      { "model": "stormcatcher:block/fulgurite", "y": 180 },
+      { "model": "stormcatcher:block/fulgurite", "y": 270 }
+    ]
+  }
+}

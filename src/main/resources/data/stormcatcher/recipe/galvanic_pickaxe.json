@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "E": {
+      "item": "stormcatcher:static_essence"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "CEC",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:galvanic_pickaxe"
+  }
+}

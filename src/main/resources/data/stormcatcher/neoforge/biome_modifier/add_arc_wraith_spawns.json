@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#stormcatcher:spawns_storm_wisps",
+  "spawners": {
+    "type": "stormcatcher:arc_wraith",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

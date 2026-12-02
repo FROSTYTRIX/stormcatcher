@@ -1,0 +1,17 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "has_bottled_lightning": {
+      "conditions": { "items": [ { "items": "stormcatcher:bottled_lightning" } ] },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": { "translate": "advancements.stormcatcher.bottled_lightning.description" },
+    "icon": { "count": 1, "id": "stormcatcher:bottled_lightning" },
+    "title": { "translate": "advancements.stormcatcher.bottled_lightning.title" }
+  },
+  "requirements": [
+    [ "has_bottled_lightning" ]
+  ]
+}

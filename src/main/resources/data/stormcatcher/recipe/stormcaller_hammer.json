@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": { "item": "stormcatcher:bottled_lightning" },
+    "E": { "item": "stormcatcher:static_essence" },
+    "P": { "item": "stormcatcher:polished_fulgurite" },
+    "R": { "item": "minecraft:lightning_rod" }
+  },
+  "pattern": [
+    "PBP",
+    "PEP",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:stormcaller_hammer"
+  }
+}

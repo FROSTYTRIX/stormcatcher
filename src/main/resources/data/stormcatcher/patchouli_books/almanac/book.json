@@ -1,0 +1,10 @@
+{
+  "name": "stormcatcher.almanac.name",
+  "landing_text": "stormcatcher.almanac.landing",
+  "version": 1,
+  "i18n": true,
+  "use_resource_pack": true,
+  "model": "patchouli:book_blue",
+  "creative_tab": "stormcatcher:stormcatcher",
+  "show_progress": false
+}

@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.fulgurite.name",
+  "icon": "stormcatcher:fulgurite",
+  "category": "stormcatcher:basics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:fulgurite",
+      "text": "stormcatcher.almanac.entry.fulgurite.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.fulgurite.page2"
+    }
+  ]
+}

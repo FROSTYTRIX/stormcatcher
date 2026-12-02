@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "stormcatcher:block/rain_condenser"
+    },
+    "level=1": {
+      "model": "stormcatcher:block/rain_condenser_level1"
+    },
+    "level=2": {
+      "model": "stormcatcher:block/rain_condenser_level2"
+    },
+    "level=3": {
+      "model": "stormcatcher:block/rain_condenser_level3"
+    }
+  }
+}

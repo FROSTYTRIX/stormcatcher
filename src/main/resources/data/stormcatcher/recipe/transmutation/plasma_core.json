@@ -1,0 +1,12 @@
+{
+  "type": "stormcatcher:lightning_transmutation",
+  "ingredient": {
+    "item": "stormcatcher:ball_lightning_jar"
+  },
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:plasma_core"
+  },
+  "natural_only": true,
+  "min_tier": "supercell"
+}

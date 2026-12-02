@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.bolt_beacons.name",
+  "icon": "stormcatcher:bolt_beacon",
+  "category": "stormcatcher:machines",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:bolt_beacon",
+      "text": "stormcatcher.almanac.entry.bolt_beacons.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.bolt_beacons.page2"
+    }
+  ]
+}

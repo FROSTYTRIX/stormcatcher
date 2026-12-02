@@ -1,0 +1,7 @@
+{
+  "parent": "stormcatcher:block/farmland_flipped_template",
+  "textures": {
+    "dirt": "minecraft:block/dirt",
+    "top": "stormcatcher:block/storm_tilled_soil_low_moist"
+  }
+}

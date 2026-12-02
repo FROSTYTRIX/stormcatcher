@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": { "item": "stormcatcher:fulgurite_shard" },
+    "G": { "item": "minecraft:glass" },
+    "R": { "item": "minecraft:redstone" },
+    "W": { "tag": "minecraft:wooden_slabs" }
+  },
+  "pattern": [
+    "GGG",
+    "FRF",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:storm_barometer"
+  }
+}

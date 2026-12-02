@@ -1,0 +1,8 @@
+{
+  "asset_id": "stormcatcher:storm",
+  "decal": false,
+  "description": {
+    "translate": "trim_pattern.stormcatcher.storm"
+  },
+  "template_item": "stormcatcher:storm_armor_trim_smithing_template"
+}

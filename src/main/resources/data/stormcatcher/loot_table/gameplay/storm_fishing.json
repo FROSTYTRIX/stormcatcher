@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:fulgurite_shard",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:static_essence",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:charged_copper_ingot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:bottled_lightning",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "stormcatcher:gameplay/storm_fishing"
+}

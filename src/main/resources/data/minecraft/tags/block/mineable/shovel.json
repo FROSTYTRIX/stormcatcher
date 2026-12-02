@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "stormcatcher:scorched_grass",
+    "stormcatcher:storm_tilled_soil",
+    "stormcatcher:scorched_sand"
+  ]
+}

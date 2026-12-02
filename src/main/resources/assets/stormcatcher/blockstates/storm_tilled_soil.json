@@ -1,0 +1,516 @@
+{
+  "variants": {
+    "moisture=0,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=0,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=0,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=0,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=0,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=0,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=0,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=0,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=1,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=2,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=3,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=4,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=5,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=6,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=1": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_moist_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=2": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_low_moist_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=3": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_moist_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=4": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_moist_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=5": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_half_moist_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=6": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_moist_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=7": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_moist_flipped"
+      }
+    ],
+    "moisture=7,nitrogen=8": [
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_moist"
+      },
+      {
+        "model": "stormcatcher:block/storm_tilled_soil_moist_flipped"
+      }
+    ]
+  }
+}

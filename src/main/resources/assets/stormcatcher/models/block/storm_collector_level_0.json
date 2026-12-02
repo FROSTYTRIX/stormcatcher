@@ -1,0 +1,6 @@
+{
+  "parent": "stormcatcher:block/storm_collector_template",
+  "textures": {
+    "core": "stormcatcher:block/storm_collector_core_0"
+  }
+}

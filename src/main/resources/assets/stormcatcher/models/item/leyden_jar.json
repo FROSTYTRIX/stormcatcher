@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stormcatcher:item/leyden_jar"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "stormcatcher:charge": 0.01
+      },
+      "model": "stormcatcher:item/leyden_jar_charged"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "stormcatcher:block/lightning_detector_top",
+    "side": "stormcatcher:block/lightning_detector_side",
+    "bottom": "minecraft:block/cut_copper"
+  }
+}

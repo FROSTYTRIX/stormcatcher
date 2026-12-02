@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/template_cauldron_level1",
+  "textures": {
+    "particle": "stormcatcher:block/rain_condenser_side",
+    "top": "stormcatcher:block/rain_condenser_top",
+    "bottom": "stormcatcher:block/rain_condenser_bottom",
+    "side": "stormcatcher:block/rain_condenser_side",
+    "inside": "stormcatcher:block/rain_condenser_inner",
+    "content": "minecraft:block/water_still"
+  }
+}

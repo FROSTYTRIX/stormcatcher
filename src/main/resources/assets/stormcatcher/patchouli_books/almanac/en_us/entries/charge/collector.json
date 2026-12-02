@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.collector.name",
+  "icon": "stormcatcher:storm_collector",
+  "category": "stormcatcher:charge",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:storm_collector",
+      "text": "stormcatcher.almanac.entry.collector.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.collector.page2"
+    }
+  ]
+}

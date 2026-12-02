@@ -1,0 +1,252 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "oxidation": "0"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_core_0"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "0",
+        "north": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_north_0"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "0",
+        "south": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_south_0"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "0",
+        "west": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_west_0"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "0",
+        "east": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_east_0"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "0",
+        "up": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_up_0"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "0",
+        "down": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_down_0"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "1"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_core_1"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "1",
+        "north": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_north_1"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "1",
+        "south": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_south_1"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "1",
+        "west": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_west_1"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "1",
+        "east": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_east_1"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "1",
+        "up": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_up_1"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "1",
+        "down": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_down_1"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "2"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_core_2"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "2",
+        "north": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_north_2"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "2",
+        "south": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_south_2"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "2",
+        "west": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_west_2"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "2",
+        "east": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_east_2"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "2",
+        "up": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_up_2"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "2",
+        "down": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_down_2"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "3"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_core_3"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "3",
+        "north": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_north_3"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "3",
+        "south": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_south_3"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "3",
+        "west": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_west_3"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "3",
+        "east": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_east_3"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "3",
+        "up": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_up_3"
+      }
+    },
+    {
+      "when": {
+        "oxidation": "3",
+        "down": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/copper_cable_down_3"
+      }
+    }
+  ]
+}

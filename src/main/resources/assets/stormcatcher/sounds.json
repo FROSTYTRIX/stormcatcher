@@ -1,0 +1,38 @@
+{
+  "entity.storm_wisp.ambient": {
+    "subtitle": "subtitles.stormcatcher.storm_wisp.ambient",
+    "sounds": [
+      { "name": "minecraft:entity.blaze.ambient", "type": "event", "pitch": 1.6, "volume": 0.5 }
+    ]
+  },
+  "entity.storm_wisp.hurt": {
+    "subtitle": "subtitles.stormcatcher.storm_wisp.hurt",
+    "sounds": [
+      { "name": "minecraft:entity.blaze.hurt", "type": "event", "pitch": 1.5 }
+    ]
+  },
+  "entity.storm_wisp.death": {
+    "subtitle": "subtitles.stormcatcher.storm_wisp.death",
+    "sounds": [
+      { "name": "minecraft:entity.blaze.death", "type": "event", "pitch": 1.4 }
+    ]
+  },
+  "entity.storm_wisp.shoot": {
+    "subtitle": "subtitles.stormcatcher.storm_wisp.shoot",
+    "sounds": [
+      { "name": "minecraft:entity.breeze.shoot", "type": "event", "pitch": 1.5 }
+    ]
+  },
+  "block.storm_collector.charge": {
+    "subtitle": "subtitles.stormcatcher.storm_collector.charge",
+    "sounds": [
+      { "name": "minecraft:block.respawn_anchor.charge", "type": "event", "pitch": 1.4 }
+    ]
+  },
+  "item.stormcaller_hammer.arc": {
+    "subtitle": "subtitles.stormcatcher.stormcaller_hammer.arc",
+    "sounds": [
+      { "name": "minecraft:item.trident.thunder", "type": "event", "pitch": 2.0, "volume": 0.35 }
+    ]
+  }
+}

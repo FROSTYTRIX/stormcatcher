@@ -1,0 +1,16 @@
+{
+  "type": "stormcatcher:lightning_transmutation",
+  "ingredient": [
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:red_sand"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:fulgurite"
+  },
+  "chance": 0.4
+}

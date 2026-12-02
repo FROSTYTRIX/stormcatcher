@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "stormcatcher:block/spark_gap_base",
+    "base": "stormcatcher:block/spark_gap_base",
+    "electrode": "stormcatcher:block/spark_gap_electrode_on"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "down": {
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        7
+      ],
+      "to": [
+        6,
+        9,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electrode"
+        },
+        "south": {
+          "texture": "#electrode"
+        },
+        "west": {
+          "texture": "#electrode"
+        },
+        "east": {
+          "texture": "#electrode"
+        },
+        "up": {
+          "texture": "#electrode"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        2,
+        7
+      ],
+      "to": [
+        12,
+        9,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electrode"
+        },
+        "south": {
+          "texture": "#electrode"
+        },
+        "west": {
+          "texture": "#electrode"
+        },
+        "east": {
+          "texture": "#electrode"
+        },
+        "up": {
+          "texture": "#electrode"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        7,
+        7.5
+      ],
+      "to": [
+        7,
+        8,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electrode"
+        },
+        "south": {
+          "texture": "#electrode"
+        },
+        "up": {
+          "texture": "#electrode"
+        },
+        "down": {
+          "texture": "#electrode"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        7,
+        7.5
+      ],
+      "to": [
+        10,
+        8,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#electrode"
+        },
+        "south": {
+          "texture": "#electrode"
+        },
+        "up": {
+          "texture": "#electrode"
+        },
+        "down": {
+          "texture": "#electrode"
+        }
+      }
+    }
+  ]
+}

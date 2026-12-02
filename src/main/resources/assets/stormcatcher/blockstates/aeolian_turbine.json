@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "spinning=false": {
+      "model": "stormcatcher:block/aeolian_turbine"
+    },
+    "spinning=true": {
+      "model": "stormcatcher:block/aeolian_turbine_spinning"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "E": {
+      "item": "stormcatcher:static_essence"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    " R ",
+    "CEC",
+    "LCL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:tesla_gauntlet"
+  }
+}

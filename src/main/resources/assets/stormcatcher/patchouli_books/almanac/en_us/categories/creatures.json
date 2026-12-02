@@ -1,0 +1,6 @@
+{
+  "name": "stormcatcher.almanac.category.creatures.name",
+  "description": "stormcatcher.almanac.category.creatures.description",
+  "icon": "stormcatcher:storm_wisp_spawn_egg",
+  "sortnum": 4
+}

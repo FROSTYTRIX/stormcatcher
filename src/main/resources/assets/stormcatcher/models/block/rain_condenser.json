@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cauldron",
+  "textures": {
+    "particle": "stormcatcher:block/rain_condenser_side",
+    "top": "stormcatcher:block/rain_condenser_top",
+    "bottom": "stormcatcher:block/rain_condenser_bottom",
+    "side": "stormcatcher:block/rain_condenser_side",
+    "inside": "stormcatcher:block/rain_condenser_inner"
+  }
+}

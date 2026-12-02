@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "E": {
+      "item": "stormcatcher:static_essence"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "P": {
+      "item": "stormcatcher:polished_fulgurite"
+    }
+  },
+  "pattern": [
+    " E ",
+    "CRC",
+    "CPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:tesla_coil"
+  }
+}

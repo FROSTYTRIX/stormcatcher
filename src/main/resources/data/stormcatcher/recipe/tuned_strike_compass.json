@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "tools",
+  "ingredients": [
+    {
+      "item": "stormcatcher:strike_compass"
+    },
+    {
+      "item": "stormcatcher:fulgurite_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:strike_compass",
+    "components": {
+      "stormcatcher:compass_tuned": {},
+      "minecraft:enchantment_glint_override": true
+    }
+  }
+}

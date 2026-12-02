@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "B": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "pattern": [
+    " W ",
+    "WCW",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:aeolian_turbine"
+  }
+}

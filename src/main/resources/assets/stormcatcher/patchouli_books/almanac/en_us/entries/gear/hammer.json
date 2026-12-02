@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.hammer.name",
+  "icon": "stormcatcher:stormcaller_hammer",
+  "category": "stormcatcher:gear",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:stormcaller_hammer",
+      "text": "stormcatcher.almanac.entry.hammer.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.hammer.page2"
+    }
+  ]
+}

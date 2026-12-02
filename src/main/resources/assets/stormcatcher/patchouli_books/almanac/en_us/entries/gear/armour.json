@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.armour.name",
+  "icon": "stormcatcher:conductor_chestplate",
+  "category": "stormcatcher:gear",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:conductor_chestplate",
+      "text": "stormcatcher.almanac.entry.armour.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.armour.page2"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.tempest_engine.name",
+  "icon": "stormcatcher:tempest_engine",
+  "category": "stormcatcher:machines",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:tempest_engine",
+      "text": "stormcatcher.almanac.entry.tempest_engine.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.tempest_engine.page2"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "weather=clear": { "model": "stormcatcher:block/storm_barometer_clear" },
+    "weather=rain": { "model": "stormcatcher:block/storm_barometer_rain" },
+    "weather=thunder": { "model": "stormcatcher:block/storm_barometer_thunder" }
+  }
+}

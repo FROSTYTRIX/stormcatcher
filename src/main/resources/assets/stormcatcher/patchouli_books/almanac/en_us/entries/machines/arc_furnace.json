@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.arc_furnace.name",
+  "icon": "stormcatcher:arc_furnace",
+  "category": "stormcatcher:machines",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:arc_furnace",
+      "text": "stormcatcher.almanac.entry.arc_furnace.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.arc_furnace.page2"
+    }
+  ]
+}

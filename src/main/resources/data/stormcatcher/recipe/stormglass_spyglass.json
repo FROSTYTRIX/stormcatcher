@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:spyglass"
+    },
+    {
+      "item": "stormcatcher:fulgurite_lens"
+    },
+    {
+      "item": "stormcatcher:static_essence"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:stormglass_spyglass"
+  }
+}

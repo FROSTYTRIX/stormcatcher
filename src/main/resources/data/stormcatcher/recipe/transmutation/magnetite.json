@@ -1,0 +1,11 @@
+{
+  "type": "stormcatcher:lightning_transmutation",
+  "ingredient": {
+    "item": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:magnetite"
+  },
+  "chance": 0.5
+}

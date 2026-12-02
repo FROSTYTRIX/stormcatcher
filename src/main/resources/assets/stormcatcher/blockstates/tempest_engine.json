@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "mode=clear,powered=false": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=clear,powered=true": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=rain,powered=false": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=rain,powered=true": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=thunderstorm,powered=false": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=thunderstorm,powered=true": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=supercell,powered=false": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=supercell,powered=true": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=tempest,powered=false": {
+      "model": "stormcatcher:block/tempest_engine"
+    },
+    "mode=tempest,powered=true": {
+      "model": "stormcatcher:block/tempest_engine"
+    }
+  }
+}

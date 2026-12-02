@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "stormcatcher:fulgurite_glass"
+    },
+    "E": {
+      "item": "stormcatcher:static_essence"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GEG",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:fulgurite_lens"
+  }
+}

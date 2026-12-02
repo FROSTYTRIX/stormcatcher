@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": { "item": "minecraft:copper_block" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "F": { "item": "stormcatcher:fulgurite_shard" },
+    "R": { "item": "minecraft:lightning_rod" }
+  },
+  "pattern": [
+    " R ",
+    "FBF",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:storm_collector"
+  }
+}

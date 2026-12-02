@@ -1,0 +1,10 @@
+{
+  "type": "stormcatcher:lightning_transmutation",
+  "ingredient": {
+    "item": "minecraft:copper_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:charged_copper_ingot"
+  }
+}

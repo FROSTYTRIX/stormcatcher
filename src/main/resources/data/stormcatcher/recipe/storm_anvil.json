@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "stormcatcher:polished_fulgurite"
+    },
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    }
+  },
+  "pattern": [
+    "FFF",
+    " A ",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:storm_anvil"
+  }
+}

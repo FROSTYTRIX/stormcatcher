@@ -1,0 +1,13 @@
+{
+  "name": "stormcatcher.almanac.entry.transmutation.name",
+  "icon": "stormcatcher:charged_copper_ingot",
+  "category": "stormcatcher:world",
+  "sortnum": 26,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:charged_copper_ingot",
+      "text": "stormcatcher.almanac.entry.transmutation.page1"
+    }
+  ]
+}

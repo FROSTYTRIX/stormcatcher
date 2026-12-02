@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "stormcatcher:arcing",
+    "stormcatcher:conductivity",
+    "stormcatcher:grounded",
+    "stormcatcher:capacitance",
+    "stormcatcher:thunderous",
+    "stormcatcher:stormborn",
+    "stormcatcher:recall"
+  ]
+}

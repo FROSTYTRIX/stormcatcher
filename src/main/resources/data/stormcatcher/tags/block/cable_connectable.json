@@ -1,0 +1,21 @@
+{
+  "values": [
+    "stormcatcher:storm_collector",
+    "stormcatcher:capacitor_bank",
+    "stormcatcher:van_de_graaff_generator",
+    "stormcatcher:tesla_coil",
+    "stormcatcher:arc_lamp",
+    "stormcatcher:electro_fishing_snare",
+    "stormcatcher:storm_transformer",
+    "stormcatcher:arc_furnace",
+    "stormcatcher:aeolian_turbine",
+    "stormcatcher:leyden_jar",
+    "stormcatcher:tempest_engine",
+    "stormcatcher:treadmill",
+    "stormcatcher:spark_gap",
+    "stormcatcher:bolt_beacon",
+    "stormcatcher:ionized_capacitor",
+    "stormcatcher:tesla_tower",
+    "stormcatcher:tesla_receiver"
+  ]
+}

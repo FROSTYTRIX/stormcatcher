@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "stormcatcher:block/treadmill"
+    },
+    "facing=east": {
+      "model": "stormcatcher:block/treadmill",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stormcatcher:block/treadmill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stormcatcher:block/treadmill",
+      "y": 270
+    }
+  }
+}

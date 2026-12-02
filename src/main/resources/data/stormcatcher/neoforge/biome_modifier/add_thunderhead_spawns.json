@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#stormcatcher:spawns_storm_wisps",
+  "spawners": {
+    "type": "stormcatcher:thunderhead",
+    "weight": 15,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

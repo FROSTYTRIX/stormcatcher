@@ -1,0 +1,225 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "stormcatcher:block/aeolian_turbine_cap",
+    "cap": "stormcatcher:block/aeolian_turbine_cap",
+    "spindle": "stormcatcher:block/aeolian_turbine_spindle",
+    "vane": "stormcatcher:block/aeolian_turbine_vane"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap"
+        },
+        "south": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      },
+      "name": "base"
+    },
+    {
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#spindle"
+        },
+        "south": {
+          "texture": "#spindle"
+        },
+        "west": {
+          "texture": "#spindle"
+        },
+        "east": {
+          "texture": "#spindle"
+        },
+        "up": {
+          "texture": "#spindle"
+        },
+        "down": {
+          "texture": "#spindle"
+        }
+      },
+      "name": "spindle"
+    },
+    {
+      "from": [
+        2,
+        2,
+        7.5
+      ],
+      "to": [
+        14,
+        14,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vane"
+        },
+        "south": {
+          "texture": "#vane"
+        },
+        "west": {
+          "texture": "#vane",
+          "uv": [
+            0,
+            2,
+            1,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#vane",
+          "uv": [
+            0,
+            2,
+            1,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#vane",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#vane",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        }
+      },
+      "name": "sail_ns"
+    },
+    {
+      "from": [
+        7.5,
+        2,
+        2
+      ],
+      "to": [
+        8.5,
+        14,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#vane"
+        },
+        "east": {
+          "texture": "#vane"
+        },
+        "north": {
+          "texture": "#vane",
+          "uv": [
+            0,
+            2,
+            1,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#vane",
+          "uv": [
+            0,
+            2,
+            1,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#vane",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#vane",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        }
+      },
+      "name": "sail_we"
+    },
+    {
+      "from": [
+        4,
+        15,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap"
+        },
+        "south": {
+          "texture": "#cap"
+        },
+        "west": {
+          "texture": "#cap"
+        },
+        "east": {
+          "texture": "#cap"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      },
+      "name": "cap"
+    }
+  ]
+}

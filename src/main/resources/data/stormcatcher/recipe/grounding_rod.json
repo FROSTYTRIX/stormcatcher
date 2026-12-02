@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "F": {
+      "item": "stormcatcher:fulgurite_shard"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "F",
+    "C",
+    "I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:grounding_rod"
+  }
+}

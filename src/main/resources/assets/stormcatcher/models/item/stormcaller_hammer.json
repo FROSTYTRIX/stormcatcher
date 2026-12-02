@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "stormcatcher:item/stormcaller_hammer"
+  },
+  "overrides": [
+    {
+      "predicate": { "stormcatcher:charge": 0.01 },
+      "model": "stormcatcher:item/stormcaller_hammer_charged"
+    }
+  ]
+}

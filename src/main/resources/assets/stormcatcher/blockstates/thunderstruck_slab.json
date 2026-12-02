@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stormcatcher:block/thunderstruck_slab"
+    },
+    "type=double": {
+      "model": "stormcatcher:block/thunderstruck_planks"
+    },
+    "type=top": {
+      "model": "stormcatcher:block/thunderstruck_slab_top"
+    }
+  }
+}

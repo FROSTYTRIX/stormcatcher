@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "stormcatcher:block/spark_gap"
+    },
+    "powered=true": {
+      "model": "stormcatcher:block/spark_gap_on"
+    }
+  }
+}

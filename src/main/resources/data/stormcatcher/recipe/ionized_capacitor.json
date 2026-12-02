@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "P": {
+      "item": "stormcatcher:plasma_core"
+    },
+    "B": {
+      "item": "stormcatcher:capacitor_bank"
+    }
+  },
+  "pattern": [
+    "CPC",
+    "CBC",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:ionized_capacitor"
+  }
+}

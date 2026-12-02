@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "particle": "stormcatcher:block/copper_cable_1",
+    "cable": "stormcatcher:block/copper_cable_1"
+  },
+  "elements": [
+    {
+      "name": "south",
+      "from": [
+        6,
+        6,
+        10
+      ],
+      "to": [
+        10,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cable"
+        },
+        "south": {
+          "texture": "#cable"
+        },
+        "west": {
+          "texture": "#cable"
+        },
+        "east": {
+          "texture": "#cable"
+        },
+        "up": {
+          "texture": "#cable"
+        },
+        "down": {
+          "texture": "#cable"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "stormcatcher:block/polished_fulgurite",
+    "side": "stormcatcher:block/polished_fulgurite",
+    "top": "stormcatcher:block/polished_fulgurite"
+  }
+}

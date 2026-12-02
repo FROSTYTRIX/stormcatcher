@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.storm_fronts.name",
+  "icon": "stormcatcher:storm_barometer",
+  "category": "stormcatcher:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:storm_barometer",
+      "text": "stormcatcher.almanac.entry.storm_fronts.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.storm_fronts.page2"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "stormcatcher:block/storm_transformer_side",
+    "top": "stormcatcher:block/storm_transformer_top",
+    "bottom": "stormcatcher:block/storm_transformer_top"
+  }
+}

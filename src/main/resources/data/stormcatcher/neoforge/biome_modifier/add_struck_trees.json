@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#stormcatcher:has_struck_trees",
+  "features": "stormcatcher:struck_tree",
+  "step": "vegetal_decoration"
+}

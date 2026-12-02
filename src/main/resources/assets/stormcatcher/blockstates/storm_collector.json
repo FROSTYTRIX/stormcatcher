@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "level=0": { "model": "stormcatcher:block/storm_collector_level_0" },
+    "level=1": { "model": "stormcatcher:block/storm_collector_level_1" },
+    "level=2": { "model": "stormcatcher:block/storm_collector_level_2" },
+    "level=3": { "model": "stormcatcher:block/storm_collector_level_3" },
+    "level=4": { "model": "stormcatcher:block/storm_collector_level_4" }
+  }
+}

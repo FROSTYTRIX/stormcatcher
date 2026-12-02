@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.maul.name",
+  "icon": "stormcatcher:tempest_maul",
+  "category": "stormcatcher:gear",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:tempest_maul",
+      "text": "stormcatcher.almanac.entry.maul.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.maul.page2"
+    }
+  ]
+}

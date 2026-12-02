@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "stormcatcher:block/scorched_sand"
+      },
+      {
+        "model": "stormcatcher:block/scorched_sand",
+        "y": 90
+      },
+      {
+        "model": "stormcatcher:block/scorched_sand",
+        "y": 180
+      },
+      {
+        "model": "stormcatcher:block/scorched_sand",
+        "y": 270
+      }
+    ]
+  }
+}

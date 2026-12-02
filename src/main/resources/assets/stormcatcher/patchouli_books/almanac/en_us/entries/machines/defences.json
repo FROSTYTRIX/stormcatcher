@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.defences.name",
+  "icon": "stormcatcher:shock_fence",
+  "category": "stormcatcher:machines",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:shock_fence",
+      "text": "stormcatcher.almanac.entry.defences.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.defences.page2"
+    }
+  ]
+}

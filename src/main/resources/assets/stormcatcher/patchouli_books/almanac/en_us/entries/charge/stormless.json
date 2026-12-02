@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.stormless.name",
+  "icon": "stormcatcher:van_de_graaff_generator",
+  "category": "stormcatcher:charge",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:van_de_graaff_generator",
+      "text": "stormcatcher.almanac.entry.stormless.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.stormless.page2"
+    }
+  ]
+}

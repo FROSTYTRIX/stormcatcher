@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.spirits.name",
+  "icon": "stormcatcher:storm_wisp_spawn_egg",
+  "category": "stormcatcher:creatures",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:storm_wisp_spawn_egg",
+      "text": "stormcatcher.almanac.entry.spirits.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.spirits.page2"
+    }
+  ]
+}

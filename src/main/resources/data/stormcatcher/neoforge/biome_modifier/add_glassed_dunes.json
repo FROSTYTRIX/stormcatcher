@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#stormcatcher:has_glassed_dunes",
+  "features": "stormcatcher:glassed_dunes",
+  "step": "top_layer_modification"
+}

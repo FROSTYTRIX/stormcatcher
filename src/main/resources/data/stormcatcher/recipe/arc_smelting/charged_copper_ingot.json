@@ -1,0 +1,11 @@
+{
+  "type": "stormcatcher:arc_smelting",
+  "ingredient": {
+    "item": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "stormcatcher:charged_copper_ingot",
+    "count": 1
+  },
+  "sparks": 8
+}

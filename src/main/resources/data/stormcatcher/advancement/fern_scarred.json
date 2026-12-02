@@ -1,0 +1,27 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "frame": "challenge",
+    "hidden": false,
+    "title": {
+      "translate": "advancements.stormcatcher.fern_scarred.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.fern_scarred.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:static_essence"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ]
+}

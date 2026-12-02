@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "stormcatcher:block/arc_lamp"
+    },
+    "charge=1": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    },
+    "charge=2": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    },
+    "charge=3": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    },
+    "charge=4": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    },
+    "charge=5": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    },
+    "charge=6": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    },
+    "charge=7": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    },
+    "charge=8": {
+      "model": "stormcatcher:block/arc_lamp_on"
+    }
+  }
+}

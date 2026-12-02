@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:fulgurite_shard",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:static_essence",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:fulgurite_lens",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:thunderbolt_banner_pattern",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:storm_armor_trim_smithing_template",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:charged_copper_ingot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:static_tome",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "stormcatcher:items/storm_society_journal",
+          "weight": 2
+        }
+      ]
+    }
+  ],
+  "random_sequence": "stormcatcher:archaeology/storm_relics"
+}

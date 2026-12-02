@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "stormcatcher:block/arc_furnace_front",
+    "side": "stormcatcher:block/arc_furnace_side",
+    "top": "stormcatcher:block/arc_furnace_top"
+  }
+}

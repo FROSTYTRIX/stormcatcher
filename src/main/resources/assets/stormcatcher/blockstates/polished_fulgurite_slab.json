@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stormcatcher:block/polished_fulgurite_slab"
+    },
+    "type=double": {
+      "model": "stormcatcher:block/polished_fulgurite"
+    },
+    "type=top": {
+      "model": "stormcatcher:block/polished_fulgurite_slab_top"
+    }
+  }
+}

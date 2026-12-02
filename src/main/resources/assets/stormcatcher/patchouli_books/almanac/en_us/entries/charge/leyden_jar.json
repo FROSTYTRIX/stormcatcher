@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.leyden_jar.name",
+  "icon": "stormcatcher:leyden_jar",
+  "category": "stormcatcher:charge",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:leyden_jar",
+      "text": "stormcatcher.almanac.entry.leyden_jar.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.leyden_jar.page2"
+    }
+  ]
+}

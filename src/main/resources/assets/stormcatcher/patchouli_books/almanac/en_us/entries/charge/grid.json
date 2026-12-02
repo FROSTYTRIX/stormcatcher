@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.grid.name",
+  "icon": "stormcatcher:copper_cable",
+  "category": "stormcatcher:charge",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:copper_cable",
+      "text": "stormcatcher.almanac.entry.grid.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.grid.page2"
+    }
+  ]
+}

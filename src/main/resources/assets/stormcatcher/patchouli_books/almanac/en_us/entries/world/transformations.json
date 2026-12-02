@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.transformations.name",
+  "icon": "minecraft:sheep_spawn_egg",
+  "category": "stormcatcher:world",
+  "sortnum": 27,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sheep_spawn_egg",
+      "text": "stormcatcher.almanac.entry.transformations.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.transformations.page2"
+    }
+  ]
+}

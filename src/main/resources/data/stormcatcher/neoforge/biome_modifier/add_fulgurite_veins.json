@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#stormcatcher:has_fulgurite_veins",
+  "features": "stormcatcher:fulgurite_vein",
+  "step": "underground_ores"
+}

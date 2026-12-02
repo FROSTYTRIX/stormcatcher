@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "stormcatcher:block/thunderstruck_log_top",
+    "side": "stormcatcher:block/thunderstruck_log"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "stormcatcher:block/lightning_detector"
+    },
+    "power=1": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=2": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=3": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=4": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=5": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=6": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=7": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=8": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=9": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=10": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=11": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=12": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=13": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=14": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    },
+    "power=15": {
+      "model": "stormcatcher:block/lightning_detector_on"
+    }
+  }
+}

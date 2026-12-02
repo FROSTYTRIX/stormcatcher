@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "flicker=false": {
+      "model": "stormcatcher:block/fulgurite_glass"
+    },
+    "flicker=true": {
+      "model": "stormcatcher:block/fulgurite_glass"
+    }
+  }
+}

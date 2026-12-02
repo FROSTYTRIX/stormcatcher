@@ -1,0 +1,37 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "has_charged_copper_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:charged_copper_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.stormcatcher.franklin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:charged_copper_ingot"
+    },
+    "title": {
+      "translate": "advancements.stormcatcher.franklin.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_charged_copper_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stormcatcher:leyden_jar"
+    ]
+  }
+}

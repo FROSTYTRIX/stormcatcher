@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "stormcatcher:block/thunderstruck_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "stormcatcher:block/thunderstruck_wood"
+    },
+    "axis=z": {
+      "model": "stormcatcher:block/thunderstruck_wood",
+      "x": 90
+    }
+  }
+}

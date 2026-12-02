@@ -1,0 +1,132 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_book_cover",
+              "title": {
+                "raw": "Storm Society Journal I"
+              },
+              "author": "The Storm Society",
+              "generation": 2
+            },
+            {
+              "function": "minecraft:set_written_book_pages",
+              "mode": "replace_all",
+              "pages": [
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_1.page_1"
+                  }
+                },
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_1.page_2"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_book_cover",
+              "title": {
+                "raw": "Storm Society Journal II"
+              },
+              "author": "The Storm Society",
+              "generation": 2
+            },
+            {
+              "function": "minecraft:set_written_book_pages",
+              "mode": "replace_all",
+              "pages": [
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_2.page_1"
+                  }
+                },
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_2.page_2"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_book_cover",
+              "title": {
+                "raw": "Storm Society Journal III"
+              },
+              "author": "The Storm Society",
+              "generation": 2
+            },
+            {
+              "function": "minecraft:set_written_book_pages",
+              "mode": "replace_all",
+              "pages": [
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_3.page_1"
+                  }
+                },
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_3.page_2"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_book_cover",
+              "title": {
+                "raw": "Storm Society Journal IV"
+              },
+              "author": "The Storm Society",
+              "generation": 2
+            },
+            {
+              "function": "minecraft:set_written_book_pages",
+              "mode": "replace_all",
+              "pages": [
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_4.page_1"
+                  }
+                },
+                {
+                  "raw": {
+                    "translate": "book.stormcatcher.journal_4.page_2"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "stormcatcher:items/storm_society_journal"
+}

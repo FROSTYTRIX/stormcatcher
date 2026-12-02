@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "stormcatcher:block/capacitor_bank_side_2",
+    "top": "stormcatcher:block/capacitor_bank_top",
+    "bottom": "stormcatcher:block/capacitor_bank_top"
+  }
+}

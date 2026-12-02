@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.lamps_coils.name",
+  "icon": "stormcatcher:tesla_coil",
+  "category": "stormcatcher:machines",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:tesla_coil",
+      "text": "stormcatcher.almanac.entry.lamps_coils.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.lamps_coils.page2"
+    }
+  ]
+}

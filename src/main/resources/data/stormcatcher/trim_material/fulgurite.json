@@ -1,0 +1,9 @@
+{
+  "asset_name": "fulgurite",
+  "description": {
+    "color": "#8FE3FF",
+    "translate": "trim_material.stormcatcher.fulgurite"
+  },
+  "ingredient": "stormcatcher:fulgurite_shard",
+  "item_model_index": 0.85
+}

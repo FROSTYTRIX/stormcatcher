@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "stormcatcher:galvanized_iron_ingot"
+    },
+    "L": {
+      "item": "minecraft:lightning_rod"
+    },
+    "F": {
+      "item": "stormcatcher:polished_fulgurite"
+    },
+    "C": {
+      "item": "stormcatcher:capacitor_bank"
+    }
+  },
+  "pattern": [
+    "GLG",
+    "FCF",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:bolt_beacon"
+  }
+}

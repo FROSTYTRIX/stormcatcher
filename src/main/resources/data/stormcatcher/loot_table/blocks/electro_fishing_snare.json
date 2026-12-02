@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stormcatcher:electro_fishing_snare"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "stormcatcher:blocks/electro_fishing_snare"
+}

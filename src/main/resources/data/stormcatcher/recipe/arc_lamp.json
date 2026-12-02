@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "stormcatcher:fulgurite_glass"
+    },
+    "S": {
+      "item": "stormcatcher:static_essence"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "GSG",
+    "CGC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:arc_lamp"
+  }
+}

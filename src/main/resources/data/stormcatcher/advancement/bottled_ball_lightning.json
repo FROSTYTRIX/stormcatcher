@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:bottled_lightning",
+  "criteria": {
+    "has_ball_lightning_jar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:ball_lightning_jar"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.stormcatcher.bottled_ball_lightning.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.bottled_ball_lightning.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:ball_lightning_jar"
+    }
+  },
+  "requirements": [
+    [
+      "has_ball_lightning_jar"
+    ]
+  ]
+}

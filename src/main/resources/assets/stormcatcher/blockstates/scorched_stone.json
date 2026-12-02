@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "persistent=false": [
+      {
+        "model": "stormcatcher:block/scorched_stone"
+      },
+      {
+        "model": "stormcatcher:block/scorched_stone_mirrored"
+      },
+      {
+        "model": "stormcatcher:block/scorched_stone",
+        "y": 180
+      },
+      {
+        "model": "stormcatcher:block/scorched_stone_mirrored",
+        "y": 180
+      }
+    ],
+    "persistent=true": [
+      {
+        "model": "stormcatcher:block/scorched_stone"
+      },
+      {
+        "model": "stormcatcher:block/scorched_stone_mirrored"
+      },
+      {
+        "model": "stormcatcher:block/scorched_stone",
+        "y": 180
+      },
+      {
+        "model": "stormcatcher:block/scorched_stone_mirrored",
+        "y": 180
+      }
+    ]
+  }
+}

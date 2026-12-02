@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "stormcatcher:polished_fulgurite_stairs",
+    "stormcatcher:fulgurite_brick_stairs",
+    "stormcatcher:glassed_sandstone_stairs",
+    "stormcatcher:fulgurite_tile_stairs"
+  ]
+}

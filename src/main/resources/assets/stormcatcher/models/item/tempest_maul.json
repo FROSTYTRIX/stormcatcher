@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "stormcatcher:item/tempest_maul"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "stormcatcher:charge": 0.01
+      },
+      "model": "stormcatcher:item/tempest_maul_charged"
+    }
+  ]
+}

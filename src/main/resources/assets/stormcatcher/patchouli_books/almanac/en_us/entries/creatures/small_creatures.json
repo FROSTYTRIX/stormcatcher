@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.small_creatures.name",
+  "icon": "stormcatcher:glasscrab_spawn_egg",
+  "category": "stormcatcher:creatures",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:glasscrab_spawn_egg",
+      "text": "stormcatcher.almanac.entry.small_creatures.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.small_creatures.page2"
+    }
+  ]
+}

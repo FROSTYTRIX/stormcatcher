@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "combat",
+  "ingredients": [
+    {
+      "item": "minecraft:shield"
+    },
+    {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    {
+      "item": "stormcatcher:static_essence"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:storm_shield"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stormcatcher:item/thunderstruck_door"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "jars=1,charged=false": {
+      "model": "stormcatcher:block/leyden_jar_1"
+    },
+    "jars=1,charged=true": {
+      "model": "stormcatcher:block/leyden_jar_1_charged"
+    },
+    "jars=2,charged=false": {
+      "model": "stormcatcher:block/leyden_jar_2"
+    },
+    "jars=2,charged=true": {
+      "model": "stormcatcher:block/leyden_jar_2_charged"
+    },
+    "jars=3,charged=false": {
+      "model": "stormcatcher:block/leyden_jar_3"
+    },
+    "jars=3,charged=true": {
+      "model": "stormcatcher:block/leyden_jar_3_charged"
+    },
+    "jars=4,charged=false": {
+      "model": "stormcatcher:block/leyden_jar_4"
+    },
+    "jars=4,charged=true": {
+      "model": "stormcatcher:block/leyden_jar_4_charged"
+    }
+  }
+}

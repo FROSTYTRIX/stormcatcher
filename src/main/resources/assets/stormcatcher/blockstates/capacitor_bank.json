@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "stormcatcher:block/capacitor_bank_level_0"
+    },
+    "level=1": {
+      "model": "stormcatcher:block/capacitor_bank_level_1"
+    },
+    "level=2": {
+      "model": "stormcatcher:block/capacitor_bank_level_2"
+    },
+    "level=3": {
+      "model": "stormcatcher:block/capacitor_bank_level_3"
+    },
+    "level=4": {
+      "model": "stormcatcher:block/capacitor_bank_level_4"
+    }
+  }
+}

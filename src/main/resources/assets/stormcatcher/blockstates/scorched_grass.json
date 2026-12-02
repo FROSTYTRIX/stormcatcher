@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "stormcatcher:block/scorched_grass",
+        "y": 0
+      },
+      {
+        "model": "stormcatcher:block/scorched_grass",
+        "y": 90
+      },
+      {
+        "model": "stormcatcher:block/scorched_grass",
+        "y": 180
+      },
+      {
+        "model": "stormcatcher:block/scorched_grass",
+        "y": 270
+      }
+    ]
+  }
+}

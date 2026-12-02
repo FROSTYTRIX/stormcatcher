@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "T": {
+      "item": "stormcatcher:tempest_core"
+    },
+    "B": {
+      "item": "stormcatcher:capacitor_bank"
+    },
+    "R": {
+      "item": "stormcatcher:storm_barometer"
+    }
+  },
+  "pattern": [
+    "CTC",
+    "BRB",
+    "CBC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:tempest_engine"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "stormcatcher:nimbus"
+    },
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "E": {
+      "item": "stormcatcher:static_essence"
+    }
+  },
+  "pattern": [
+    " N ",
+    "CEC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:raincloud_crown"
+  }
+}

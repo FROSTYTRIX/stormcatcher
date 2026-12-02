@@ -1,0 +1,6 @@
+{
+  "name": "stormcatcher.almanac.category.world.name",
+  "description": "stormcatcher.almanac.category.world.description",
+  "icon": "stormcatcher:weather_vane",
+  "sortnum": 5
+}

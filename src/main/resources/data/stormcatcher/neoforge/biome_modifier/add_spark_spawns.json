@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#stormcatcher:spawns_storm_wisps",
+  "spawners": {
+    "type": "stormcatcher:spark",
+    "weight": 15,
+    "minCount": 3,
+    "maxCount": 5
+  }
+}

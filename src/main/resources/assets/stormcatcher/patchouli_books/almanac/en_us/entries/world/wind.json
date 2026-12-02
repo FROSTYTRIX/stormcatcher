@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.wind.name",
+  "icon": "stormcatcher:weather_vane",
+  "category": "stormcatcher:world",
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:weather_vane",
+      "text": "stormcatcher.almanac.entry.wind.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.wind.page2"
+    }
+  ]
+}

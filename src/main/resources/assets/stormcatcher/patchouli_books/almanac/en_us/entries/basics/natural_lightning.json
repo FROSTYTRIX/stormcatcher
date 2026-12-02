@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.natural_lightning.name",
+  "icon": "stormcatcher:bottled_lightning",
+  "category": "stormcatcher:basics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:bottled_lightning",
+      "text": "stormcatcher.almanac.entry.natural_lightning.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.natural_lightning.page2"
+    }
+  ]
+}

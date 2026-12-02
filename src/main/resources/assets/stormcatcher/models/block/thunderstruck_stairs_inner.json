@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "stormcatcher:block/thunderstruck_planks",
+    "side": "stormcatcher:block/thunderstruck_planks",
+    "top": "stormcatcher:block/thunderstruck_planks"
+  }
+}

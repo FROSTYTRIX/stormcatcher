@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.anvil.name",
+  "icon": "stormcatcher:storm_anvil",
+  "category": "stormcatcher:gear",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:storm_anvil",
+      "text": "stormcatcher.almanac.entry.anvil.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.anvil.page2"
+    }
+  ]
+}

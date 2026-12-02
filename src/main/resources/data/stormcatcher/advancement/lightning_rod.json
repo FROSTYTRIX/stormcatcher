@@ -1,0 +1,27 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "frame": "challenge",
+    "hidden": true,
+    "title": {
+      "translate": "advancements.stormcatcher.lightning_rod.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.lightning_rod.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:lightning_rod"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ]
+}

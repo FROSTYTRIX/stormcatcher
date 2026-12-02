@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "stormcatcher:block/fulgurite_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "stormcatcher:block/fulgurite_pillar"
+    },
+    "axis=z": {
+      "model": "stormcatcher:block/fulgurite_pillar_horizontal",
+      "x": 90
+    }
+  }
+}

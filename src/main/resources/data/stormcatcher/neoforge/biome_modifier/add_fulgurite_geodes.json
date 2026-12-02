@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#stormcatcher:has_fulgurite_geodes",
+  "features": "stormcatcher:fulgurite_geode",
+  "step": "local_modifications"
+}

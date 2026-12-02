@@ -1,0 +1,17 @@
+{
+  "name": "stormcatcher.almanac.entry.lichtenberg.name",
+  "icon": "minecraft:lightning_rod",
+  "category": "stormcatcher:basics",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:lightning_rod",
+      "text": "stormcatcher.almanac.entry.lichtenberg.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.lichtenberg.page2"
+    }
+  ]
+}

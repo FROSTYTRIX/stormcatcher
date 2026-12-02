@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "stormcatcher:storm_armor_trim_smithing_template"
+    },
+    "F": {
+      "item": "stormcatcher:polished_fulgurite"
+    }
+  },
+  "pattern": [
+    "DTD",
+    "DFD",
+    "DDD"
+  ],
+  "result": {
+    "count": 2,
+    "id": "stormcatcher:storm_armor_trim_smithing_template"
+  }
+}

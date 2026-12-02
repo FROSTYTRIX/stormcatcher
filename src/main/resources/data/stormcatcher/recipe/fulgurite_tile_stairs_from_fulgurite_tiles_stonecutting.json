@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "stormcatcher:fulgurite_tiles"
+  },
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:fulgurite_tile_stairs"
+  }
+}

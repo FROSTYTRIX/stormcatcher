@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "stormcatcher:polished_fulgurite_wall",
+    "stormcatcher:fulgurite_brick_wall",
+    "stormcatcher:glassed_sandstone_wall",
+    "stormcatcher:fulgurite_tile_wall"
+  ]
+}

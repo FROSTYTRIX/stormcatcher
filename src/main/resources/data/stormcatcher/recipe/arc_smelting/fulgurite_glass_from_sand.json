@@ -1,0 +1,11 @@
+{
+  "type": "stormcatcher:arc_smelting",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "result": {
+    "id": "stormcatcher:fulgurite_glass",
+    "count": 1
+  },
+  "sparks": 2
+}

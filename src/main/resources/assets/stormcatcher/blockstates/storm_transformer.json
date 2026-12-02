@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "stormcatcher:block/storm_transformer"
+    }
+  }
+}

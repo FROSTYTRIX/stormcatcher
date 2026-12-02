@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "stormcatcher:stormcaller_hammer",
+    "stormcatcher:tempest_maul",
+    "stormcatcher:fulgur_lance",
+    "stormcatcher:storm_shield"
+  ]
+}

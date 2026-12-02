@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "stormcatcher:block/polished_fulgurite",
+    "side": "stormcatcher:block/chiseled_fulgurite"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stormcatcher:block/fulgurite_tile_slab"
+    },
+    "type=double": {
+      "model": "stormcatcher:block/fulgurite_tiles"
+    },
+    "type=top": {
+      "model": "stormcatcher:block/fulgurite_tile_slab_top"
+    }
+  }
+}

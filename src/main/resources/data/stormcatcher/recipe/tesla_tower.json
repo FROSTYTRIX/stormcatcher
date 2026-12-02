@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "L": {
+      "item": "stormcatcher:fulgurite_lens"
+    },
+    "C": {
+      "item": "stormcatcher:charged_copper_ingot"
+    },
+    "T": {
+      "item": "stormcatcher:tesla_coil"
+    }
+  },
+  "pattern": [
+    " L ",
+    "CTC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:tesla_tower"
+  }
+}

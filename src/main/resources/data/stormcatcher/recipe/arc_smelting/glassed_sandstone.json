@@ -1,0 +1,11 @@
+{
+  "type": "stormcatcher:arc_smelting",
+  "ingredient": {
+    "item": "minecraft:sandstone"
+  },
+  "result": {
+    "id": "stormcatcher:glassed_sandstone",
+    "count": 1
+  },
+  "sparks": 2
+}

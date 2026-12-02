@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,glowing=false": {
+      "model": "stormcatcher:block/storm_anvil"
+    },
+    "facing=north,glowing=true": {
+      "model": "stormcatcher:block/storm_anvil_glowing"
+    },
+    "facing=east,glowing=false": {
+      "model": "stormcatcher:block/storm_anvil",
+      "y": 90
+    },
+    "facing=east,glowing=true": {
+      "model": "stormcatcher:block/storm_anvil_glowing",
+      "y": 90
+    },
+    "facing=south,glowing=false": {
+      "model": "stormcatcher:block/storm_anvil",
+      "y": 180
+    },
+    "facing=south,glowing=true": {
+      "model": "stormcatcher:block/storm_anvil_glowing",
+      "y": 180
+    },
+    "facing=west,glowing=false": {
+      "model": "stormcatcher:block/storm_anvil",
+      "y": 270
+    },
+    "facing=west,glowing=true": {
+      "model": "stormcatcher:block/storm_anvil_glowing",
+      "y": 270
+    }
+  }
+}

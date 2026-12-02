@@ -1,0 +1,11 @@
+{
+  "type": "stormcatcher:lightning_transmutation",
+  "ingredient": {
+    "item": "stormcatcher:static_tome"
+  },
+  "result": {
+    "count": 1,
+    "id": "stormcatcher:storm_tome"
+  },
+  "natural_only": true
+}

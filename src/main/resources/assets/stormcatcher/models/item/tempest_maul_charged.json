@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "stormcatcher:item/tempest_maul_charged"
+  }
+}

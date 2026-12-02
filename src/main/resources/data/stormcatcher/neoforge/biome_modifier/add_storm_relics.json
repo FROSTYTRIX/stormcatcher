@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#stormcatcher:has_fulgurite_veins",
+  "features": "stormcatcher:storm_relics",
+  "step": "vegetal_decoration"
+}
