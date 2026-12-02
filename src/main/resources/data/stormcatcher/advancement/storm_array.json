@@ -1,0 +1,26 @@
+{
+  "parent": "stormcatcher:storm_collector",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.stormcatcher.storm_array.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.storm_array.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:fulgurite_lens"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:storm_collector",
+  "criteria": {
+    "has_capacitor_bank": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:capacitor_bank"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "title": {
+      "translate": "advancements.stormcatcher.capacitor_bank.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.capacitor_bank.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:capacitor_bank"
+    }
+  },
+  "requirements": [
+    [
+      "has_capacitor_bank"
+    ]
+  ]
+}

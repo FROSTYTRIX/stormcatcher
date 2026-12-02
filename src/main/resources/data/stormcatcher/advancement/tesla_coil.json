@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:capacitor_bank",
+  "criteria": {
+    "has_tesla_coil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:tesla_coil"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "title": {
+      "translate": "advancements.stormcatcher.tesla_coil.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.tesla_coil.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:tesla_coil"
+    }
+  },
+  "requirements": [
+    [
+      "has_tesla_coil"
+    ]
+  ]
+}

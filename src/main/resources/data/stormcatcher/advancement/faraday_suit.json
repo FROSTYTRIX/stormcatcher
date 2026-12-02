@@ -1,0 +1,42 @@
+{
+  "parent": "stormcatcher:franklin",
+  "criteria": {
+    "has_faraday_suit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:conductor_helmet"
+          },
+          {
+            "items": "stormcatcher:conductor_chestplate"
+          },
+          {
+            "items": "stormcatcher:conductor_leggings"
+          },
+          {
+            "items": "stormcatcher:conductor_boots"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.stormcatcher.faraday_suit.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.faraday_suit.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:conductor_chestplate"
+    }
+  },
+  "requirements": [
+    [
+      "has_faraday_suit"
+    ]
+  ]
+}

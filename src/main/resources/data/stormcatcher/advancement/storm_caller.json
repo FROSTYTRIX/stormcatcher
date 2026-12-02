@@ -1,5 +1,5 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:storm_kite",
   "criteria": {
     "granted": {
       "trigger": "minecraft:impossible"

@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:tempest_core",
+  "criteria": {
+    "has_tempest_maul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:tempest_maul"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.stormcatcher.tempest_maul.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.tempest_maul.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:tempest_maul"
+    }
+  },
+  "requirements": [
+    [
+      "has_tempest_maul"
+    ]
+  ]
+}

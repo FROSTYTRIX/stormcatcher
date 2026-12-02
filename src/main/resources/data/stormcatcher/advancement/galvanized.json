@@ -1,0 +1,35 @@
+{
+  "parent": "stormcatcher:franklin",
+  "criteria": {
+    "has_galvanized_gear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stormcatcher:galvanized": {}
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "title": {
+      "translate": "advancements.stormcatcher.galvanized.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.galvanized.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:galvanized_iron_ingot"
+    }
+  },
+  "requirements": [
+    [
+      "has_galvanized_gear"
+    ]
+  ]
+}

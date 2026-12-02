@@ -24,6 +24,7 @@ public final class StormAdvancements {
     public static final String WEATHER_MAKER = "weather_maker";
     public static final String LIGHTNING_EXPRESS = "lightning_express";
     public static final String STORM_CALLER = "storm_caller";
+    public static final String STORM_ARRAY = "storm_array";
     /** Creatures one Static Charge must shock through the water at once for "Electrocuted a Whole Pond". */
     public static final int POND_SIZE = 5;
 

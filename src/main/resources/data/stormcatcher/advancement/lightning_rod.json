@@ -1,5 +1,5 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:faraday_suit",
   "criteria": {
     "granted": {
       "trigger": "minecraft:impossible"

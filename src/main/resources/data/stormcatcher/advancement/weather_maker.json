@@ -1,5 +1,5 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:tempest_core",
   "criteria": {
     "granted": {
       "trigger": "minecraft:impossible"

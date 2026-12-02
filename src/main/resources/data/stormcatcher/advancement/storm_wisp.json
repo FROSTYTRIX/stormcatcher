@@ -1,5 +1,5 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:storm_caller",
   "criteria": {
     "killed_storm_wisp": {
       "conditions": {
@@ -7,7 +7,9 @@
           {
             "condition": "minecraft:entity_properties",
             "entity": "this",
-            "predicate": { "type": "stormcatcher:storm_wisp" }
+            "predicate": {
+              "type": "stormcatcher:storm_wisp"
+            }
           }
         ]
       },
@@ -15,12 +17,21 @@
     }
   },
   "display": {
-    "description": { "translate": "advancements.stormcatcher.storm_wisp.description" },
-    "icon": { "count": 1, "id": "stormcatcher:static_essence" },
-    "title": { "translate": "advancements.stormcatcher.storm_wisp.title" }
+    "description": {
+      "translate": "advancements.stormcatcher.storm_wisp.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:static_essence"
+    },
+    "title": {
+      "translate": "advancements.stormcatcher.storm_wisp.title"
+    }
   },
   "requirements": [
-    [ "killed_storm_wisp" ]
+    [
+      "killed_storm_wisp"
+    ]
   ],
   "rewards": {
     "recipes": [

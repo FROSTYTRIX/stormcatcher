@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:capacitor_bank",
+  "criteria": {
+    "has_arc_furnace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:arc_furnace"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "title": {
+      "translate": "advancements.stormcatcher.arc_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.arc_furnace.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:arc_furnace"
+    }
+  },
+  "requirements": [
+    [
+      "has_arc_furnace"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "has_storm_collector": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:storm_collector"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "title": {
+      "translate": "advancements.stormcatcher.storm_collector.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.storm_collector.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:storm_collector"
+    }
+  },
+  "requirements": [
+    [
+      "has_storm_collector"
+    ]
+  ]
+}

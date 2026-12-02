@@ -1,5 +1,5 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:storm_caller",
   "criteria": {
     "granted": {
       "trigger": "minecraft:impossible"

@@ -1,19 +1,34 @@
 {
-  "parent": "stormcatcher:bottled_lightning",
+  "parent": "stormcatcher:storm_wisp",
   "criteria": {
     "has_stormcaller_hammer": {
-      "conditions": { "items": [ { "items": "stormcatcher:stormcaller_hammer" } ] },
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:stormcaller_hammer"
+          }
+        ]
+      },
       "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
-    "description": { "translate": "advancements.stormcatcher.stormcaller_hammer.description" },
+    "description": {
+      "translate": "advancements.stormcatcher.stormcaller_hammer.description"
+    },
     "frame": "goal",
-    "icon": { "count": 1, "id": "stormcatcher:stormcaller_hammer" },
-    "title": { "translate": "advancements.stormcatcher.stormcaller_hammer.title" }
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:stormcaller_hammer"
+    },
+    "title": {
+      "translate": "advancements.stormcatcher.stormcaller_hammer.title"
+    }
   },
   "requirements": [
-    [ "has_stormcaller_hammer" ]
+    [
+      "has_stormcaller_hammer"
+    ]
   ],
   "rewards": {
     "experience": 50

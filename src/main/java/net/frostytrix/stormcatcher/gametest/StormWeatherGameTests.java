@@ -8,8 +8,11 @@ import net.frostytrix.stormcatcher.entity.StormKite;
 import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
 import net.frostytrix.stormcatcher.weather.Hazards;
 import net.frostytrix.stormcatcher.weather.StormSchedule;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.LightningBolt;
@@ -28,6 +31,9 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(Stormcatcher.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class StormWeatherGameTests {
+    /** Advancements in data/stormcatcher/advancement, outside recipes/. */
+    private static final int ADVANCEMENTS = 27;
+
     private StormWeatherGameTests() {
     }
 
@@ -40,6 +46,30 @@ public final class StormWeatherGameTests {
         helper.assertTrue(rain.clearTicks() == 100_000 && !rain.thunderstorm(), "...and a roll over it leaves plain rain");
         helper.assertFalse(StormSchedule.plan(100_000, 0.0, 1.0, 0.0).thunderstorm(), "A chance of 0 leaves vanilla's weather alone");
         helper.assertTrue(StormSchedule.plan(1, 0.5, 0.1, 0.5).clearTicks() == 1, "A clear spell never drops to nothing");
+        helper.succeed();
+    }
+
+    /** Every advancement loads, and every one leads back to the root, so the tree reads as one guide. */
+    @GameTest(template = PLATFORM)
+    public static void advancementTreeLoads(GameTestHelper helper) {
+        ServerAdvancementManager advancements = helper.getLevel().getServer().getAdvancements();
+        AdvancementHolder root = advancements.get(Stormcatcher.id("root"));
+        helper.assertTrue(root != null, "The root advancement loads");
+        int count = 0;
+        for (AdvancementHolder holder : advancements.getAllAdvancements()) {
+            ResourceLocation id = holder.id();
+            if (!id.getNamespace().equals(Stormcatcher.MOD_ID) || id.getPath().startsWith("recipes/")) {
+                continue;
+            }
+            count++;
+            AdvancementHolder step = holder;
+            for (int depth = 0; step.value().parent().isPresent() && depth < 16; depth++) {
+                step = advancements.get(step.value().parent().get());
+                helper.assertTrue(step != null, id + " has a parent that doesn't exist");
+            }
+            helper.assertTrue(step.id().equals(root.id()), id + " should lead back to the root");
+        }
+        helper.assertTrue(count == ADVANCEMENTS, "Expected " + ADVANCEMENTS + " advancements, found " + count);
         helper.succeed();
     }
 

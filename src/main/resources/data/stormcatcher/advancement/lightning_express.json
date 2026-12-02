@@ -1,5 +1,5 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:capacitor_bank",
   "criteria": {
     "granted": {
       "trigger": "minecraft:impossible"

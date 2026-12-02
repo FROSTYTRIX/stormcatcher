@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "has_cloud_in_a_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:cloud_in_a_bottle"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "title": {
+      "translate": "advancements.stormcatcher.cloud_in_a_bottle.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.cloud_in_a_bottle.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:cloud_in_a_bottle"
+    }
+  },
+  "requirements": [
+    [
+      "has_cloud_in_a_bottle"
+    ]
+  ]
+}

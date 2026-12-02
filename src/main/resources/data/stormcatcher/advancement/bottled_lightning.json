@@ -1,17 +1,32 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:storm_collector",
   "criteria": {
     "has_bottled_lightning": {
-      "conditions": { "items": [ { "items": "stormcatcher:bottled_lightning" } ] },
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:bottled_lightning"
+          }
+        ]
+      },
       "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
-    "description": { "translate": "advancements.stormcatcher.bottled_lightning.description" },
-    "icon": { "count": 1, "id": "stormcatcher:bottled_lightning" },
-    "title": { "translate": "advancements.stormcatcher.bottled_lightning.title" }
+    "description": {
+      "translate": "advancements.stormcatcher.bottled_lightning.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:bottled_lightning"
+    },
+    "title": {
+      "translate": "advancements.stormcatcher.bottled_lightning.title"
+    }
   },
   "requirements": [
-    [ "has_bottled_lightning" ]
+    [
+      "has_bottled_lightning"
+    ]
   ]
 }

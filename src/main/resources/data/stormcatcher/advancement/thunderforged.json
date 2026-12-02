@@ -1,0 +1,100 @@
+{
+  "parent": "stormcatcher:stormcaller_hammer",
+  "criteria": {
+    "charged": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stormcatcher:thunderforged": "charged"
+            }
+          }
+        ]
+      }
+    },
+    "swift": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stormcatcher:thunderforged": "swift"
+            }
+          }
+        ]
+      }
+    },
+    "insulated": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stormcatcher:thunderforged": "insulated"
+            }
+          }
+        ]
+      }
+    },
+    "fleet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stormcatcher:thunderforged": "fleet"
+            }
+          }
+        ]
+      }
+    },
+    "galvanic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stormcatcher:thunderforged": "galvanic"
+            }
+          }
+        ]
+      }
+    },
+    "long_arc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "stormcatcher:thunderforged": "long_arc"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.stormcatcher.thunderforged.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.thunderforged.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:storm_anvil"
+    }
+  },
+  "requirements": [
+    [
+      "charged",
+      "swift",
+      "insulated",
+      "fleet",
+      "galvanic",
+      "long_arc"
+    ]
+  ]
+}

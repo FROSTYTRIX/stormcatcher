@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:root",
+  "criteria": {
+    "has_storm_kite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:storm_kite"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "title": {
+      "translate": "advancements.stormcatcher.storm_kite.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.storm_kite.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:storm_kite"
+    }
+  },
+  "requirements": [
+    [
+      "has_storm_kite"
+    ]
+  ]
+}

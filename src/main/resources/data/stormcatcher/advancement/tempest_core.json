@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:supercell_survivor",
+  "criteria": {
+    "has_tempest_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:tempest_core"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.stormcatcher.tempest_core.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.tempest_core.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:tempest_core"
+    }
+  },
+  "requirements": [
+    [
+      "has_tempest_core"
+    ]
+  ]
+}

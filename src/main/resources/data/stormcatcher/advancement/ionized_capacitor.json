@@ -1,0 +1,33 @@
+{
+  "parent": "stormcatcher:capacitor_bank",
+  "criteria": {
+    "has_ionized_capacitor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stormcatcher:ionized_capacitor"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.stormcatcher.ionized_capacitor.title"
+    },
+    "description": {
+      "translate": "advancements.stormcatcher.ionized_capacitor.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stormcatcher:ionized_capacitor"
+    }
+  },
+  "requirements": [
+    [
+      "has_ionized_capacitor"
+    ]
+  ]
+}

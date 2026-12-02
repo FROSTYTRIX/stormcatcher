@@ -1,5 +1,5 @@
 {
-  "parent": "stormcatcher:root",
+  "parent": "stormcatcher:lightning_rod",
   "criteria": {
     "granted": {
       "trigger": "minecraft:impossible"
