@@ -11,6 +11,7 @@ import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
@@ -124,6 +125,27 @@ public class BallLightning extends StormSpirit {
         } else if (this.tickCount > MAX_LIFETIME) {
             fade();
         }
+    }
+
+    /** It hums as it drifts, so it never sneaks up on anyone. */
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.BALL_LIGHTNING_AMBIENT.get();
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 20;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.LIGHTNING_ARC.get();
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.0F;
     }
 
     /** A glass bottle catches a wild orb. */

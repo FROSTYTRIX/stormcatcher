@@ -74,6 +74,16 @@ public class ArcWraith extends StormSpirit implements RangedAttackMob {
     }
 
     @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.75F;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.8F;
+    }
+
+    @Override
     public void performRangedAttack(LivingEntity target, float velocity) {
         if (this.level() instanceof ServerLevel level) {
             lash(level, target);

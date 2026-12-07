@@ -110,7 +110,7 @@ bottled as throwable **Bottled Lightning**. **Storm Wisps** ride in on thunderst
 | **Struck tree roots** | Lightning-struck trees now have fulgurite fused into the dirt beneath them. |
 | **Static seeks metal** | Spreading Static Charge jumps first to a creature wearing or holding metal, from twice as far. |
 | **Gathering gloom** | In the last minutes before a thunderstorm the overworld's fog and horizon darken step by step. |
-| **Cloud Whale** | A peaceful sky leviathan drifting through the Cloud Layer (y 190-230), trailing rain; in a thunderstorm its wake sometimes sends lightning to the ground. Shear its back for Nimbus. |
+| **Cloud Whale** | A peaceful sky leviathan that crosses the Cloud Layer (y 190-230), trailing rain. Listen for its song: one passes over now and then, high enough to miss if you don't look up. In a thunderstorm its wake sometimes sends lightning down, to a lightning rod if one is near. Shear its back for Nimbus. |
 | **Advancements** | A tree that doubles as a guide: four paths from the first fulgurite (the Storm Grid, from collector to Ionized Capacitor; storms, from the kite to the Tempest Core and Maul; conductor gear and galvanizing; the sky), each description hinting at how to get there. Challenges: *Lightning in a Jar*, *Human Lightning Rod* (struck 100 times, tracked by the new *Times Struck by Lightning* statistic), *Eye of the Tempest*, *Fern-Scarred* (7 Lichtenberg Marks), *Electrocuted a Whole Pond*, *Supercell Survivor* and *Weather Maker*, plus *Lightning Express* for a first Bolt Beacon ride and *Calling the Thunder* for a storm called in with a kite. |
 | **Lichtenberg Marks** | Survive a natural strike while protected (hammer, Conductivity, Thunderous or marks) and a fern-shaped scar blooms on your skin, at most one every 5 minutes, up to 7. Marks survive death and unlock: **1** Storm Sight (night vision while it thunders), **3** lightning can't hurt you, **5** Static Aura (melee attackers are Static Charged), **7** Arcing Fists (+4 bare-handed damage, arcs to two monsters). Other players see your scars, which glow during storms. |
 | **Thunderbolt Banner Pattern** | Paper + fulgurite shard. A loom pattern for banners and shields. |
@@ -186,7 +186,7 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 ./gradlew runGameTestServer  # headless server that runs the GameTest suite, then exits
 ```
 
-The 159 GameTests (`gametest/`) cover fulgurite fusion, collector charging/bottling/loot, the barometer and its pressure,
+The 161 GameTests (`gametest/`) cover fulgurite fusion, collector charging/bottling/loot, the barometer and its pressure,
 hammer arcs and overloads, lightning immunity, every storm spirit, transmutation, the Leyden Jar, the Storm Kite, every
 enchantment, Static Charge stacking and water conduction, the Grounding Rod, the Lightning Detector, storm tiers,
 conductive targeting, geode growth and generation, crop fertilizing, the Meteorologist, storm potions, the Grounded
@@ -219,3 +219,6 @@ ones are safe; `--force` regenerates everything.
 
 `TEXTURE_GUIDE.md` describes every block, item and creature texture: what it is, its size and which pixels each model
 shows. `python3 tools/uv_templates.py` (needs Pillow) draws UV templates of the shaped models into `texture_templates/`.
+
+The sounds are synthesized too: `python3 tools/generate_sounds.py` (needs numpy and `oggenc`) writes
+`src/main/resources/assets/stormcatcher/sounds/`. Name the ones to redo, for example `generate_sounds.py arc crank`.

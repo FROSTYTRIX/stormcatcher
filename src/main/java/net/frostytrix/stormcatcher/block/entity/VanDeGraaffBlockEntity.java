@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -64,7 +63,7 @@ public class VanDeGraaffBlockEntity extends BlockEntity implements ChargeBuffer 
         }
         lastCrank = now;
         player.causeFoodExhaustion(CRANK_EXHAUSTION);
-        level.playSound(null, worldPosition, SoundEvents.WOOL_HIT, SoundSource.BLOCKS, 0.6F, 0.6F + level.getRandom().nextFloat() * 0.3F);
+        level.playSound(null, worldPosition, ModSounds.GENERATOR_CRANK.get(), SoundSource.BLOCKS, 0.8F, 0.85F + 0.35F * progressPercent() / 100.0F);
         progress++;
         setChanged();
         if (progress < StormcatcherConfig.GENERATOR_CRANKS_PER_CHARGE.get()) {

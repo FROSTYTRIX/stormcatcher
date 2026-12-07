@@ -27,6 +27,7 @@
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:cloud_whale",
+      "scale": 0.4,
       "name": "stormcatcher.almanac.entry.small_creatures.page5.title",
       "text": "stormcatcher.almanac.entry.small_creatures.page5"
     }

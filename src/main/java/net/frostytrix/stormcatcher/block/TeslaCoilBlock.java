@@ -48,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
 public class TeslaCoilBlock extends BaseEntityBlock {
     public static final MapCodec<TeslaCoilBlock> CODEC = simpleCodec(TeslaCoilBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
-    /** Mirrors "has charge left" for the client-side crackle. */
+    /** Mirrors "has charge left" for the client-side sparks and hum. */
     public static final BooleanProperty CHARGED = BooleanProperty.create("charged");
 
     private static final VoxelShape SHAPE = Shapes.or(
@@ -131,7 +131,14 @@ public class TeslaCoilBlock extends BaseEntityBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(CHARGED) && !state.getValue(POWERED) && random.nextInt(3) == 0) {
+        if (!state.getValue(CHARGED) || state.getValue(POWERED)) {
+            return;
+        }
+        if (random.nextInt(8) == 0) {
+            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, ModSounds.TESLA_COIL_HUM.get(), SoundSource.BLOCKS,
+                    0.6F, 0.95F + random.nextFloat() * 0.1F, false);
+        }
+        if (random.nextInt(3) == 0) {
             level.addParticle(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.75 + random.nextDouble() * 0.3,
                     pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0.0, 0.0, 0.0);
         }

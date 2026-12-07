@@ -1,7 +1,9 @@
 package net.frostytrix.stormcatcher.entity;
 
 import java.util.EnumSet;
+import java.util.Optional;
 import net.frostytrix.stormcatcher.registry.ModItems;
+import net.frostytrix.stormcatcher.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -26,17 +28,21 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.ItemAbilities;
 
 /**
- * A peaceful leviathan of the Cloud Layer. It drifts slowly between {@link #MIN_ALTITUDE} and {@link #MAX_ALTITUDE},
- * trailing rain, and in a thunderstorm its wake now and then sends natural lightning to the ground far below. Shear its
- * back for {@link #MIN_NIMBUS}-{@link #MAX_NIMBUS} Nimbus; the cloud regrows in {@link #REGROW_TICKS} ticks.
+ * A peaceful leviathan of the Cloud Layer. It crosses the sky slowly between {@link #MIN_ALTITUDE} and
+ * {@link #MAX_ALTITUDE}, trailing rain and singing loud enough to be heard on the ground. In a thunderstorm its wake now
+ * and then sends natural lightning down, to a lightning rod if there is one. Shear its back for
+ * {@link #MIN_NIMBUS}-{@link #MAX_NIMBUS} Nimbus; the cloud regrows in {@link #REGROW_TICKS} ticks.
  */
 public class CloudWhale extends FlyingMob {
     public static final int MIN_ALTITUDE = 190;
@@ -46,6 +52,14 @@ public class CloudWhale extends FlyingMob {
     public static final int REGROW_TICKS = 6000;
     /** One in this many ticks, in a thunderstorm, the whale's wake sends a bolt down. */
     public static final int WAKE_STRIKE_CHANCE = 600;
+    /** How near a lightning rod draws the wake's bolts, as it does any natural lightning. */
+    private static final int ROD_RANGE = 128;
+    /** The whale is gone once no player is within this many blocks of the spot below it, however high it swims. */
+    public static final double DESPAWN_RANGE = 128.0;
+    private static final double VIEW_RANGE = 256.0;
+    /** Carries 224 blocks: from the clouds to sea level. */
+    private static final float SONG_VOLUME = 14.0F;
+    private static final int SONG_INTERVAL = 500;
     private static final EntityDataAccessor<Boolean> SHEARED = SynchedEntityData.defineId(CloudWhale.class, EntityDataSerializers.BOOLEAN);
     private static final String TAG_REGROW = "Regrow";
 
@@ -100,7 +114,7 @@ public class CloudWhale extends FlyingMob {
         }
     }
 
-    /** A natural bolt on the ground below the whale. Returns it, or null if nothing below was loaded. */
+    /** A natural bolt on the ground below the whale, or on a rod near there. Returns it, or null if nothing below was loaded. */
     public LightningBolt wakeStrike(ServerLevel level) {
         BlockPos column = this.blockPosition().offset(this.random.nextInt(9) - 4, 0, this.random.nextInt(9) - 4);
         if (!level.isLoaded(column)) {
@@ -112,10 +126,37 @@ public class CloudWhale extends FlyingMob {
         }
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt != null) {
-            bolt.moveTo(Vec3.atBottomCenterOf(ground));
+            bolt.moveTo(Vec3.atBottomCenterOf(nearestRod(level, ground).map(BlockPos::above).orElse(ground)));
             level.addFreshEntity(bolt);
         }
         return bolt;
+    }
+
+    /** The closest lightning rod with nothing above it, by the rule natural lightning follows. */
+    private static Optional<BlockPos> nearestRod(ServerLevel level, BlockPos ground) {
+        return level.getPoiManager().findClosest(type -> type.is(PoiTypes.LIGHTNING_ROD),
+                rod -> rod.getY() == level.getHeight(Heightmap.Types.WORLD_SURFACE, rod.getX(), rod.getZ()) - 1,
+                ground, ROD_RANGE, PoiManager.Occupancy.ANY);
+    }
+
+    /** Measured flat, so a whale overhead counts as near. */
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return this.level().players().stream()
+                .noneMatch(player -> player.position().subtract(this.position()).horizontalDistanceSqr() < DESPAWN_RANGE * DESPAWN_RANGE);
+    }
+
+    /** Seen from the ground. */
+    @Override
+    public boolean shouldRenderAtSqrDistance(double distance) {
+        double range = VIEW_RANGE * getViewScale();
+        return distance < range * range;
+    }
+
+    /** It is drawn much longer than its hitbox. */
+    @Override
+    public AABB getBoundingBoxForCulling() {
+        return this.getBoundingBox().inflate(4.0, 1.0, 4.0);
     }
 
     @Override
@@ -144,27 +185,37 @@ public class CloudWhale extends FlyingMob {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.ELDER_GUARDIAN_AMBIENT;
+        return ModSounds.CLOUD_WHALE_AMBIENT.get();
+    }
+
+    @Override
+    public void playAmbientSound() {
+        this.playSound(getAmbientSound(), SONG_VOLUME, getVoicePitch());
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ELDER_GUARDIAN_HURT;
+        return ModSounds.CLOUD_WHALE_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ELDER_GUARDIAN_DEATH;
+        return ModSounds.CLOUD_WHALE_DEATH.get();
     }
 
     @Override
     public float getVoicePitch() {
-        return 0.4F + this.random.nextFloat() * 0.1F;
+        return 0.9F + this.random.nextFloat() * 0.2F;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 2.0F;
     }
 
     @Override
     public int getAmbientSoundInterval() {
-        return 240;
+        return SONG_INTERVAL;
     }
 
     @Override
@@ -209,9 +260,10 @@ public class CloudWhale extends FlyingMob {
         }
     }
 
-    /** Picks a new point in the cloud band now and then and drifts there. */
+    /** Swims on across the cloud band, bending a little one way or the other, and turns away from what it bumps into. */
     static class DriftGoal extends Goal {
-        private static final int RANGE = 24;
+        private static final double RANGE = 24.0;
+        private static final float MAX_TURN = 30.0F;
         private final CloudWhale whale;
 
         DriftGoal(CloudWhale whale) {
@@ -222,7 +274,7 @@ public class CloudWhale extends FlyingMob {
         @Override
         public boolean canUse() {
             MoveControl control = whale.getMoveControl();
-            return !control.hasWanted() || whale.getRandom().nextInt(80) == 0;
+            return !control.hasWanted() || whale.horizontalCollision || whale.getRandom().nextInt(80) == 0;
         }
 
         @Override
@@ -233,10 +285,10 @@ public class CloudWhale extends FlyingMob {
         @Override
         public void start() {
             RandomSource random = whale.getRandom();
-            double x = whale.getX() + (random.nextDouble() * 2.0 - 1.0) * RANGE;
+            float turn = (random.nextFloat() * 2.0F - 1.0F) * (whale.horizontalCollision ? 180.0F : MAX_TURN);
+            Vec3 ahead = Vec3.directionFromRotation(0.0F, whale.getYRot() + turn).scale(RANGE);
             double y = Mth.clamp(whale.getY() + (random.nextDouble() * 2.0 - 1.0) * 4.0, MIN_ALTITUDE, MAX_ALTITUDE);
-            double z = whale.getZ() + (random.nextDouble() * 2.0 - 1.0) * RANGE;
-            whale.getMoveControl().setWantedPosition(x, y, z, 1.0);
+            whale.getMoveControl().setWantedPosition(whale.getX() + ahead.x, y, whale.getZ() + ahead.z, 1.0);
         }
     }
 }

@@ -2,72 +2,110 @@
   "entity.storm_wisp.ambient": {
     "subtitle": "subtitles.stormcatcher.storm_wisp.ambient",
     "sounds": [
-      {
-        "name": "minecraft:entity.blaze.ambient",
-        "type": "event",
-        "pitch": 1.6,
-        "volume": 0.5
-      }
+      "stormcatcher:wisp_ambient1",
+      "stormcatcher:wisp_ambient2",
+      "stormcatcher:wisp_ambient3"
     ]
   },
   "entity.storm_wisp.hurt": {
     "subtitle": "subtitles.stormcatcher.storm_wisp.hurt",
     "sounds": [
-      {
-        "name": "minecraft:entity.blaze.hurt",
-        "type": "event",
-        "pitch": 1.5
-      }
+      "stormcatcher:wisp_hurt1",
+      "stormcatcher:wisp_hurt2"
     ]
   },
   "entity.storm_wisp.death": {
     "subtitle": "subtitles.stormcatcher.storm_wisp.death",
     "sounds": [
-      {
-        "name": "minecraft:entity.blaze.death",
-        "type": "event",
-        "pitch": 1.4
-      }
+      "stormcatcher:wisp_death"
     ]
   },
   "entity.storm_wisp.shoot": {
     "subtitle": "subtitles.stormcatcher.storm_wisp.shoot",
     "sounds": [
+      "stormcatcher:wisp_shoot1",
+      "stormcatcher:wisp_shoot2"
+    ]
+  },
+  "entity.ball_lightning.ambient": {
+    "subtitle": "subtitles.stormcatcher.ball_lightning.ambient",
+    "sounds": [
       {
-        "name": "minecraft:entity.breeze.shoot",
-        "type": "event",
-        "pitch": 1.5
+        "name": "stormcatcher:tesla_hum1",
+        "pitch": 1.3,
+        "volume": 0.8
+      },
+      {
+        "name": "stormcatcher:tesla_hum2",
+        "pitch": 1.3,
+        "volume": 0.8
       }
     ]
   },
-  "block.storm_collector.charge": {
-    "subtitle": "subtitles.stormcatcher.storm_collector.charge",
+  "entity.cloud_whale.ambient": {
+    "subtitle": "subtitles.stormcatcher.cloud_whale.ambient",
     "sounds": [
-      {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 1.4
-      }
+      "stormcatcher:cloud_whale_ambient1",
+      "stormcatcher:cloud_whale_ambient2",
+      "stormcatcher:cloud_whale_ambient3"
     ]
   },
-  "item.stormcaller_hammer.arc": {
-    "subtitle": "subtitles.stormcatcher.stormcaller_hammer.arc",
+  "entity.cloud_whale.hurt": {
+    "subtitle": "subtitles.stormcatcher.cloud_whale.hurt",
     "sounds": [
-      {
-        "name": "minecraft:item.trident.thunder",
-        "type": "event",
-        "pitch": 2.0,
-        "volume": 0.35
-      }
+      "stormcatcher:cloud_whale_hurt"
+    ]
+  },
+  "entity.cloud_whale.death": {
+    "subtitle": "subtitles.stormcatcher.cloud_whale.death",
+    "sounds": [
+      "stormcatcher:cloud_whale_death"
     ]
   },
   "entity.player.metal_crackle": {
     "subtitle": "subtitles.stormcatcher.metal_crackle",
     "sounds": [
+      "stormcatcher:metal_crackle1",
+      "stormcatcher:metal_crackle2",
+      "stormcatcher:metal_crackle3"
+    ]
+  },
+  "item.stormcaller_hammer.arc": {
+    "subtitle": "subtitles.stormcatcher.stormcaller_hammer.arc",
+    "sounds": [
+      "stormcatcher:arc1",
+      "stormcatcher:arc2",
+      "stormcatcher:arc3",
+      "stormcatcher:arc4"
+    ]
+  },
+  "block.storm_collector.charge": {
+    "subtitle": "subtitles.stormcatcher.storm_collector.charge",
+    "sounds": [
+      "stormcatcher:charge1",
+      "stormcatcher:charge2",
+      "stormcatcher:charge3"
+    ]
+  },
+  "block.tesla_coil.hum": {
+    "subtitle": "subtitles.stormcatcher.tesla_coil.hum",
+    "sounds": [
       {
-        "name": "minecraft:random/fizz",
-        "pitch": 1.6
+        "name": "stormcatcher:tesla_hum1",
+        "volume": 0.4
+      },
+      {
+        "name": "stormcatcher:tesla_hum2",
+        "volume": 0.4
       }
+    ]
+  },
+  "block.van_de_graaff_generator.crank": {
+    "subtitle": "subtitles.stormcatcher.van_de_graaff_generator.crank",
+    "sounds": [
+      "stormcatcher:crank1",
+      "stormcatcher:crank2",
+      "stormcatcher:crank3"
     ]
   }
 }

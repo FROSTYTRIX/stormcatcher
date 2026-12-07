@@ -144,6 +144,16 @@ public class Thunderhead extends StormSpirit {
         return bolt;
     }
 
+    @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.65F;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.8F;
+    }
+
     /** Other storms' lightning feeds it like any storm spirit; its own bolts don't. */
     @Override
     public void thunderHit(ServerLevel level, LightningBolt lightning) {

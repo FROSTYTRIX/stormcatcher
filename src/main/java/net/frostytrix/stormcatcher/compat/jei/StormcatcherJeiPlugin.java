@@ -74,6 +74,7 @@ public class StormcatcherJeiPlugin implements IModPlugin {
         }
 
         @Override
+        @SuppressWarnings("deprecation") // Still abstract, so it has to be here.
         public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
             return getSubtypeData(stack, context) == null ? "" : "charged";
         }

@@ -42,6 +42,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -66,6 +67,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -280,5 +282,46 @@ public final class StormHorizonGameTests {
         level.getEntitiesOfClass(ItemEntity.class, whale.getBoundingBox().inflate(3.0)).forEach(ItemEntity::discard);
         whale.discard();
         helper.succeed();
+    }
+
+    /** Own batch: for a moment, the level has a player. */
+    @GameTest(template = PLATFORM, batch = "cloud_whale")
+    public static void cloudWhalesPassOverTheGround(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos ground = helper.absolutePos(CENTER);
+        ServerPlayer player = FakePlayerFactory.getMinecraft(level);
+        CloudWhale whale = CloudWhales.spawnAt(level, ground.above(150));
+        helper.assertTrue(whale != null, "A whale fits in the open sky");
+        level.players().add(player);
+        try {
+            player.moveTo(ground, 0.0F, 0.0F);
+            whale.checkDespawn();
+            helper.assertFalse(whale.isRemoved(), "A whale high overhead stays");
+            player.moveTo(ground.east((int) CloudWhale.DESPAWN_RANGE + 2), 0.0F, 0.0F);
+            whale.checkDespawn();
+            helper.assertTrue(whale.isRemoved(), "...until it has swum out of sight");
+        } finally {
+            level.players().remove(player);
+            whale.discard();
+        }
+        helper.succeed();
+    }
+
+    /** Own batch: the closest rod has to be this one. */
+    @GameTest(template = PLATFORM, batch = "cloud_whale_rod", skyAccess = true)
+    public static void whaleLightningFindsRods(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos rod = helper.absolutePos(CENTER.above());
+        level.setBlockAndUpdate(rod, Blocks.LIGHTNING_ROD.defaultBlockState());
+        helper.runAfterDelay(2, () -> {
+            CloudWhale whale = CloudWhales.spawnAt(level, rod.above(30));
+            helper.assertTrue(whale != null, "A whale fits in the open sky");
+            LightningBolt bolt = whale.wakeStrike(level);
+            whale.discard();
+            helper.assertTrue(bolt != null, "The wake sends a bolt down");
+            bolt.discard();
+            helper.assertTrue(bolt.blockPosition().equals(rod.above()), "...to the lightning rod, not just anywhere below");
+            helper.succeed();
+        });
     }
 }

@@ -108,6 +108,16 @@ public class TempestElemental extends ArcWraith {
     }
 
     @Override
+    public float getVoicePitch() {
+        return super.getVoicePitch() * 0.7F;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.5F;
+    }
+
+    @Override
     public void thunderHit(ServerLevel level, LightningBolt lightning) {
         if (!lightning.getTags().contains(OWN_BOLT_TAG)) {
             super.thunderHit(level, lightning);

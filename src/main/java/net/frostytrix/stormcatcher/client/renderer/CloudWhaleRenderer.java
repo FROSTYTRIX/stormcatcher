@@ -9,14 +9,14 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-/** The Cloud Whale, drawn large; a sheared one shows its thinned, grey-blue back. */
+/** The Cloud Whale, drawn nine blocks long; a sheared one shows its thinned, grey-blue back. */
 public class CloudWhaleRenderer extends MobRenderer<CloudWhale, CloudWhaleModel<CloudWhale>> {
     private static final ResourceLocation TEXTURE = Stormcatcher.id("textures/entity/cloud_whale/cloud_whale.png");
     private static final ResourceLocation SHEARED = Stormcatcher.id("textures/entity/cloud_whale/cloud_whale_sheared.png");
-    private static final float SCALE = 1.6F;
+    private static final float SCALE = 3.0F;
 
     public CloudWhaleRenderer(EntityRendererProvider.Context context) {
-        super(context, new CloudWhaleModel<>(context.bakeLayer(ModModelLayers.CLOUD_WHALE)), 1.6F);
+        super(context, new CloudWhaleModel<>(context.bakeLayer(ModModelLayers.CLOUD_WHALE)), 2.5F);
     }
 
     @Override
