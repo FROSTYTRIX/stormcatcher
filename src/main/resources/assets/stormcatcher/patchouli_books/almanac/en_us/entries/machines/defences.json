@@ -2,16 +2,23 @@
   "name": "stormcatcher.almanac.entry.defences.name",
   "icon": "stormcatcher:shock_fence",
   "category": "stormcatcher:machines",
-  "sortnum": 11,
+  "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:shock_fence",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:shock_fence",
       "text": "stormcatcher.almanac.entry.defences.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:electrified_copper_door",
+      "title": "stormcatcher.almanac.entry.defences.page2.title",
       "text": "stormcatcher.almanac.entry.defences.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.defences.page3.title",
+      "text": "stormcatcher.almanac.entry.defences.page3"
     }
   ]
 }

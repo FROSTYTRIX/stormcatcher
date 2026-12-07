@@ -166,7 +166,8 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 ## Optional integrations
 
 - **Tech mods**: the Storm Transformer exposes NeoForge Energy, so any FE cable or machine can use storm charge.
-- **Patchouli**: the *Storm Chaser's Almanac* (book + fulgurite shard), 29 entries in six chapters.
+- **Patchouli**: the *Storm Chaser's Almanac* (book + fulgurite shard), 30 entries in six chapters, with recipes, creature
+  pages and a Storm Array you can project into the world.
 - **JEI**: a *Lightning Transmutation* category lists every transmutation recipe with its chance and conditions, and an
   *Arc Smelting* category shows the Arc Furnace's recipes and their spark cost. Galvanizing, insulating and Storm Rockets
   show as ordinary crafting recipes, and info pages say where to find what no recipe makes.
@@ -181,7 +182,7 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 
 ```bash
 ./gradlew build              # jar in build/libs/
-./gradlew runClient          # dev client
+./gradlew runClient          # dev client (-PquickPlay=<world folder> opens a world straight away)
 ./gradlew runGameTestServer  # headless server that runs the GameTest suite, then exits
 ```
 

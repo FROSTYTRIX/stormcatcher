@@ -2,16 +2,22 @@
   "name": "stormcatcher.almanac.entry.kite.name",
   "icon": "stormcatcher:storm_kite",
   "category": "stormcatcher:charge",
-  "sortnum": 7,
+  "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:storm_kite",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:storm_kite",
       "text": "stormcatcher.almanac.entry.kite.page1"
     },
     {
       "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.kite.page2.title",
       "text": "stormcatcher.almanac.entry.kite.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.kite.page3.title",
+      "text": "stormcatcher.almanac.entry.kite.page3"
     }
   ]
 }

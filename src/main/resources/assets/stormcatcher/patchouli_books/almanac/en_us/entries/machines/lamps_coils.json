@@ -2,16 +2,22 @@
   "name": "stormcatcher.almanac.entry.lamps_coils.name",
   "icon": "stormcatcher:tesla_coil",
   "category": "stormcatcher:machines",
-  "sortnum": 10,
+  "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:tesla_coil",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:arc_lamp",
       "text": "stormcatcher.almanac.entry.lamps_coils.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:tesla_coil",
       "text": "stormcatcher.almanac.entry.lamps_coils.page2"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:spark_gap",
+      "text": "stormcatcher.almanac.entry.lamps_coils.page3"
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
   "name": "stormcatcher.almanac.entry.places.name",
-  "icon": "stormcatcher:nimbus",
+  "icon": "stormcatcher:thunderstruck_log",
   "category": "stormcatcher:world",
-  "sortnum": 28,
+  "sortnum": 4,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:nimbus",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.places.page1"
     },
     {
       "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.places.page2.title",
       "text": "stormcatcher.almanac.entry.places.page2"
     }
   ]

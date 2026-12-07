@@ -2,16 +2,33 @@
   "name": "stormcatcher.almanac.entry.armour.name",
   "icon": "stormcatcher:conductor_chestplate",
   "category": "stormcatcher:gear",
-  "sortnum": 17,
+  "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:conductor_chestplate",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:conductor_helmet",
       "text": "stormcatcher.almanac.entry.armour.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:conductor_chestplate",
+      "title": "stormcatcher.almanac.entry.armour.page2.title",
       "text": "stormcatcher.almanac.entry.armour.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.armour.page3.title",
+      "text": "stormcatcher.almanac.entry.armour.page3"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:grounding_boots",
+      "text": "stormcatcher.almanac.entry.armour.page4"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:magnet_boots",
+      "text": "stormcatcher.almanac.entry.armour.page5"
     }
   ]
 }

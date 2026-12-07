@@ -2,16 +2,22 @@
   "name": "stormcatcher.almanac.entry.maul.name",
   "icon": "stormcatcher:tempest_maul",
   "category": "stormcatcher:gear",
-  "sortnum": 16,
+  "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:tempest_maul",
+      "type": "patchouli:smithing",
+      "recipe": "stormcatcher:tempest_maul",
       "text": "stormcatcher.almanac.entry.maul.page1"
     },
     {
       "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.maul.page2.title",
       "text": "stormcatcher.almanac.entry.maul.page2"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:tempest_core",
+      "text": "stormcatcher.almanac.entry.maul.page3"
     }
   ]
 }

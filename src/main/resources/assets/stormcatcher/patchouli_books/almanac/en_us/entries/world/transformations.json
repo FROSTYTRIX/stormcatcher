@@ -1,16 +1,16 @@
 {
   "name": "stormcatcher.almanac.entry.transformations.name",
-  "icon": "minecraft:sheep_spawn_egg",
+  "icon": "minecraft:saddle",
   "category": "stormcatcher:world",
-  "sortnum": 27,
+  "sortnum": 3,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "minecraft:sheep_spawn_egg",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.transformations.page1"
     },
     {
       "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.transformations.page2.title",
       "text": "stormcatcher.almanac.entry.transformations.page2"
     }
   ]

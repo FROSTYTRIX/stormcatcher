@@ -1,0 +1,22 @@
+{
+  "name": "stormcatcher.almanac.entry.metal.name",
+  "icon": "minecraft:iron_chestplate",
+  "category": "stormcatcher:basics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "stormcatcher.almanac.entry.metal.page1"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.metal.page2.title",
+      "text": "stormcatcher.almanac.entry.metal.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.metal.page3.title",
+      "text": "stormcatcher.almanac.entry.metal.page3"
+    }
+  ]
+}

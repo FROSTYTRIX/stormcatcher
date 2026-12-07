@@ -2,15 +2,15 @@
   "name": "stormcatcher.almanac.entry.static_charge.name",
   "icon": "stormcatcher:static_essence",
   "category": "stormcatcher:basics",
-  "sortnum": 3,
+  "sortnum": 4,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:static_essence",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.static_charge.page1"
     },
     {
       "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.static_charge.page2.title",
       "text": "stormcatcher.almanac.entry.static_charge.page2"
     }
   ]

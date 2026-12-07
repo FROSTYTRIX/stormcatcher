@@ -2,16 +2,37 @@
   "name": "stormcatcher.almanac.entry.tools.name",
   "icon": "stormcatcher:stormglass_spyglass",
   "category": "stormcatcher:gear",
-  "sortnum": 19,
+  "sortnum": 5,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:stormglass_spyglass",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:strike_compass",
       "text": "stormcatcher.almanac.entry.tools.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:stormglass_spyglass",
       "text": "stormcatcher.almanac.entry.tools.page2"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:electromagnet",
+      "text": "stormcatcher.almanac.entry.tools.page3"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:galvanic_pickaxe",
+      "text": "stormcatcher.almanac.entry.tools.page4"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:tesla_gauntlet",
+      "text": "stormcatcher.almanac.entry.tools.page5"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:raincloud_crown",
+      "text": "stormcatcher.almanac.entry.tools.page6"
     }
   ]
 }

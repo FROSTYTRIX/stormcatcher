@@ -2,16 +2,43 @@
   "name": "stormcatcher.almanac.entry.spirits.name",
   "icon": "stormcatcher:storm_wisp_spawn_egg",
   "category": "stormcatcher:creatures",
-  "sortnum": 21,
+  "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:storm_wisp_spawn_egg",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.spirits.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:storm_wisp",
+      "name": "stormcatcher.almanac.entry.spirits.page2.title",
       "text": "stormcatcher.almanac.entry.spirits.page2"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:spark",
+      "text": "stormcatcher.almanac.entry.spirits.page3"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:ball_lightning",
+      "text": "stormcatcher.almanac.entry.spirits.page4"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:thunderhead",
+      "text": "stormcatcher.almanac.entry.spirits.page5"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:arc_wraith",
+      "text": "stormcatcher.almanac.entry.spirits.page6"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:tempest_elemental",
+      "name": "stormcatcher.almanac.entry.spirits.page7.title",
+      "text": "stormcatcher.almanac.entry.spirits.page7"
     }
   ]
 }

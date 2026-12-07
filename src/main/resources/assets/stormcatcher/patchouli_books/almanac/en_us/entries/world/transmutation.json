@@ -2,12 +2,21 @@
   "name": "stormcatcher.almanac.entry.transmutation.name",
   "icon": "stormcatcher:charged_copper_ingot",
   "category": "stormcatcher:world",
-  "sortnum": 26,
+  "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:charged_copper_ingot",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.transmutation.page1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "stormcatcher:storm_tome",
+      "text": "stormcatcher.almanac.entry.transmutation.page2"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:cauldron",
+      "text": "stormcatcher.almanac.entry.transmutation.page3"
     }
   ]
 }

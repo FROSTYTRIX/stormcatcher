@@ -5,13 +5,18 @@
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:storm_barometer",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.storm_fronts.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:storm_barometer",
       "text": "stormcatcher.almanac.entry.storm_fronts.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.storm_fronts.page3.title",
+      "text": "stormcatcher.almanac.entry.storm_fronts.page3"
     }
   ]
 }

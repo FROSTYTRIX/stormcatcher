@@ -2,16 +2,22 @@
   "name": "stormcatcher.almanac.entry.arc_furnace.name",
   "icon": "stormcatcher:arc_furnace",
   "category": "stormcatcher:machines",
-  "sortnum": 12,
+  "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:arc_furnace",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:arc_furnace",
       "text": "stormcatcher.almanac.entry.arc_furnace.page1"
     },
     {
       "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.arc_furnace.page2.title",
       "text": "stormcatcher.almanac.entry.arc_furnace.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.arc_furnace.page3.title",
+      "text": "stormcatcher.almanac.entry.arc_furnace.page3"
     }
   ]
 }

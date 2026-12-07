@@ -2,16 +2,28 @@
   "name": "stormcatcher.almanac.entry.stormless.name",
   "icon": "stormcatcher:van_de_graaff_generator",
   "category": "stormcatcher:charge",
-  "sortnum": 8,
+  "sortnum": 3,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:van_de_graaff_generator",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:van_de_graaff_generator",
+      "title": "stormcatcher.almanac.entry.stormless.page1.title",
       "text": "stormcatcher.almanac.entry.stormless.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:aeolian_turbine",
       "text": "stormcatcher.almanac.entry.stormless.page2"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:treadmill",
+      "text": "stormcatcher.almanac.entry.stormless.page3"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:static_gloves",
+      "text": "stormcatcher.almanac.entry.stormless.page4"
     }
   ]
 }

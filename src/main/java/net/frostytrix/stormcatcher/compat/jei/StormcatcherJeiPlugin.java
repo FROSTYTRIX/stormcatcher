@@ -3,14 +3,19 @@ package net.frostytrix.stormcatcher.compat.jei;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import javax.annotation.Nullable;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.frostytrix.stormcatcher.Stormcatcher;
+import net.frostytrix.stormcatcher.item.ChargeStorageItem;
 import net.frostytrix.stormcatcher.item.LeydenJarItem;
 import net.frostytrix.stormcatcher.recipe.LightningTransmutationRecipe;
 import net.frostytrix.stormcatcher.registry.ModDataComponents;
@@ -47,6 +52,31 @@ public class StormcatcherJeiPlugin implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return UID;
+    }
+
+    /** A charged hammer or jar is listed apart from an empty one; recipes don't mind how full it is. */
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        for (Item item : BuiltInRegistries.ITEM) {
+            if (item instanceof ChargeStorageItem) {
+                registration.registerSubtypeInterpreter(item, ChargeSubtype.INSTANCE);
+            }
+        }
+    }
+
+    private enum ChargeSubtype implements ISubtypeInterpreter<ItemStack> {
+        INSTANCE;
+
+        @Override
+        @Nullable
+        public Object getSubtypeData(ItemStack stack, UidContext context) {
+            return context == UidContext.Ingredient && StormCharge.get(stack) > 0 ? "charged" : null;
+        }
+
+        @Override
+        public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+            return getSubtypeData(stack, context) == null ? "" : "charged";
+        }
     }
 
     @Override

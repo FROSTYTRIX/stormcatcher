@@ -1,0 +1,23 @@
+{
+  "name": "stormcatcher.almanac.entry.ammo.name",
+  "icon": "stormcatcher:conductive_arrow",
+  "category": "stormcatcher:gear",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:conductive_arrow",
+      "text": "stormcatcher.almanac.entry.ammo.page1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:thunder_charge",
+      "text": "stormcatcher.almanac.entry.ammo.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.ammo.page3.title",
+      "text": "stormcatcher.almanac.entry.ammo.page3"
+    }
+  ]
+}

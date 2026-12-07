@@ -1,17 +1,23 @@
 {
   "name": "stormcatcher.almanac.entry.natural_lightning.name",
-  "icon": "stormcatcher:bottled_lightning",
+  "icon": "minecraft:lightning_rod",
   "category": "stormcatcher:basics",
-  "sortnum": 2,
+  "sortnum": 3,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:bottled_lightning",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.natural_lightning.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:grounding_rod",
+      "title": "stormcatcher.almanac.entry.natural_lightning.page2.title",
       "text": "stormcatcher.almanac.entry.natural_lightning.page2"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:lightning_detector",
+      "text": "stormcatcher.almanac.entry.natural_lightning.page3"
     }
   ]
 }

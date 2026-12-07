@@ -1,17 +1,30 @@
 {
   "name": "stormcatcher.almanac.entry.grid.name",
-  "icon": "stormcatcher:copper_cable",
+  "icon": "stormcatcher:capacitor_bank",
   "category": "stormcatcher:charge",
-  "sortnum": 9,
+  "sortnum": 4,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:copper_cable",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:capacitor_bank",
+      "title": "stormcatcher.almanac.entry.grid.page1.title",
       "text": "stormcatcher.almanac.entry.grid.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:copper_cable",
       "text": "stormcatcher.almanac.entry.grid.page2"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:storm_transformer",
+      "title": "stormcatcher.almanac.entry.grid.page3.title",
+      "text": "stormcatcher.almanac.entry.grid.page3"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:ionized_capacitor",
+      "text": "stormcatcher.almanac.entry.grid.page4"
     }
   ]
 }

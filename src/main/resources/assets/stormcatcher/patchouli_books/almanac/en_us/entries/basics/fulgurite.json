@@ -1,17 +1,23 @@
 {
   "name": "stormcatcher.almanac.entry.fulgurite.name",
-  "icon": "stormcatcher:fulgurite",
+  "icon": "stormcatcher:fulgurite_shard",
   "category": "stormcatcher:basics",
-  "sortnum": 1,
+  "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "item": "stormcatcher:fulgurite",
+      "item": "stormcatcher:fulgurite_shard",
       "text": "stormcatcher.almanac.entry.fulgurite.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:polished_fulgurite",
       "text": "stormcatcher.almanac.entry.fulgurite.page2"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.fulgurite.page3.title",
+      "text": "stormcatcher.almanac.entry.fulgurite.page3"
     }
   ]
 }

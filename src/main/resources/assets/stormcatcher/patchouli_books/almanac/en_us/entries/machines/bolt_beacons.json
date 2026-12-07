@@ -2,16 +2,27 @@
   "name": "stormcatcher.almanac.entry.bolt_beacons.name",
   "icon": "stormcatcher:bolt_beacon",
   "category": "stormcatcher:machines",
-  "sortnum": 14,
+  "sortnum": 4,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:bolt_beacon",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:bolt_beacon",
       "text": "stormcatcher.almanac.entry.bolt_beacons.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:tuning_fork",
       "text": "stormcatcher.almanac.entry.bolt_beacons.page2"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:tesla_tower",
+      "text": "stormcatcher.almanac.entry.bolt_beacons.page3"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:tesla_receiver",
+      "text": "stormcatcher.almanac.entry.bolt_beacons.page4"
     }
   ]
 }

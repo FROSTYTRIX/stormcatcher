@@ -2,15 +2,16 @@
   "name": "stormcatcher.almanac.entry.shields_spears.name",
   "icon": "stormcatcher:storm_shield",
   "category": "stormcatcher:gear",
-  "sortnum": 18,
+  "sortnum": 3,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:storm_shield",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:storm_shield",
       "text": "stormcatcher.almanac.entry.shields_spears.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:fulgur_lance",
       "text": "stormcatcher.almanac.entry.shields_spears.page2"
     }
   ]

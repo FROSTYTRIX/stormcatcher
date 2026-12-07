@@ -2,16 +2,46 @@
   "name": "stormcatcher.almanac.entry.collector.name",
   "icon": "stormcatcher:storm_collector",
   "category": "stormcatcher:charge",
-  "sortnum": 5,
+  "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:storm_collector",
+      "type": "patchouli:crafting",
+      "recipe": "stormcatcher:storm_collector",
       "text": "stormcatcher.almanac.entry.collector.page1"
     },
     {
       "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.collector.page2.title",
       "text": "stormcatcher.almanac.entry.collector.page2"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "multiblock": {
+        "pattern": [
+          [
+            "___",
+            "_L_",
+            "___"
+          ],
+          [
+            "R_R",
+            "_0_",
+            "R_R"
+          ]
+        ],
+        "mapping": {
+          "0": "stormcatcher:storm_collector",
+          "L": "stormcatcher:fulgurite_lens",
+          "R": "minecraft:lightning_rod"
+        }
+      },
+      "name": "stormcatcher.almanac.entry.collector.page3.title",
+      "text": "stormcatcher.almanac.entry.collector.page3"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "stormcatcher.almanac.entry.collector.page4.title",
+      "text": "stormcatcher.almanac.entry.collector.page4"
     }
   ]
 }

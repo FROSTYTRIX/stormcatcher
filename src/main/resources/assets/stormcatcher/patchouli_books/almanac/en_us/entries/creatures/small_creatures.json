@@ -2,16 +2,33 @@
   "name": "stormcatcher.almanac.entry.small_creatures.name",
   "icon": "stormcatcher:glasscrab_spawn_egg",
   "category": "stormcatcher:creatures",
-  "sortnum": 22,
+  "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:spotlight",
-      "item": "stormcatcher:glasscrab_spawn_egg",
+      "type": "patchouli:text",
       "text": "stormcatcher.almanac.entry.small_creatures.page1"
     },
     {
-      "type": "patchouli:text",
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:glasscrab",
       "text": "stormcatcher.almanac.entry.small_creatures.page2"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:static_mite",
+      "name": "stormcatcher.almanac.entry.small_creatures.page3.title",
+      "text": "stormcatcher.almanac.entry.small_creatures.page3"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:arc_eel",
+      "text": "stormcatcher.almanac.entry.small_creatures.page4"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "stormcatcher:cloud_whale",
+      "name": "stormcatcher.almanac.entry.small_creatures.page5.title",
+      "text": "stormcatcher.almanac.entry.small_creatures.page5"
     }
   ]
 }
