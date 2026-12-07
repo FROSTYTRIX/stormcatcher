@@ -168,11 +168,14 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 - **Tech mods**: the Storm Transformer exposes NeoForge Energy, so any FE cable or machine can use storm charge.
 - **Patchouli**: the *Storm Chaser's Almanac* (book + fulgurite shard), 29 entries in six chapters.
 - **JEI**: a *Lightning Transmutation* category lists every transmutation recipe with its chance and conditions, and an
-  *Arc Smelting* category shows the Arc Furnace's recipes and their spark cost.
+  *Arc Smelting* category shows the Arc Furnace's recipes and their spark cost. Galvanizing, insulating and Storm Rockets
+  show as ordinary crafting recipes, and info pages say where to find what no recipe makes.
 - **Jade**: Storm Collector, Tesla Coil, Capacitor Bank, Van de Graaff Generator, Electro-Fishing Snare, Arc Furnace,
   Aeolian Turbine, Leyden Jar block, Tempest Engine, Treadmill, Bolt Beacon, Tesla Tower and Receiver and Ionized
-  Capacitor charge, barometer reading and Lightning Detector signal. The Rain
-  Condenser's water shows through Jade's own fluid display.
+  Capacitor charge, barometer reading and Lightning Detector signal; also crank progress, complete Storm Arrays, each
+  cable's oxidation and its line's losses, the Weather Vane's wind, the gear on a Storm Anvil, an Electrified Cauldron's
+  dips, Storm-Tilled Soil's nitrogen and a Tempest Engine's mode and rest. The Rain Condenser's water shows through
+  Jade's own fluid display.
 
 ## Building
 
@@ -182,7 +185,7 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 ./gradlew runGameTestServer  # headless server that runs the GameTest suite, then exits
 ```
 
-The 152 GameTests (`gametest/`) cover fulgurite fusion, collector charging/bottling/loot, the barometer and its pressure,
+The 159 GameTests (`gametest/`) cover fulgurite fusion, collector charging/bottling/loot, the barometer and its pressure,
 hammer arcs and overloads, lightning immunity, every storm spirit, transmutation, the Leyden Jar, the Storm Kite, every
 enchantment, Static Charge stacking and water conduction, the Grounding Rod, the Lightning Detector, storm tiers,
 conductive targeting, geode growth and generation, crop fertilizing, the Meteorologist, storm potions, the Grounded

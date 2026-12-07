@@ -1,10 +1,12 @@
 package net.frostytrix.stormcatcher.compat.jei;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -21,6 +23,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
@@ -31,6 +34,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.level.ItemLike;
 
 /**
  * Optional JEI integration. JEI discovers this class through {@link JeiPlugin}; nothing else references it, so the mod
@@ -69,6 +73,7 @@ public class StormcatcherJeiPlugin implements IModPlugin {
                 .map(RecipeHolder::value)
                 .toList());
         registration.addRecipes(RecipeTypes.CRAFTING, specialCraftingExamples());
+        registerInfo(registration);
     }
 
     @Override
@@ -77,6 +82,34 @@ public class StormcatcherJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ModItems.BOTTLED_LIGHTNING.get()), LightningTransmutationCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModItems.STORM_KITE.get()), LightningTransmutationCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModItems.ARC_FURNACE.get()), ArcSmeltingCategory.TYPE, RecipeTypes.SMELTING);
+    }
+
+    /** Where to find what no recipe makes, and how the storm machines that surprise people work. */
+    private static void registerInfo(IRecipeRegistration registration) {
+        info(registration, "fulgurite", ModItems.FULGURITE, ModItems.FULGURITE_SHARD);
+        info(registration, "fulgurite_cluster", ModItems.BUDDING_FULGURITE, ModItems.FULGURITE_CLUSTER);
+        info(registration, "static_essence", ModItems.STATIC_ESSENCE);
+        info(registration, "bottled_lightning", ModItems.BOTTLED_LIGHTNING);
+        info(registration, "tempest_core", ModItems.TEMPEST_CORE);
+        info(registration, "ball_lightning_jar", ModItems.BALL_LIGHTNING_JAR);
+        info(registration, "cloud_in_a_bottle", ModItems.CLOUD_IN_A_BOTTLE);
+        info(registration, "nimbus", ModItems.NIMBUS);
+        info(registration, "hailstone", ModItems.HAILSTONE);
+        info(registration, "thunderstruck_log", ModItems.THUNDERSTRUCK_LOG);
+        info(registration, "static_wool", ModItems.STATIC_WOOL);
+        info(registration, "storm_armor_trim", ModItems.STORM_ARMOR_TRIM_SMITHING_TEMPLATE);
+        info(registration, "arc_eel_bucket", ModItems.ARC_EEL_BUCKET);
+        info(registration, "scorched_sand", ModItems.SCORCHED_SAND);
+        info(registration, "storm_tilled_soil", ModItems.STORM_TILLED_SOIL);
+        info(registration, "storm_anvil", ModItems.STORM_ANVIL);
+        info(registration, "storm_kite", ModItems.STORM_KITE);
+        info(registration, "electrified_cauldron", Items.CAULDRON, ModItems.CHARGED_COPPER_INGOT);
+    }
+
+    /** Every item in {@code items} shows the page {@code jei.stormcatcher.info.<page>}. */
+    private static void info(IRecipeRegistration registration, String page, ItemLike... items) {
+        registration.addIngredientInfo(Arrays.stream(items).map(ItemStack::new).toList(), VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.stormcatcher.info." + page));
     }
 
     /**

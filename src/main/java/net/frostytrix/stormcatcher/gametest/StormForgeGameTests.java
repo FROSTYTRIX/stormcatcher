@@ -95,8 +95,12 @@ public final class StormForgeGameTests {
             helper.setBlock(new BlockPos(x, 2, 2), ModBlocks.COPPER_CABLE.get().defaultBlockState().setValue(CopperCableBlock.OXIDATION, 3));
         }
         helper.assertTrue(ChargeNetwork.trace(level, lamp).lossChance() == ChargeNetwork.MAX_LOSS, "Fully oxidized cable leaks the most");
+        helper.assertTrue(ChargeNetwork.lineLoss(level, cable) == ChargeNetwork.MAX_LOSS, "A cable reads out what its line's machines lose");
         helper.assertTrue(CopperCableBlock.cleanAround(level, cable) == 2, "Lightning cleans bare cable");
         helper.assertBlockProperty(new BlockPos(1, 2, 2), CopperCableBlock.OXIDATION, 0);
+        helper.setBlock(new BlockPos(2, 2, 2), ModBlocks.COPPER_CABLE.get().defaultBlockState().setValue(CopperCableBlock.OXIDATION, 3));
+        helper.assertTrue(ChargeNetwork.lineLoss(level, cable) == ChargeNetwork.MAX_LOSS / 2.0F, "One weathered cable of two halves the loss");
+        helper.assertTrue(ChargeNetwork.lineLoss(level, cable) == ChargeNetwork.trace(level, lamp).lossChance(), "...as the lamp at its end sees it");
         helper.succeed();
     }
 

@@ -75,6 +75,17 @@ public final class ChargeNetwork {
     }
 
     /**
+     * The share of each charge lost along the line {@code cable} belongs to: {@link Run#lossChance} as a machine on it would
+     * see it. Reads only block states, so it works on the client too (Jade).
+     */
+    public static float lineLoss(Level level, BlockPos cable) {
+        Run others = trace(level, cable);
+        BlockState state = level.getBlockState(cable);
+        int own = isCable(state) && !state.getValue(CopperCableBlock.WAXED) ? state.getValue(CopperCableBlock.OXIDATION) : 0;
+        return MAX_LOSS * (others.oxidation() + own) / (float) (CopperCableBlock.MAX_OXIDATION * (others.cables().size() + 1));
+    }
+
+    /**
      * Draws up to {@code amount} charge through the cables touching {@code machine}. Returns the charge that arrived,
      * after oxidation losses.
      */
