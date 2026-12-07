@@ -16,19 +16,19 @@
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:static_mite",
-      "name": "stormcatcher.almanac.entry.small_creatures.page3.title",
+      "scale": 0.8,
       "text": "stormcatcher.almanac.entry.small_creatures.page3"
     },
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:arc_eel",
+      "scale": 0.7,
       "text": "stormcatcher.almanac.entry.small_creatures.page4"
     },
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:cloud_whale",
-      "scale": 0.4,
-      "name": "stormcatcher.almanac.entry.small_creatures.page5.title",
+      "scale": 0.33,
       "text": "stormcatcher.almanac.entry.small_creatures.page5"
     }
   ]

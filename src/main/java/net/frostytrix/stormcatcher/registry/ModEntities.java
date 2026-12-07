@@ -147,8 +147,8 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<CloudWhale>> CLOUD_WHALE = register("cloud_whale",
             EntityType.Builder.<CloudWhale>of(CloudWhale::new, MobCategory.CREATURE)
-                    .sized(4.0F, 2.5F)
-                    .eyeHeight(1.3F)
+                    .sized(4.5F, 3.5F)
+                    .eyeHeight(2.0F)
                     .fireImmune()
                     .clientTrackingRange(16));
 

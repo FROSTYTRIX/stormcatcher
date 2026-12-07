@@ -11,17 +11,20 @@
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:storm_wisp",
-      "name": "stormcatcher.almanac.entry.spirits.page2.title",
       "text": "stormcatcher.almanac.entry.spirits.page2"
     },
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:spark",
+      "scale": 1.7,
+      "offset": -0.3,
       "text": "stormcatcher.almanac.entry.spirits.page3"
     },
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:ball_lightning",
+      "scale": 0.9,
+      "offset": -0.15,
       "text": "stormcatcher.almanac.entry.spirits.page4"
     },
     {
@@ -32,12 +35,13 @@
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:arc_wraith",
+      "scale": 0.9,
       "text": "stormcatcher.almanac.entry.spirits.page6"
     },
     {
       "type": "patchouli:entity",
       "entity": "stormcatcher:tempest_elemental",
-      "name": "stormcatcher.almanac.entry.spirits.page7.title",
+      "scale": 0.75,
       "text": "stormcatcher.almanac.entry.spirits.page7"
     }
   ]

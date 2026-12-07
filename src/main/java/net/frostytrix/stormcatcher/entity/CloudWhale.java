@@ -156,7 +156,7 @@ public class CloudWhale extends FlyingMob {
     /** It is drawn much longer than its hitbox. */
     @Override
     public AABB getBoundingBoxForCulling() {
-        return this.getBoundingBox().inflate(4.0, 1.0, 4.0);
+        return this.getBoundingBox().inflate(6.5, 1.0, 6.5);
     }
 
     @Override
