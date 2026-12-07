@@ -1,10 +1,33 @@
+<img src="src/main/resources/stormcatcher_logo.png" align="right" width="128" alt="">
+
 # Stormcatcher
 
-*Harness the thunderstorm.* A NeoForge mod for Minecraft **1.21.1**.
+*Harness the thunderstorm.* A NeoForge mod for Minecraft **1.21.1**, in English and French.
 
-Lightning fuses sand into **Fulgurite**. Copper **Storm Collectors** drink in rain and lightning, and that charge can be
-bottled as throwable **Bottled Lightning**. **Storm Wisps** ride in on thunderstorms, and their Static Essence completes the
-**Stormcaller Hammer**, a war hammer that chains lightning between foes and calls bolts down from the sky.
+In vanilla, a thunderstorm is a good reason to go to bed. With Stormcatcher it's what you wait for: lightning fuses sand
+into glass, fills your batteries and forges your weapons, as long as it doesn't find you first.
+
+- **Storms to read and chase.** Thunderstorms come about three times as often, in four strengths from Squall to
+  Tempest. See them coming on a barometer, call them in with a kite, and mind the metal you're wearing.
+- **Power from the sky.** Storm Collectors catch lightning and Copper Cable carries the charge to lamps, coils, an Arc
+  Furnace and, through a transformer, other mods' machines.
+- **Lightning in your hands.** The Stormcaller Hammer chains arcs between foes and calls bolts down from the sky.
+  There's also a gauntlet, a throwable lance, a shield that parries with an arc and armour that feeds on strikes.
+- **Creatures in the clouds.** Storm Wisps, Sparks and Thunderheads ride in with the thunder, Arc Wraiths with the
+  worst of it. High above them all, a singing Cloud Whale sometimes passes by.
+- **A guide in the game.** An advancement tree leads the way, and Patchouli adds an illustrated almanac.
+
+## Installing
+
+Stormcatcher needs Minecraft 1.21.1 and [NeoForge](https://neoforged.net) 21.1.172 or newer. Put the jar in the `mods`
+folder, on the server and in every player's game. JEI, Jade and Patchouli are optional and well worth adding.
+
+## Getting started
+
+1. Mine fulgurite veins in a desert or beach → **Storm Collector**, **Storm Barometer**.
+2. Wait for rain or, better, a thunderstorm. Bottle the charge → **Bottled Lightning**.
+3. Thunderstorms bring **Storm Wisps** → **Static Essence** (unlocks the hammer recipe).
+4. Polished Fulgurite ×4 + Bottled Lightning + Static Essence + Lightning Rod → **Stormcaller Hammer**.
 
 ## Content
 
@@ -156,13 +179,6 @@ players (Channeling, Thunderous) still fuse fulgurite and transmute items, but n
 
 Every balance number lives in `serverconfig/stormcatcher-server.toml` and is editable in-game from the Mods screen.
 
-## Progression
-
-1. Mine fulgurite veins in a desert or beach → **Storm Collector**, **Storm Barometer**.
-2. Wait for rain or, better, a thunderstorm. Bottle the charge → **Bottled Lightning**.
-3. Thunderstorms bring **Storm Wisps** → **Static Essence** (unlocks the hammer recipe).
-4. Polished Fulgurite ×4 + Bottled Lightning + Static Essence + Lightning Rod → **Stormcaller Hammer**.
-
 ## Optional integrations
 
 - **Tech mods**: the Storm Transformer exposes NeoForge Energy, so any FE cable or machine can use storm charge.
@@ -185,6 +201,9 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 ./gradlew runClient          # dev client (-PquickPlay=<world folder> opens a world straight away)
 ./gradlew runGameTestServer  # headless server that runs the GameTest suite, then exits
 ```
+
+On GitHub, `.github/workflows/build.yml` builds the mod and runs the GameTests on every push to `main` and every pull
+request; the jar can be downloaded from the run's page.
 
 The 161 GameTests (`gametest/`) cover fulgurite fusion, collector charging/bottling/loot, the barometer and its pressure,
 hammer arcs and overloads, lightning immunity, every storm spirit, transmutation, the Leyden Jar, the Storm Kite, every
@@ -222,3 +241,7 @@ shows. `python3 tools/uv_templates.py` (needs Pillow) draws UV templates of the 
 
 The sounds are synthesized too: `python3 tools/generate_sounds.py` (needs numpy and `oggenc`) writes
 `src/main/resources/assets/stormcatcher/sounds/`. Name the ones to redo, for example `generate_sounds.py arc crank`.
+
+## License
+
+[MIT](LICENSE)
