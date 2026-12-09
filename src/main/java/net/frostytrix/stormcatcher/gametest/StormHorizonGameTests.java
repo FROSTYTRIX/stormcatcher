@@ -266,6 +266,9 @@ public final class StormHorizonGameTests {
         helper.assertTrue(Foreshadowing.gloom(Foreshadowing.HORIZON / 2) > 0.0F, "Halfway there it dims");
         helper.assertTrue(Foreshadowing.gloom(1) > Foreshadowing.gloom(Foreshadowing.HORIZON / 2), "...and more as the storm nears");
         helper.assertTrue(Foreshadowing.gloom(0) == 0.0F && Foreshadowing.gloom(-1) == 0.0F, "No storm coming, no gloom");
+        helper.assertTrue(Foreshadowing.sent(1200) == 1200, "Clients hear of a storm a minute away");
+        helper.assertTrue(Foreshadowing.sent(Foreshadowing.HORIZON + 1) == 0 && Foreshadowing.sent(-1) == 0,
+                "...but not of one further out, nor when none is coming");
         Foreshadowing.receive(new ForecastPayload(1200));
         helper.assertTrue(Foreshadowing.clientTicksUntilStorm() == 1200, "Clients learn the countdown");
         Foreshadowing.receive(new ForecastPayload(0));

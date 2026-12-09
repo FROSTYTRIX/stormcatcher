@@ -1,5 +1,6 @@
 package net.frostytrix.stormcatcher.item;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -42,8 +43,11 @@ public class StormglassSpyglassItem extends SpyglassItem {
     private static final int SPOT_GLOW_TICKS = 60;
     private static final int PAINT_GLOW_TICKS = 100;
 
-    /** Per player (each side has its own players): the painted creature's network id, and when the paint fades. */
-    private static final Map<Player, Paint> PAINTED = new WeakHashMap<>();
+    /**
+     * Per player (each side has its own players): the painted creature's network id, and when the paint fades. Locked,
+     * as in singleplayer both sides are threads of one game.
+     */
+    private static final Map<Player, Paint> PAINTED = Collections.synchronizedMap(new WeakHashMap<>());
 
     private record Paint(int entityId, long until) {
     }

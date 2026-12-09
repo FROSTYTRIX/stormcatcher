@@ -1,5 +1,6 @@
 package net.frostytrix.stormcatcher.weather;
 
+import net.frostytrix.stormcatcher.StormcatcherConfig;
 import net.frostytrix.stormcatcher.network.ForecastPayload;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -10,13 +11,15 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Storms announce themselves. In the last {@link #HORIZON} ticks before a thunderstorm, players in the overworld hear
  * thunder rolling in from far away, more often and from closer as the storm nears. Nothing is struck: it is only sound,
  * sent to each player on their own (and delayed by distance on clients with {@code thunderDelay} on). Clients also get
- * the countdown every {@link #SYNC_INTERVAL} ticks and let the daylight gloom over, up to {@link #MAX_GLOOM} darker.
+ * the countdown every {@link #SYNC_INTERVAL} ticks, and at once when they join, and let the daylight gloom over, up to
+ * {@link #MAX_GLOOM} darker.
  */
 public final class Foreshadowing {
     /** How long before a storm the rumbling starts (three minutes). */
@@ -72,11 +75,47 @@ public final class Foreshadowing {
         return MAX_GLOOM * (1.0F - ticksUntilStorm / (float) HORIZON);
     }
 
+    /** The countdown players are told of: {@link #ticksUntilStorm(ServerLevel)}, or -1 while foreshadowing is off. */
+    public static int countdown(ServerLevel overworld) {
+        return StormcatcherConfig.FORESHADOWING.get() ? ticksUntilStorm(overworld) : -1;
+    }
+
+    /** What clients get of a countdown: the ticks left inside the {@link #HORIZON}, 0 otherwise. */
+    public static int sent(int ticksUntilStorm) {
+        return ticksUntilStorm > 0 && ticksUntilStorm <= HORIZON ? ticksUntilStorm : 0;
+    }
+
     /** Tells every player in the overworld how near the storm is (0 when it isn't within the horizon). */
     public static void sync(ServerLevel level, int ticksUntilStorm) {
-        int sent = ticksUntilStorm > 0 && ticksUntilStorm <= HORIZON ? ticksUntilStorm : 0;
+        ForecastPayload payload = new ForecastPayload(sent(ticksUntilStorm));
         for (ServerPlayer player : level.players()) {
-            PacketDistributor.sendToPlayer(player, new ForecastPayload(sent));
+            PacketDistributor.sendToPlayer(player, payload);
+        }
+    }
+
+    /**
+     * Brings one client up to date without waiting for the next sync: on joining, so no gloom carries over from a world
+     * left a moment ago, and on respawning or changing dimension, as only players in the overworld get the regular sync.
+     */
+    public static void sendTo(ServerPlayer player) {
+        PacketDistributor.sendToPlayer(player, new ForecastPayload(sent(countdown(player.server.overworld()))));
+    }
+
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            sendTo(player);
+        }
+    }
+
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            sendTo(player);
+        }
+    }
+
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            sendTo(player);
         }
     }
 

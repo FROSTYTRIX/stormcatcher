@@ -1,6 +1,5 @@
 package net.frostytrix.stormcatcher.weather;
 
-import net.frostytrix.stormcatcher.StormcatcherConfig;
 import net.frostytrix.stormcatcher.event.StaticBees;
 import net.frostytrix.stormcatcher.progression.StormAdvancements;
 import net.frostytrix.stormcatcher.registry.ModGameRules;
@@ -56,15 +55,14 @@ public final class StormTicker {
             front.setTier(StormTier.NONE);
         }
 
-        if (StormcatcherConfig.FORESHADOWING.get()) {
-            int untilStorm = Foreshadowing.ticksUntilStorm(level);
-            if (level.getGameTime() % Foreshadowing.SYNC_INTERVAL == 0) {
-                Foreshadowing.sync(level, untilStorm);
-            }
-            if (untilStorm > 0 && untilStorm <= Foreshadowing.HORIZON) {
-                for (ServerPlayer player : level.players()) {
-                    Foreshadowing.tick(level, player, untilStorm);
-                }
+        // Sent even while foreshadowing is turned off (as 0), so no client is left with the gloom it had before.
+        int untilStorm = Foreshadowing.countdown(level);
+        if (level.getGameTime() % Foreshadowing.SYNC_INTERVAL == 0) {
+            Foreshadowing.sync(level, untilStorm);
+        }
+        if (untilStorm > 0 && untilStorm <= Foreshadowing.HORIZON) {
+            for (ServerPlayer player : level.players()) {
+                Foreshadowing.tick(level, player, untilStorm);
             }
         }
 

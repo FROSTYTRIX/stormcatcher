@@ -45,6 +45,7 @@ import net.frostytrix.stormcatcher.weather.CloudJump;
 import net.frostytrix.stormcatcher.weather.CloudWhales;
 import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
 import net.frostytrix.stormcatcher.weather.DryStatic;
+import net.frostytrix.stormcatcher.weather.Foreshadowing;
 import net.frostytrix.stormcatcher.weather.RiptideDash;
 import net.frostytrix.stormcatcher.weather.StormFront;
 import net.frostytrix.stormcatcher.weather.StormTicker;
@@ -144,6 +145,9 @@ public final class Stormcatcher {
         NeoForge.EVENT_BUS.addListener(VoidStorms::onLevelTick);
         NeoForge.EVENT_BUS.addListener(StormShelter::onEntityTick);
         NeoForge.EVENT_BUS.addListener(StormFront::onPlayerLoggedIn);
+        NeoForge.EVENT_BUS.addListener(Foreshadowing::onPlayerLoggedIn);
+        NeoForge.EVENT_BUS.addListener(Foreshadowing::onPlayerRespawn);
+        NeoForge.EVENT_BUS.addListener(Foreshadowing::onPlayerChangedDimension);
         NeoForge.EVENT_BUS.addListener(StaticSheep::onEntityInteract);
         NeoForge.EVENT_BUS.addListener(StaticSheep::onEntityTick);
         NeoForge.EVENT_BUS.addListener(StrikeMaps::onPlayerTick);

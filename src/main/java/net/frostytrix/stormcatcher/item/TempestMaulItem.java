@@ -53,8 +53,11 @@ public class TempestMaulItem extends StormcallerHammerItem {
     private static final double BARRAGE_RADIUS = 3.0;
     private static final int USE_DURATION = 72000;
     private static final int DURABILITY = 2048;
-    /** Players holding a sneaking Recall press (throw or barrage), not flying. Each side keeps its own players. */
-    private static final Set<Player> THROWING = Collections.newSetFromMap(new WeakHashMap<>());
+    /**
+     * Players holding a sneaking Recall press (throw or barrage), not flying. Each side keeps its own players; in
+     * singleplayer both sides are threads of one game, so the set is locked.
+     */
+    private static final Set<Player> THROWING = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
 
     public TempestMaulItem(Properties properties) {
         super(properties);
