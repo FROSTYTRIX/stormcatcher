@@ -23,6 +23,8 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.Path;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /**
@@ -37,6 +39,7 @@ public final class StormAnimals {
     public static final int COVER_RANGE = 8;
     private static final double OWNER_RANGE = 48.0;
     private static final int COVER_HEIGHT = 3;
+    private static final int LOOK_AGAIN_EVERY = 5;
     private static final double SPEED = 1.25;
 
     private StormAnimals() {
@@ -105,7 +108,23 @@ public final class StormAnimals {
     public static boolean seekCover(ServerLevel level, PathfinderMob animal) {
         Optional<BlockPos> cover = BlockPos.findClosestMatch(animal.blockPosition(), COVER_RANGE, COVER_HEIGHT,
                 spot -> !OpenSky.above(level, spot) && level.isEmptyBlock(spot) && level.getBlockState(spot.below()).isSolidRender(level, spot.below()));
-        return cover.isPresent()
-                && animal.getNavigation().moveTo(cover.get().getX() + 0.5, cover.get().getY(), cover.get().getZ() + 0.5, SPEED);
+        if (cover.isEmpty()) {
+            return false;
+        }
+        BlockPos spot = cover.get();
+        return waitsAsCloseAsItCan(animal, spot) || animal.getNavigation().moveTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, SPEED);
+    }
+
+    /**
+     * True when the animal already walked a path toward {@code spot} that could not get there (a fence stands between,
+     * say) and still stands at its end. Planning again would most likely lead it back to where it stands, and hunting
+     * for a way that isn't there is the costliest search a mob makes, so it waits instead, looking again for a way in
+     * every {@link #LOOK_AGAIN_EVERY}th time in case a gate was opened meanwhile.
+     */
+    private static boolean waitsAsCloseAsItCan(PathfinderMob animal, BlockPos spot) {
+        Path last = animal.getNavigation().getPath();
+        Node end = last == null ? null : last.getEndNode();
+        return end != null && last.isDone() && !last.canReach() && spot.equals(last.getTarget())
+                && end.asBlockPos().closerToCenterThan(animal.position(), 1.5) && (animal.tickCount / REACT_INTERVAL) % LOOK_AGAIN_EVERY != 0;
     }
 }

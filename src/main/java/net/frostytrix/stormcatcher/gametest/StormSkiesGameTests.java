@@ -35,6 +35,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.projectile.Snowball;
@@ -44,6 +45,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -255,6 +257,53 @@ public final class StormSkiesGameTests {
                     helper.assertTrue(StormAnimals.react(level, cat), "A cat out in the storm heads for the roof");
                     helper.assertTrue(cat.getNavigation().isInProgress(), "...on its way");
                     helper.assertFalse(StormAnimals.react(level, stray), "Only a tamed wolf stays by its owner");
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = PLATFORM, skyAccess = true)
+    public static void animalsShutOutOfShelterWaitNearIt(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // A raised floor, so the gap under the platform lies beyond the nearest roof, and on it a roofed nook walled in on
+        // every side: shelter in sight, out of reach.
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 4; z++) {
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+            }
+        }
+        for (int x = 1; x <= 3; x++) {
+            for (int z = 0; z <= 2; z++) {
+                if (x != 2 || z != 1) {
+                    helper.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
+                    helper.setBlock(new BlockPos(x, 4, z), Blocks.STONE);
+                }
+                helper.setBlock(new BlockPos(x, 5, z), Blocks.STONE);
+            }
+        }
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 3, 3));
+        BlockPos nook = helper.absolutePos(new BlockPos(2, 3, 1));
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertFalse(OpenSky.above(level, nook), "The roof shades the nook"))
+                .thenIdle(5)
+                .thenExecute(() -> {
+                    // A turn on which the cow doesn't look for a new way in (it does every fifth time).
+                    cow.tickCount = StormAnimals.REACT_INTERVAL;
+                    helper.assertTrue(StormAnimals.react(level, cow), "The cow heads for the roof it saw");
+                    Path path = cow.getNavigation().getPath();
+                    helper.assertTrue(path != null && !path.canReach() && nook.equals(path.getTarget()), "...though the nook is walled in");
+                    while (!path.isDone()) {
+                        path.advance();
+                    }
+                    cow.moveTo(Vec3.atBottomCenterOf(path.getEndNode().asBlockPos()));
+                    // A gate opens round the side.
+                    helper.setBlock(new BlockPos(1, 3, 1), Blocks.AIR);
+                    helper.setBlock(new BlockPos(1, 4, 1), Blocks.AIR);
+                    helper.assertTrue(StormAnimals.react(level, cow), "Having got as close as it can, the cow waits by the wall");
+                    helper.assertTrue(cow.getNavigation().getPath() == path, "...without hunting for a way in every time");
+                    cow.tickCount = 0;
+                    helper.assertTrue(StormAnimals.react(level, cow), "Every fifth time it looks again");
+                    Path again = cow.getNavigation().getPath();
+                    helper.assertTrue(again != null && again.canReach() && nook.equals(again.getTarget()), "...and finds the open gate");
                 })
                 .thenSucceed();
     }
