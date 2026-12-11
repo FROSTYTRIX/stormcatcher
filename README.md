@@ -2,20 +2,17 @@
 
 # Stormcatcher
 
-*Harness the thunderstorm.* A NeoForge mod for Minecraft **1.21.1**, in English and French.
+*Harness the thunderstorm.* A NeoForge mod for Minecraft 1.21.1, in English and French.
 
-In vanilla, a thunderstorm is a good reason to go to bed. With Stormcatcher it's what you wait for: lightning fuses sand
-into glass, fills your batteries and forges your weapons, as long as it doesn't find you first.
-
-- **Storms to read and chase.** Thunderstorms come about three times as often, in four strengths from Squall to
-  Tempest. See them coming on a barometer, call them in with a kite, and mind the metal you're wearing.
-- **Power from the sky.** Storm Collectors catch lightning and Copper Cable carries the charge to lamps, coils, an Arc
-  Furnace and, through a transformer, other mods' machines.
-- **Lightning in your hands.** The Stormcaller Hammer chains arcs between foes and calls bolts down from the sky.
-  There's also a gauntlet, a throwable lance, a shield that parries with an arc and armour that feeds on strikes.
-- **Creatures in the clouds.** Storm Wisps, Sparks and Thunderheads ride in with the thunder, Arc Wraiths with the
-  worst of it. High above them all, a singing Cloud Whale sometimes passes by.
-- **A guide in the game.** An advancement tree leads the way, and Patchouli adds an illustrated almanac.
+- Thunderstorms come about three times as often, in four strengths from Squall to Tempest. A barometer sees them
+  coming, a kite calls them in, and lightning goes for metal gear.
+- Storm Collectors catch lightning. Copper Cable carries the charge to lamps, Tesla Coils, an Arc Furnace and, through
+  the Storm Transformer, other mods' machines.
+- The Stormcaller Hammer chains arcs between foes and calls lightning down. There's also a gauntlet, a throwable lance,
+  a shield that parries with an arc and armour that charges from strikes.
+- Storm Wisps, Sparks and Thunderheads come with the thunder, Arc Wraiths with the worst storms, and a Cloud Whale
+  sometimes passes high overhead.
+- An advancement tree and a Patchouli almanac show the way.
 
 ## Installing
 
@@ -95,7 +92,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Leyden Jar block** | Sneak-use a jar on the ground to set it down, up to four to a block. They act as one charge buffer for cables and machines; use a jar on them to fill it, an empty hand picks one back up. |
 | **Electrified Copper Door** | Opens by hand; redstone electrifies it instead of opening it, and it shocks monsters pressing against it. |
 | **Rain Condenser** | A copper basin that gathers water: a bucket per 20 seconds of rain, slowly from dew on clear nights (deserts too). Buckets, bottles and pipes take from it. |
-| **Fulgurite Tiles and Pillar** | Tiles with stairs, slab and wall, and a glowing pillar. Fulgurite glass and panes now flicker with light when lightning strikes nearby. |
+| **Fulgurite Tiles and Pillar** | Tiles with stairs, slab and wall, and a glowing pillar. Fulgurite glass and panes flicker with light when lightning strikes nearby. |
 | **Scorched Stone** | Strikes burn Lichtenberg figures into bare stone as well as grass; they weather away (hand-placed ones stay). |
 | **Fulgurite trim / Storm Armor Trim** | Fulgurite shards are an armour trim material (glassy cyan). The Storm Armor Trim template sometimes drops from Arc Wraiths killed by a player. |
 | **Static Bees** | Bees struck by lightning become Static Bees: their sting Static-Charges, and during thunderstorms their hive grows a nearby crop per static bee every 5 seconds. |
@@ -105,8 +102,8 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Storm Tome** | Book + Static Essence = Static Tome; natural lightning turns it into a Storm Tome, which reads (use) into an enchanted book with a random storm enchantment (`#stormcatcher:storm_tome`). |
 | **Galvanized Iron** | Arc-smelted iron (4 sparks). One galvanized ingot + one piece of metal gear in a crafting grid coats it: galvanized gear no longer draws lightning. |
 | **Electrified Copper Trapdoor** | Opens by hand; redstone electrifies it, and it shocks monsters standing on or against it. |
-| **Channeling drowned** | A drowned that rises with a trident after a lightning strike now carries Channeling. |
-| **Strike risk display** | The Conductor Helmet shows your current chance of being struck (none / low / moderate / high / extreme) in the top-left corner. Clients now learn the storm's tier. |
+| **Channeling drowned** | A drowned that rises with a trident after a lightning strike carries Channeling. |
+| **Strike risk display** | The Conductor Helmet shows your current chance of being struck (none / low / moderate / high / extreme) in the top-left corner. |
 | **Storm warnings** | Villagers caught outdoors in a thunderstorm, or in the minutes before one, walk home to their beds (`stormWaryAnimals`). |
 | **Storm chaser's caches** | Rarely, a lightning-split trunk with a chest of storm gear and notes stands on scorched ground where struck trees grow. |
 | **Buried relics** | Fulgurite stubs in desert and beach sand mark suspicious sand with storm relics (shards, essence, lenses, the Storm trim template...). |
@@ -122,7 +119,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Insulated gear** | Any charged gear (not jars) + a Fulgurite Glass Pane in a crafting grid: lined with fulgurite glass, it never leaks charge. |
 | **Magnetic pulse** | Sneak-use the Electromagnet: for one charge, every creature wearing or holding metal within 10 blocks is yanked toward you. |
 | **Static Sheep / Static Wool** | Struck sheep become Static Sheep (they crackle); shearing one gives 1-3 Static Wool, a glowing wool that builds dry static twice as fast underfoot. |
-| **Plasma Core / Ionized Capacitor** | The Ionized tier: natural lightning striking a Ball Lightning Jar on the ground during a Supercell or Tempest fuses a Plasma Core. Built into a Capacitor Bank, it makes an Ionized Capacitor (256 charge, stacks with banks). Transmutation recipes can now require a storm tier (`min_tier`). |
+| **Plasma Core / Ionized Capacitor** | The Ionized tier: natural lightning striking a Ball Lightning Jar on the ground during a Supercell or Tempest fuses a Plasma Core. Built into a Capacitor Bank, it makes an Ionized Capacitor (256 charge, stacks with banks). Transmutation recipes can require a storm tier (`min_tier`). |
 | **Tempest Elemental** | The Storm's Wrath in a Tempest is led by this giant wraith (120 health): it lashes like a wraith and calls bolts onto the spot where its target stands. Always drops a Tempest Core. |
 | **Tesla Tower / Receiver** | Wireless charge: a tower beams up to 4 charge a second to its linked receiver within 256 blocks, losing a quarter in the air. Link them with a Tuning Fork. |
 | **Strike maps** | A filled map held in the hand marks the lightning that fell on it in the last ten minutes. |
@@ -130,7 +127,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Storm Chart** | Map + barometer: use it to read the forecast, the wind and the last strike nearby. Meteorologists sell it. |
 | **Glassed Dunes** | Patches of desert glassed by countless strikes: scorched sand, fulgurite, glassed sandstone and fulgurite tubes. |
 | **Stormscars** | Old strike craters in meadows and plains: fulgurite and coarse dirt, charred stumps and Lichtenberg scars that never heal. |
-| **Struck tree roots** | Lightning-struck trees now have fulgurite fused into the dirt beneath them. |
+| **Struck tree roots** | Lightning-struck trees have fulgurite fused into the dirt beneath them. |
 | **Static seeks metal** | Spreading Static Charge jumps first to a creature wearing or holding metal, from twice as far. |
 | **Gathering gloom** | In the last minutes before a thunderstorm the overworld's fog and horizon darken step by step. |
 | **Cloud Whale** | A peaceful sky leviathan that crosses the Cloud Layer (y 190-230), trailing rain. Listen for its song: one passes over now and then, high enough to miss if you don't look up. In a thunderstorm its wake sometimes sends lightning down, to a lightning rod if one is near. Shear its back for Nimbus. |
@@ -187,12 +184,8 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 - **JEI**: a *Lightning Transmutation* category lists every transmutation recipe with its chance and conditions, and an
   *Arc Smelting* category shows the Arc Furnace's recipes and their spark cost. Galvanizing, insulating and Storm Rockets
   show as ordinary crafting recipes, and info pages say where to find what no recipe makes.
-- **Jade**: Storm Collector, Tesla Coil, Capacitor Bank, Van de Graaff Generator, Electro-Fishing Snare, Arc Furnace,
-  Aeolian Turbine, Leyden Jar block, Tempest Engine, Treadmill, Bolt Beacon, Tesla Tower and Receiver and Ionized
-  Capacitor charge, barometer reading and Lightning Detector signal; also crank progress, complete Storm Arrays, each
-  cable's oxidation and its line's losses, the Weather Vane's wind, the gear on a Storm Anvil, an Electrified Cauldron's
-  dips, Storm-Tilled Soil's nitrogen and a Tempest Engine's mode and rest. The Rain Condenser's water shows through
-  Jade's own fluid display.
+- **Jade**: charge, barometer and detector readings, cable oxidation and losses, the wind, soil nitrogen and the
+  state of each machine.
 
 ## Building
 
@@ -202,45 +195,8 @@ Every balance number lives in `serverconfig/stormcatcher-server.toml` and is edi
 ./gradlew runGameTestServer  # headless server that runs the GameTest suite, then exits
 ```
 
-On GitHub, `.github/workflows/build.yml` builds the mod and runs the GameTests on every push to `main` and every pull
-request; the jar can be downloaded from the run's page.
-
-The 161 GameTests (`gametest/`) cover fulgurite fusion, collector charging/bottling/loot, the barometer and its pressure,
-hammer arcs and overloads, lightning immunity, every storm spirit, transmutation, the Leyden Jar, the Storm Kite, every
-enchantment, Static Charge stacking and water conduction, the Grounding Rod, the Lightning Detector, storm tiers,
-conductive targeting, geode growth and generation, crop fertilizing, the Meteorologist, storm potions, the Grounded
-effect, scorch marks, the building set, thunder timing, the Strike Compass, Cloud in a Bottle (including its jump-key
-handling), the Arc Lamp, lightning transformations, fulgurite tubes, the banner pattern, storm fishing, dry static,
-once-per-bolt lightning rolls, Stormsteeds and spooked horses, grounded phantoms, the Tesla Coil, the
-Electrified Cauldron, Storm-Tilled Soil, Nimbus, hail, the Thunder Charge, the Arc Wraith, Lichtenberg Marks, Capacitor
-Banks, the Van de Graaff Generator, the Electromagnet, the Galvanic Pickaxe, the Thunderhead, Ball Lightning in a Jar,
-the Potion of Conductivity, storm foreshadowing, the riptide bolt-dash, the storm advancements, insulation, Faraday
-cages, Stormstep and Thunderclap, Storm Arrays, the barometer's strike report, the Faraday Suit, the Tesla Gauntlet,
-Storm Rockets, the Electro-Fishing Snare, the Storm Transformer, Thunderstruck wood and struck trees, Static Mites,
-Glasscrabs, Storm Breezes, Charged Allays and charged creepers, ominous vault loot, updrafts, ash storms, the
-doStormFronts gamerule, the decorative blocks, Copper Cable and its oxidation, the Arc Furnace, Conductive Arrows, the Arc
-Eel, the Tempest Maul, the Shock Fence, Scorched Sand and Glassed Sandstone, the Raincloud Crown, the Storm Anvil and
-the Storm's Wrath, the wind and projectile drift, the Weather Vane, the Aeolian Turbine, the Fulgur Lance, the Rain
-Condenser, flickering glass, scorched stone, Static Bees, storm-wary animals, the Tempest Engine, the Storm Shield,
-Magnet and Grounding Boots, the Stormglass Spyglass, Static Gloves, Leyden Jar blocks, the Electrified Copper Door, the
-fulgurite tiles and pillar, the trims, Magnetite, charge leakage, the Storm Tome, galvanizing, the Electrified Trapdoor,
-Channeling drowned, strike risk, Recall throws, Bolt Beacons, the tuned compass, the Treadmill, the Spark Gap, storm
-warnings, storm chaser's caches, buried relics, the Cloud Layer, void storms,
-thunderpeaks, the new challenges, the almanac recipe, insulated gear, the magnetic pulse, Static Sheep, the Ionized
-Capacitor, the Tempest Elemental, Tesla Towers, strike maps, the journals and the Storm Chart, the Glassed Dunes,
-Stormscars, struck-tree roots, static seeking metal, the gathering gloom and the Cloud Whale.
-In a dev client, run `/test runall`.
-
-Textures, the logo and the GameTest platform are generated: edit `tools/generate_assets.py` and run
-`python3 tools/generate_assets.py` (standard library only), or paint over the PNGs in
-`src/main/resources/assets/stormcatcher/textures/`. The generator only writes textures that don't exist yet, so painted
-ones are safe; `--force` regenerates everything.
-
-`TEXTURE_GUIDE.md` describes every block, item and creature texture: what it is, its size and which pixels each model
-shows. `python3 tools/uv_templates.py` (needs Pillow) draws UV templates of the shaped models into `texture_templates/`.
-
-The sounds are synthesized too: `python3 tools/generate_sounds.py` (needs numpy and `oggenc`) writes
-`src/main/resources/assets/stormcatcher/sounds/`. Name the ones to redo, for example `generate_sounds.py arc crank`.
+GitHub Actions builds the mod and runs the GameTests on every push to `main` and every pull request; the jar can be
+downloaded from the run's page. In a dev client, `/test runall` runs the GameTests.
 
 ## License
 

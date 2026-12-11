@@ -6,7 +6,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Sound events. {@code assets/stormcatcher/sounds.json} gives their audio, which {@code tools/generate_sounds.py} makes. */
+/** Sound events. {@code assets/stormcatcher/sounds.json} gives their audio. */
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, Stormcatcher.MOD_ID);
 

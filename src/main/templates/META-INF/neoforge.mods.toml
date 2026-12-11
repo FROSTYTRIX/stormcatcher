@@ -1,11 +1,13 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
+issueTrackerURL = "https://github.com/FROSTYTRIX/stormcatcher/issues"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
+displayURL = "https://github.com/FROSTYTRIX/stormcatcher"
 authors = "${mod_authors}"
 logoFile = "stormcatcher_logo.png"
 description = '''${mod_description}'''
