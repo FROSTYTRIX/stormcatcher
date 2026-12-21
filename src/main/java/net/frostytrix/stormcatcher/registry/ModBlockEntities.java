@@ -18,6 +18,7 @@ import net.frostytrix.stormcatcher.block.entity.TeslaReceiverBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.TeslaTowerBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.TreadmillBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.VanDeGraaffBlockEntity;
+import net.frostytrix.stormcatcher.block.entity.WeatherVaneBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -94,6 +95,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeslaReceiverBlockEntity>> TESLA_RECEIVER =
             BLOCK_ENTITY_TYPES.register("tesla_receiver",
                     () -> BlockEntityType.Builder.of(TeslaReceiverBlockEntity::new, ModBlocks.TESLA_RECEIVER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeatherVaneBlockEntity>> WEATHER_VANE =
+            BLOCK_ENTITY_TYPES.register("weather_vane",
+                    () -> BlockEntityType.Builder.of(WeatherVaneBlockEntity::new, ModBlocks.WEATHER_VANE.get()).build(null));
 
     private ModBlockEntities() {
     }

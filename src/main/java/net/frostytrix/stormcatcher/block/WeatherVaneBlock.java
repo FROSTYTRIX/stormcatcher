@@ -2,6 +2,8 @@ package net.frostytrix.stormcatcher.block;
 
 import com.mojang.serialization.MapCodec;
 import java.util.List;
+import net.frostytrix.stormcatcher.block.entity.WeatherVaneBlockEntity;
+import net.frostytrix.stormcatcher.registry.ModBlockEntities;
 import net.frostytrix.stormcatcher.weather.Wind;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -18,8 +20,13 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -27,14 +34,17 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A copper weather vane. Under open sky its arrow swings to point where the {@link Wind} blows from ({@link #DIRECTION},
  * 16 compass points), it gives off a redstone signal as strong as the wind ({@link #POWER}, 0-15) and a comparator reads
  * the heading on an 8-point compass: 1 north, 3 north-east, 5 east, 7 south-east, 9 south, 11 south-west, 13 west,
  * 15 north-west. It reads the wind once a second. Use it to hear the wind read aloud.
+ * <p>
+ * The block is the post; {@link WeatherVaneBlockEntity} swings the arrow on it.
  */
-public class WeatherVaneBlock extends Block {
+public class WeatherVaneBlock extends BaseEntityBlock {
     public static final MapCodec<WeatherVaneBlock> CODEC = simpleCodec(WeatherVaneBlock::new);
     public static final IntegerProperty DIRECTION = IntegerProperty.create("direction", 0, 15);
     public static final IntegerProperty POWER = BlockStateProperties.POWER;
@@ -47,7 +57,7 @@ public class WeatherVaneBlock extends Block {
     }
 
     @Override
-    protected MapCodec<? extends Block> codec() {
+    protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
@@ -59,6 +69,22 @@ public class WeatherVaneBlock extends Block {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new WeatherVaneBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? createTickerHelper(type, ModBlockEntities.WEATHER_VANE.get(), WeatherVaneBlockEntity::clientTick) : null;
     }
 
     @Override

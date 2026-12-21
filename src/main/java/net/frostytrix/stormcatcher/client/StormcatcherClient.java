@@ -26,6 +26,7 @@ import net.frostytrix.stormcatcher.client.renderer.StormWispRenderer;
 import net.frostytrix.stormcatcher.client.renderer.TempestElementalRenderer;
 import net.frostytrix.stormcatcher.client.renderer.ThrownStormHammerRenderer;
 import net.frostytrix.stormcatcher.client.renderer.ThunderheadRenderer;
+import net.frostytrix.stormcatcher.client.renderer.WeatherVaneRenderer;
 import net.frostytrix.stormcatcher.item.ChargeStorageItem;
 import net.frostytrix.stormcatcher.registry.ModBlockEntities;
 import net.frostytrix.stormcatcher.registry.ModBlocks;
@@ -51,6 +52,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
@@ -70,6 +72,7 @@ public final class StormcatcherClient {
         modEventBus.addListener(StormcatcherClient::onClientSetup);
         modEventBus.addListener(StormcatcherClient::onRegisterLayerDefinitions);
         modEventBus.addListener(StormcatcherClient::onRegisterRenderers);
+        modEventBus.addListener(StormcatcherClient::onRegisterModels);
         modEventBus.addListener(StormcatcherClient::onAddLayers);
         modEventBus.addListener(StormcatcherClient::onRegisterClientExtensions);
         modEventBus.addListener(StormcatcherClient::onRegisterBlockColors);
@@ -132,6 +135,12 @@ public final class StormcatcherClient {
         event.registerEntityRenderer(ModEntities.HAILSTONE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.THUNDER_CHARGE.get(), WindChargeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.STORM_COLLECTOR.get(), StormCollectorRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.WEATHER_VANE.get(), WeatherVaneRenderer::new);
+    }
+
+    /** Models no block or item names, which the game wouldn't load on its own. */
+    private static void onRegisterModels(ModelEvent.RegisterAdditional event) {
+        event.register(WeatherVaneRenderer.ARROW);
     }
 
     /**
