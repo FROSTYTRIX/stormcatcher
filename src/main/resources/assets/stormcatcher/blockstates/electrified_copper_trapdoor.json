@@ -1,57 +1,111 @@
 {
   "variants": {
-    "facing=east,half=bottom,open=false": {
+    "facing=east,half=bottom,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_bottom"
     },
-    "facing=east,half=bottom,open=true": {
+    "facing=east,half=bottom,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_bottom_on"
+    },
+    "facing=east,half=bottom,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open",
       "y": 90
     },
-    "facing=east,half=top,open=false": {
+    "facing=east,half=bottom,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on",
+      "y": 90
+    },
+    "facing=east,half=top,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_top"
     },
-    "facing=east,half=top,open=true": {
+    "facing=east,half=top,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_top_on"
+    },
+    "facing=east,half=top,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open",
       "y": 90
     },
-    "facing=north,half=bottom,open=false": {
+    "facing=east,half=top,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on",
+      "y": 90
+    },
+    "facing=north,half=bottom,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_bottom"
     },
-    "facing=north,half=bottom,open=true": {
+    "facing=north,half=bottom,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_bottom_on"
+    },
+    "facing=north,half=bottom,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open"
     },
-    "facing=north,half=top,open=false": {
+    "facing=north,half=bottom,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on"
+    },
+    "facing=north,half=top,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_top"
     },
-    "facing=north,half=top,open=true": {
+    "facing=north,half=top,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_top_on"
+    },
+    "facing=north,half=top,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open"
     },
-    "facing=south,half=bottom,open=false": {
+    "facing=north,half=top,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on"
+    },
+    "facing=south,half=bottom,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_bottom"
     },
-    "facing=south,half=bottom,open=true": {
+    "facing=south,half=bottom,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_bottom_on"
+    },
+    "facing=south,half=bottom,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open",
       "y": 180
     },
-    "facing=south,half=top,open=false": {
+    "facing=south,half=bottom,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on",
+      "y": 180
+    },
+    "facing=south,half=top,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_top"
     },
-    "facing=south,half=top,open=true": {
+    "facing=south,half=top,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_top_on"
+    },
+    "facing=south,half=top,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open",
       "y": 180
     },
-    "facing=west,half=bottom,open=false": {
+    "facing=south,half=top,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on",
+      "y": 180
+    },
+    "facing=west,half=bottom,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_bottom"
     },
-    "facing=west,half=bottom,open=true": {
+    "facing=west,half=bottom,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_bottom_on"
+    },
+    "facing=west,half=bottom,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open",
       "y": 270
     },
-    "facing=west,half=top,open=false": {
+    "facing=west,half=bottom,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on",
+      "y": 270
+    },
+    "facing=west,half=top,open=false,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_top"
     },
-    "facing=west,half=top,open=true": {
+    "facing=west,half=top,open=false,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_top_on"
+    },
+    "facing=west,half=top,open=true,powered=false": {
       "model": "stormcatcher:block/electrified_copper_trapdoor_open",
+      "y": 270
+    },
+    "facing=west,half=top,open=true,powered=true": {
+      "model": "stormcatcher:block/electrified_copper_trapdoor_open_on",
       "y": 270
     }
   }
