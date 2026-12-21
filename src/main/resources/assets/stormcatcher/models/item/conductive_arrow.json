@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "stormcatcher:item/conductive_arrow"
+    "layer0": "minecraft:item/arrow",
+    "layer1": "stormcatcher:item/conductive_arrow"
   }
 }
