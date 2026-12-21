@@ -26,7 +26,6 @@ import net.frostytrix.stormcatcher.item.TempestMaulItem;
 import net.frostytrix.stormcatcher.item.TeslaGauntletItem;
 import net.frostytrix.stormcatcher.item.ThunderChargeItem;
 import net.frostytrix.stormcatcher.item.TuningForkItem;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BannerPatternItem;
@@ -56,9 +55,8 @@ public final class ModItems {
     public static final DeferredItem<StormcallerHammerItem> STORMCALLER_HAMMER = ITEMS.registerItem("stormcaller_hammer",
             StormcallerHammerItem::new, StormcallerHammerItem.createProperties());
 
-    /** Copper that caught a lightning bolt (a lightning transmutation). The glint marks the trapped charge. */
-    public static final DeferredItem<Item> CHARGED_COPPER_INGOT = ITEMS.registerSimpleItem("charged_copper_ingot",
-            new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+    /** Copper that caught a lightning bolt (a lightning transmutation). */
+    public static final DeferredItem<Item> CHARGED_COPPER_INGOT = ITEMS.registerSimpleItem("charged_copper_ingot");
 
     public static final DeferredItem<LeydenJarItem> LEYDEN_JAR = ITEMS.registerItem("leyden_jar",
             LeydenJarItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
@@ -244,7 +242,7 @@ public final class ModItems {
 
     /** Dropped only by Arc Wraiths slain during a Tempest: the smithing template for the Tempest Maul. */
     public static final DeferredItem<Item> TEMPEST_CORE = ITEMS.registerSimpleItem("tempest_core",
-            new Item.Properties().rarity(Rarity.EPIC).fireResistant().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            new Item.Properties().rarity(Rarity.EPIC).fireResistant());
 
     public static final DeferredItem<RaincloudCrownItem> RAINCLOUD_CROWN = ITEMS.registerItem("raincloud_crown", RaincloudCrownItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
@@ -320,7 +318,7 @@ public final class ModItems {
 
     /** Ball lightning a Supercell's natural lightning fused in its jar: the heart of the Ionized tier. */
     public static final DeferredItem<Item> PLASMA_CORE = ITEMS.registerSimpleItem("plasma_core",
-            new Item.Properties().rarity(Rarity.RARE).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            new Item.Properties().rarity(Rarity.RARE));
 
     public static final DeferredItem<StormChartItem> STORM_CHART = ITEMS.registerItem("storm_chart", StormChartItem::new,
             new Item.Properties().stacksTo(1));

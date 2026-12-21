@@ -74,11 +74,6 @@ public class ThunderChargeItem extends Item implements ProjectileItem {
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
-        return true;
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.stormcatcher.thunder_charge.tooltip").withStyle(ChatFormatting.GRAY));
     }

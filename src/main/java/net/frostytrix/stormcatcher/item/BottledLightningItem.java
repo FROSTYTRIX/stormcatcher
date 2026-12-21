@@ -52,11 +52,6 @@ public class BottledLightningItem extends Item implements ProjectileItem {
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
-        return true;
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.stormcatcher.bottled_lightning.tooltip").withStyle(ChatFormatting.GRAY));
     }

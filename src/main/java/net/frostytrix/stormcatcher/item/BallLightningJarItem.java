@@ -49,11 +49,6 @@ public class BallLightningJarItem extends Item {
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
-        return true;
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.stormcatcher.ball_lightning_jar.tooltip").withStyle(ChatFormatting.GRAY));
     }

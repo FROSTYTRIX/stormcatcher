@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
     "top": "stormcatcher:block/lightning_detector_top_on",
-    "side": "stormcatcher:block/lightning_detector_side",
+    "side": "stormcatcher:block/lightning_detector_side_on",
     "bottom": "minecraft:block/cut_copper"
   }
 }

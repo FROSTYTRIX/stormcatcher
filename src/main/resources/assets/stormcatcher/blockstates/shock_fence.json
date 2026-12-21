@@ -1,13 +1,17 @@
 {
   "multipart": [
     {
+      "when": {
+        "powered": "false"
+      },
       "apply": {
         "model": "stormcatcher:block/shock_fence_post"
       }
     },
     {
       "when": {
-        "north": "true"
+        "north": "true",
+        "powered": "false"
       },
       "apply": {
         "model": "stormcatcher:block/shock_fence_side",
@@ -16,7 +20,8 @@
     },
     {
       "when": {
-        "east": "true"
+        "east": "true",
+        "powered": "false"
       },
       "apply": {
         "model": "stormcatcher:block/shock_fence_side",
@@ -26,7 +31,8 @@
     },
     {
       "when": {
-        "south": "true"
+        "south": "true",
+        "powered": "false"
       },
       "apply": {
         "model": "stormcatcher:block/shock_fence_side",
@@ -36,10 +42,62 @@
     },
     {
       "when": {
-        "west": "true"
+        "west": "true",
+        "powered": "false"
       },
       "apply": {
         "model": "stormcatcher:block/shock_fence_side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "powered": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/shock_fence_post_on"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/shock_fence_side_on",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/shock_fence_side_on",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/shock_fence_side_on",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "stormcatcher:block/shock_fence_side_on",
         "uvlock": true,
         "y": 270
       }

@@ -4,7 +4,8 @@
   "textures": {
     "particle": "stormcatcher:block/spark_gap_base",
     "base": "stormcatcher:block/spark_gap_base",
-    "electrode": "stormcatcher:block/spark_gap_electrode_on"
+    "electrode": "stormcatcher:block/spark_gap_electrode_on",
+    "arc": "stormcatcher:block/spark_gap_arc"
   },
   "elements": [
     {
@@ -148,6 +149,45 @@
           "texture": "#electrode"
         }
       }
+    },
+    {
+      "from": [
+        4,
+        7,
+        8
+      ],
+      "to": [
+        12,
+        15,
+        8
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            1,
+            4,
+            9
+          ],
+          "texture": "#arc"
+        },
+        "south": {
+          "uv": [
+            4,
+            1,
+            12,
+            9
+          ],
+          "texture": "#arc"
+        }
+      }
     }
-  ]
+  ],
+  "render_type": "minecraft:cutout"
 }
