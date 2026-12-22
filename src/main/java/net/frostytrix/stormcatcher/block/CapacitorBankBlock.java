@@ -51,7 +51,7 @@ public class CapacitorBankBlock extends BaseEntityBlock {
     public static final MapCodec<CapacitorBankBlock> CODEC = simpleCodec(CapacitorBankBlock::new);
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 4);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
-    /** The jars between their two plates. */
+    /** The stack of plates between its base and its top. */
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0),
             Block.box(1.0, 2.0, 1.0, 15.0, 14.0, 15.0),

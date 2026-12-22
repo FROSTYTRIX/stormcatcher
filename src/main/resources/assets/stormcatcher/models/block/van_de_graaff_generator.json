@@ -6,11 +6,474 @@
     "parts": "stormcatcher:block/van_de_graaff_parts",
     "particle": "stormcatcher:block/van_de_graaff_ball",
     "trim": "stormcatcher:block/machine_trim",
-    "steel": "stormcatcher:block/machine_steel",
-    "copper": "stormcatcher:block/machine_copper",
-    "port": "stormcatcher:block/machine_port"
+    "copper": "stormcatcher:block/machine_copper"
   },
   "elements": [
+    {
+      "name": "ball_bottom_ns",
+      "from": [
+        6.0,
+        6,
+        5.0
+      ],
+      "to": [
+        10.0,
+        7,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_bottom_w",
+      "from": [
+        5.0,
+        6,
+        6.0
+      ],
+      "to": [
+        6.0,
+        7,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_bottom_e",
+      "from": [
+        10.0,
+        6,
+        6.0
+      ],
+      "to": [
+        11.0,
+        7,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_low_ns",
+      "from": [
+        5.0,
+        7,
+        4.0
+      ],
+      "to": [
+        11.0,
+        8.5,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_low_w",
+      "from": [
+        4.0,
+        7,
+        5.0
+      ],
+      "to": [
+        5.0,
+        8.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_low_e",
+      "from": [
+        11.0,
+        7,
+        5.0
+      ],
+      "to": [
+        12.0,
+        8.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_middle_ns",
+      "from": [
+        5.0,
+        8.5,
+        3.0
+      ],
+      "to": [
+        11.0,
+        13.5,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_middle_w",
+      "from": [
+        3.0,
+        8.5,
+        5.0
+      ],
+      "to": [
+        5.0,
+        13.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_middle_e",
+      "from": [
+        11.0,
+        8.5,
+        5.0
+      ],
+      "to": [
+        13.0,
+        13.5,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_high_ns",
+      "from": [
+        5.0,
+        13.5,
+        4.0
+      ],
+      "to": [
+        11.0,
+        15,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_high_w",
+      "from": [
+        4.0,
+        13.5,
+        5.0
+      ],
+      "to": [
+        5.0,
+        15,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_high_e",
+      "from": [
+        11.0,
+        13.5,
+        5.0
+      ],
+      "to": [
+        12.0,
+        15,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_top_ns",
+      "from": [
+        6.0,
+        15,
+        5.0
+      ],
+      "to": [
+        10.0,
+        16,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_top_w",
+      "from": [
+        5.0,
+        15,
+        6.0
+      ],
+      "to": [
+        6.0,
+        16,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_top_e",
+      "from": [
+        10.0,
+        15,
+        6.0
+      ],
+      "to": [
+        11.0,
+        16,
+        10.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
     {
       "name": "base",
       "from": [
@@ -119,294 +582,6 @@
           ]
         }
       }
-    },
-    {
-      "name": "ball_bottom",
-      "from": [
-        5,
-        6,
-        5
-      ],
-      "to": [
-        11,
-        7,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ball"
-        },
-        "south": {
-          "texture": "#ball"
-        },
-        "west": {
-          "texture": "#ball"
-        },
-        "east": {
-          "texture": "#ball"
-        },
-        "up": {
-          "texture": "#cap"
-        },
-        "down": {
-          "texture": "#cap"
-        }
-      }
-    },
-    {
-      "name": "ball",
-      "from": [
-        4,
-        7,
-        4
-      ],
-      "to": [
-        12,
-        15,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ball"
-        },
-        "south": {
-          "texture": "#ball"
-        },
-        "west": {
-          "texture": "#ball"
-        },
-        "east": {
-          "texture": "#ball"
-        },
-        "up": {
-          "texture": "#cap"
-        },
-        "down": {
-          "texture": "#cap"
-        }
-      }
-    },
-    {
-      "name": "ball_we",
-      "from": [
-        3,
-        8,
-        4
-      ],
-      "to": [
-        13,
-        14,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ball"
-        },
-        "south": {
-          "texture": "#ball"
-        },
-        "west": {
-          "texture": "#ball"
-        },
-        "east": {
-          "texture": "#ball"
-        },
-        "up": {
-          "texture": "#cap"
-        },
-        "down": {
-          "texture": "#cap"
-        }
-      }
-    },
-    {
-      "name": "ball_ns",
-      "from": [
-        4,
-        8,
-        3
-      ],
-      "to": [
-        12,
-        14,
-        13
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ball"
-        },
-        "south": {
-          "texture": "#ball"
-        },
-        "west": {
-          "texture": "#ball"
-        },
-        "east": {
-          "texture": "#ball"
-        },
-        "up": {
-          "texture": "#cap"
-        },
-        "down": {
-          "texture": "#cap"
-        }
-      }
-    },
-    {
-      "name": "ball_top",
-      "from": [
-        5,
-        15,
-        5
-      ],
-      "to": [
-        11,
-        16,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ball"
-        },
-        "south": {
-          "texture": "#ball"
-        },
-        "west": {
-          "texture": "#ball"
-        },
-        "east": {
-          "texture": "#ball"
-        },
-        "up": {
-          "texture": "#cap",
-          "cullface": "up"
-        },
-        "down": {
-          "texture": "#cap"
-        }
-      }
-    },
-    {
-      "name": "bevel_1",
-      "from": [
-        1.636,
-        8.01,
-        7.293
-      ],
-      "to": [
-        14.364,
-        13.99,
-        8.707
-      ],
-      "faces": {
-        "west": {
-          "texture": "#ball",
-          "uv": [
-            14,
-            2,
-            15.414,
-            8
-          ]
-        },
-        "east": {
-          "texture": "#ball",
-          "uv": [
-            14,
-            2,
-            15.414,
-            8
-          ]
-        },
-        "up": {
-          "texture": "#cap",
-          "uv": [
-            3,
-            7,
-            13,
-            8
-          ]
-        },
-        "down": {
-          "texture": "#cap",
-          "uv": [
-            3,
-            7,
-            13,
-            8
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 45
-      },
-      "shade": false
-    },
-    {
-      "name": "bevel_2",
-      "from": [
-        7.293,
-        8.01,
-        1.636
-      ],
-      "to": [
-        8.707,
-        13.99,
-        14.364
-      ],
-      "faces": {
-        "north": {
-          "texture": "#ball",
-          "uv": [
-            14,
-            2,
-            15.414,
-            8
-          ]
-        },
-        "south": {
-          "texture": "#ball",
-          "uv": [
-            14,
-            2,
-            15.414,
-            8
-          ]
-        },
-        "up": {
-          "texture": "#cap",
-          "uv": [
-            7,
-            3,
-            8,
-            13
-          ]
-        },
-        "down": {
-          "texture": "#cap",
-          "uv": [
-            7,
-            3,
-            8,
-            13
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 45
-      },
-      "shade": false
     },
     {
       "name": "crank_axle",
