@@ -20,6 +20,7 @@ import net.frostytrix.stormcatcher.item.FaradaySuit;
 import net.frostytrix.stormcatcher.item.MagnetBootsItem;
 import net.frostytrix.stormcatcher.item.RaincloudCrownItem;
 import net.frostytrix.stormcatcher.item.StormShieldItem;
+import net.frostytrix.stormcatcher.item.StormcallerHammerItem;
 import net.frostytrix.stormcatcher.network.ModNetwork;
 import net.frostytrix.stormcatcher.progression.LichtenbergMarks;
 import net.frostytrix.stormcatcher.registry.ModArmorMaterials;
@@ -132,6 +133,7 @@ public final class Stormcatcher {
         NeoForge.EVENT_BUS.addListener(WindEffects::onEntityTick);
         NeoForge.EVENT_BUS.addListener(WindEffects::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(MagnetBootsItem::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(StormcallerHammerItem::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(StormShieldItem::onShieldBlock);
         NeoForge.EVENT_BUS.addListener(StormShieldItem::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(StaticBees::onLivingIncomingDamage);

@@ -242,6 +242,7 @@ public final class ModBlocks {
                     .strength(0.2F)
                     .sound(SoundType.WOOL)
                     .noOcclusion()
+                    .forceSolidOff() // rain and lightning fall through it (see NimbusBlock)
                     .isValidSpawn(ModBlocks::neverSpawn)
                     .isRedstoneConductor(ModBlocks::never)
                     .isSuffocating(ModBlocks::never)

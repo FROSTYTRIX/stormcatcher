@@ -2,6 +2,7 @@ package net.frostytrix.stormcatcher.item;
 
 import java.util.List;
 import net.frostytrix.stormcatcher.StormcatcherConfig;
+import net.frostytrix.stormcatcher.entity.StormSpirit;
 import net.frostytrix.stormcatcher.entity.ThrownStormHammer;
 import net.frostytrix.stormcatcher.event.LightningEvents;
 import net.frostytrix.stormcatcher.registry.ModDamageTypes;
@@ -50,6 +51,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -89,6 +91,8 @@ public class StormcallerHammerItem extends Item implements ChargeStorageItem {
     public static final float THUNDERCLAP_MIN_FALL = 2.5F;
     public static final double THUNDERCLAP_RADIUS = 3.5;
     private static final float THUNDERCLAP_MAX_DAMAGE = 12.0F;
+    /** What a charged hit's damage is multiplied by against {@link StormSpirit storm spirits}. */
+    public static final float SPIRIT_DAMAGE_MULTIPLIER = 1.5F;
 
     public StormcallerHammerItem(Properties properties) {
         super(properties);
@@ -112,6 +116,16 @@ public class StormcallerHammerItem extends Item implements ChargeStorageItem {
     @Override
     public int getCapacity(ItemStack stack) {
         return BASE_CAPACITY + ModEnchantments.level(stack, ModEnchantments.CAPACITANCE);
+    }
+
+    /** Charged hits bite deeper into storm spirits. The charge itself is spent in {@link #hurtEnemy}, after the damage. */
+    public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+        if (event.getEntity() instanceof StormSpirit && StormArcs.isMeleeHit(event.getSource())
+                && event.getSource().getEntity() instanceof LivingEntity attacker
+                && attacker.getMainHandItem().getItem() instanceof StormcallerHammerItem
+                && StormCharge.get(attacker.getMainHandItem()) > 0) {
+            event.setAmount(event.getAmount() * SPIRIT_DAMAGE_MULTIPLIER);
+        }
     }
 
     @Override

@@ -40,8 +40,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -237,6 +240,29 @@ public final class GearInUseGameTests {
         helper.assertBlockNotPresent(Blocks.FIRE, spot);
         helper.assertTrue(player.getRemainingFireTicks() <= 0, "...and doesn't keep burning");
         helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void chargedHammersBiteStormSpirits(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        LivingEntity wisp = helper.spawnWithNoFreeWill(ModEntities.STORM_WISP.get(), CENTER);
+        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, CENTER);
+        for (Item item : List.of(ModItems.STORMCALLER_HAMMER.get(), ModItems.TEMPEST_MAUL.get())) {
+            ItemStack hammer = new ItemStack(item);
+            player.setItemInHand(InteractionHand.MAIN_HAND, hammer);
+            helper.assertTrue(meleeDamage(player, wisp) == 8.0F, "An empty hammer hits a wisp like anything else");
+            StormCharge.set(hammer, 2);
+            helper.assertTrue(meleeDamage(player, wisp) == 12.0F, "A charged one deals 50% more");
+            helper.assertTrue(meleeDamage(player, zombie) == 8.0F, "...but only to storm spirits");
+        }
+        helper.succeed();
+    }
+
+    /** What an 8-damage hit by {@code attacker} becomes once every listener has had its say. */
+    private static float meleeDamage(Player attacker, LivingEntity target) {
+        LivingIncomingDamageEvent event = new LivingIncomingDamageEvent(target,
+                new DamageContainer(attacker.level().damageSources().playerAttack(attacker), 8.0F));
+        return NeoForge.EVENT_BUS.post(event).getAmount();
     }
 
     /** Wraiths get their Tempest Core from this rule, the Tempest Elemental from its loot table: one each. */

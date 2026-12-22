@@ -46,6 +46,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
@@ -217,6 +219,24 @@ public final class StormMachinesGameTests {
         StormTilledSoilBlock.feedCrop(level, absoluteSoil, level.getBlockState(absoluteSoil), level.getRandom());
         helper.assertBlockPresent(Blocks.FARMLAND, soilPos);
         helper.succeed();
+    }
+
+    /** The Cloud Layer hangs over many bases: collectors below it must still get their rain and lightning. */
+    @GameTest(template = PLATFORM)
+    public static void rainFallsThroughNimbus(GameTestHelper helper) {
+        BlockPos cloud = CENTER.above(2);
+        int open = helper.getLevel().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, helper.absolutePos(cloud)).getY();
+        helper.setBlock(cloud, ModBlocks.NIMBUS.get());
+        helper.assertTrue(helper.getLevel().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, helper.absolutePos(cloud)).getY() == open, "Nimbus is no roof for rain or lightning");
+        BlockState nimbus = helper.getBlockState(cloud);
+        helper.assertTrue(nimbus.propagatesSkylightDown(helper.getLevel(), helper.absolutePos(cloud)), "...nor for sunlight");
+        helper.assertFalse(nimbus.getCollisionShape(helper.getLevel(), helper.absolutePos(cloud)).isEmpty(), "You can still stand on it");
+        helper.setBlock(cloud.north(), Blocks.WATER);
+        helper.runAfterDelay(30, () -> {
+            helper.assertBlockPresent(ModBlocks.NIMBUS.get(), cloud);
+            helper.setBlock(cloud.north(), Blocks.AIR);
+            helper.succeed();
+        });
     }
 
     @GameTest(template = PLATFORM)

@@ -203,10 +203,12 @@ public final class StormForgeGameTests {
         helper.assertTrue(Math.abs(player.getDeltaMovement().length() - TempestMaulItem.FLIGHT_SPEED) < 0.01, "Flight carries you along your look");
         helper.assertTrue(player.isAutoSpinAttack(), "...spinning");
 
+        AABB around = new AABB(target, target).inflate(6.0);
+        List<LightningBolt> others = level.getEntitiesOfClass(LightningBolt.class, around); // from the tests next door
         helper.assertTrue(TempestMaulItem.barrageAt(level, player, target) == 5, "Sky Barrage calls five bolts");
-        List<LightningBolt> bolts = level.getEntitiesOfClass(LightningBolt.class, new AABB(target, target).inflate(6.0),
-                bolt -> bolt.getTags().contains(LightningEvents.ARTIFICIAL_BOLT_TAG));
-        helper.assertTrue(bolts.size() == 5, "...all of them artificial");
+        List<LightningBolt> bolts = level.getEntitiesOfClass(LightningBolt.class, around,
+                bolt -> !others.contains(bolt) && bolt.getTags().contains(LightningEvents.ARTIFICIAL_BOLT_TAG));
+        helper.assertTrue(bolts.size() == 5, "...all of them artificial, not " + bolts.size() + " (" + others.size() + " others)");
         // Gone before they strike, so nothing outside the test catches fire.
         bolts.forEach(LightningBolt::discard);
         helper.assertFalse(TempestCoreDrops.dropsCore(level), "Tempest Cores only drop during a Tempest");
