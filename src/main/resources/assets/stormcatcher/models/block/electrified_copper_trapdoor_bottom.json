@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_trapdoor_bottom",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "texture": "stormcatcher:block/electrified_copper_trapdoor"
-  }
-}

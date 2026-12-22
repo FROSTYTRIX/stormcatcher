@@ -54,9 +54,6 @@ public final class ModTags {
     /** Walls Magnet Boots climb: iron and other ferrous blocks. */
     public static final TagKey<Block> MAGNETIC = TagKey.create(Registries.BLOCK, Stormcatcher.id("magnetic"));
 
-    /** Metal doors a statically charged player discharges into when touching them. */
-    public static final TagKey<Block> STATIC_DISCHARGE = TagKey.create(Registries.BLOCK, Stormcatcher.id("static_discharge"));
-
     /** What a tuned Strike Compass points at. */
     public static final TagKey<Block> FULGURITE_DEPOSITS = TagKey.create(Registries.BLOCK, Stormcatcher.id("fulgurite_deposits"));
 

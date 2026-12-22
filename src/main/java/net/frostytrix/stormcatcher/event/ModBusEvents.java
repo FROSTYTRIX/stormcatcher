@@ -35,7 +35,6 @@ public final class ModBusEvents {
         // The dispenser registry is a plain map, so it must be touched on the main thread.
         event.enqueueWork(() -> {
             DispenserBlock.registerProjectileBehavior(ModItems.BOTTLED_LIGHTNING.get());
-            DispenserBlock.registerProjectileBehavior(ModItems.THUNDER_CHARGE.get());
             DispenserBlock.registerProjectileBehavior(ModItems.HAILSTONE.get());
             DispenserBlock.registerProjectileBehavior(ModItems.CONDUCTIVE_ARROW.get());
             ModStats.createStats();

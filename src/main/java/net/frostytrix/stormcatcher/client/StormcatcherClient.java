@@ -38,7 +38,6 @@ import net.frostytrix.stormcatcher.util.StormCharge;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.client.renderer.entity.WindChargeRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
@@ -134,7 +133,6 @@ public final class StormcatcherClient {
         event.registerEntityRenderer(EntityType.LIGHTNING_BOLT, StormLightningRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.STORM_ANVIL.get(), StormAnvilRenderer::new);
         event.registerEntityRenderer(ModEntities.HAILSTONE.get(), ThrownItemRenderer::new);
-        event.registerEntityRenderer(ModEntities.THUNDER_CHARGE.get(), WindChargeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.STORM_COLLECTOR.get(), StormCollectorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WEATHER_VANE.get(), WeatherVaneRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TEMPEST_ENGINE.get(), TempestEngineRenderer::new);

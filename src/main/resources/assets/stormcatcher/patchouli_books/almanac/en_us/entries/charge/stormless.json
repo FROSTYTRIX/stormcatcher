@@ -19,11 +19,6 @@
       "type": "patchouli:crafting",
       "recipe": "stormcatcher:treadmill",
       "text": "stormcatcher.almanac.entry.stormless.page3"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "stormcatcher:static_gloves",
-      "text": "stormcatcher.almanac.entry.stormless.page4"
     }
   ]
 }

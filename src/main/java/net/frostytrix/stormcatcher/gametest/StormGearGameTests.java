@@ -434,11 +434,9 @@ public final class StormGearGameTests {
         boolean found = false;
         for (int roll = 0; roll < 100 && !found; roll++) {
             found = vault.getRandomItems(params).stream().anyMatch(stack -> stack.is(ModItems.BOTTLED_LIGHTNING.get())
-                    || stack.is(ModItems.THUNDER_CHARGE.get()) || stack.is(ModItems.STATIC_ESSENCE.get()) || stack.is(Items.ENCHANTED_BOOK));
+                    || stack.is(ModItems.STATIC_ESSENCE.get()) || stack.is(Items.ENCHANTED_BOOK));
         }
         helper.assertTrue(found, "Ominous vaults should sometimes hold storm loot");
-        helper.assertTrue(level.getRecipeManager().byKey(Stormcatcher.id("thunder_charge_from_breeze_rod")).isPresent(),
-                "Breeze rods make Thunder Charges");
         helper.succeed();
     }
 

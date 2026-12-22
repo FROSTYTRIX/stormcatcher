@@ -48,7 +48,6 @@ public final class StormcatcherConfig {
     public static final ModConfigSpec.IntValue CROP_RADIUS;
     public static final ModConfigSpec.DoubleValue CROP_GROWTH_CHANCE;
     public static final ModConfigSpec.BooleanValue SCORCH_MARKS;
-    public static final ModConfigSpec.BooleanValue DRY_STATIC;
     public static final ModConfigSpec.IntValue ARC_LAMP_BURN_TICKS;
     public static final ModConfigSpec.IntValue ARC_LAMP_RADIUS;
 
@@ -136,10 +135,6 @@ public final class StormcatcherConfig {
                 .comment("Lightning chars the trunk of the tree it hits into Thunderstruck Logs. Only trees with natural leaves near",
                         "the strike burn, so log-built walls and roofs are spared.")
                 .define("charTrees", true);
-        DRY_STATIC = builder
-                .comment("Sprinting over wool or carpet in dry weather, in metal boots enchanted with Conductivity, builds static;",
-                        "the next melee hit discharges it.")
-                .define("dryStatic", true);
         builder.pop();
 
         builder.comment("Storm Kite").push("storm_kite");

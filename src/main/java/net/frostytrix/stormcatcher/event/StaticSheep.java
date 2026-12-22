@@ -18,8 +18,8 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /**
  * Sheep struck by lightning become Static Sheep (a saved entity tag; their fleece turns light blue). They crackle, and
- * shearing one by hand gives {@link #MIN_WOOL}-{@link #MAX_WOOL} Static Wool instead of plain wool: a glowing wool that
- * builds dry static twice as fast underfoot.
+ * shearing one by hand gives {@link #MIN_WOOL}-{@link #MAX_WOOL} Static Wool instead of plain wool, which
+ * glows.
  */
 public final class StaticSheep {
     public static final String TAG = Stormcatcher.MOD_ID + ".static_sheep";

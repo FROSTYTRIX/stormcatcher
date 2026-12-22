@@ -94,11 +94,8 @@ public class ShockFenceBlock extends FenceBlock {
 
     /** Shocks and throws back every monster touching this fence post. Returns how many were hit. */
     public static int zap(ServerLevel level, BlockPos pos) {
-        return zapMonsters(level, new AABB(pos).inflate(0.3, 0.0, 0.3).expandTowards(0.0, 0.5, 0.0), Vec3.atCenterOf(pos), pos);
-    }
-
-    /** Shocks every monster inside {@code reach} from {@code post}, as a shock fence does. Returns how many. */
-    public static int zapMonsters(ServerLevel level, AABB reach, Vec3 post, BlockPos soundPos) {
+        AABB reach = new AABB(pos).inflate(0.3, 0.0, 0.3).expandTowards(0.0, 0.5, 0.0);
+        Vec3 post = Vec3.atCenterOf(pos);
         List<LivingEntity> monsters = level.getEntitiesOfClass(LivingEntity.class, reach, entity -> entity instanceof Enemy && entity.isAlive());
         for (LivingEntity monster : monsters) {
             StormArcs.drawArc(level, post, StormArcs.center(monster));
@@ -109,7 +106,7 @@ public class ShockFenceBlock extends FenceBlock {
             }
         }
         if (!monsters.isEmpty()) {
-            level.playSound(null, soundPos, ModSounds.LIGHTNING_ARC.get(), SoundSource.BLOCKS, 0.6F, 1.6F);
+            level.playSound(null, pos, ModSounds.LIGHTNING_ARC.get(), SoundSource.BLOCKS, 0.6F, 1.6F);
         }
         return monsters.size();
     }

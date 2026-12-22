@@ -13,11 +13,6 @@
       "type": "patchouli:crafting",
       "recipe": "stormcatcher:tesla_coil",
       "text": "stormcatcher.almanac.entry.lamps_coils.page2"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "stormcatcher:spark_gap",
-      "text": "stormcatcher.almanac.entry.lamps_coils.page3"
     }
   ]
 }

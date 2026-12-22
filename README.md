@@ -59,7 +59,6 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Electrified Cauldron** | Natural lightning within 2 blocks electrifies water cauldrons. Each level charges one dip: +2 charge into a Leyden Jar or hammer, or a copper ingot into a Charged Copper Ingot. Climbing in stacks Static Charge; the charge leaks away after a few minutes. |
 | **Storm-Tilled Soil** | Strikes turn nearby farmland nitrogen-rich: each of its random ticks grows the crop on top one stage, eight times, then it is plain farmland again. |
 | **Hail** | Supercells and Tempests hail around players: each stone deals half a heart (a quarter on Easy, more on Hard, nothing on Peaceful), unless a helmet (which chips), a roof or a tree is in the way. Some leave a **Hailstone**: throw it, or pack four into ice. Dropped hailstones melt within a minute. |
-| **Thunder Charge** | Wind charge + Bottled Lightning. Bursts exactly like a wind charge, then calls (artificial) lightning onto the burst. Dispensable. |
 | **Conductor Armor** | Charged-copper armour. Helmet: storm lightning seeking you gives a 2-second warning and falls where you stood. Chestplate: stores 8 charge and feeds a held hammer. Leggings: +15% speed while the chestplate holds charge. Boots: every 40 blocks walked on copper charge the chestplate. Full set (**Faraday Suit**): lightning-proof, natural strikes add 4 charge, melee attackers get Static Charged. It is copper, so lightning seeks it out. |
 | **Tesla Gauntlet** | Hold use to fire a 12-block arc that zaps (3 damage + Static Charge, forking to one more hostile) whatever it touches, every half second. 1 charge per second of firing. |
 | **Storm Rocket** | Firework Rocket + Static Essence (flight and stars kept): calls an artificial bolt where it bursts. Fire it from a crossbow for lightning artillery. |
@@ -88,9 +87,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Magnetite / Magnet Boots** | Lightning magnetizes dropped iron ingots into Magnetite (50%). Iron boots + 4 Magnetite: walk straight up walls of iron blocks, bars, doors, anvils and cauldrons (`#stormcatcher:magnetic`), sneak to cling; touching one cancels your fall. |
 | **Grounding Boots** | Phantom membrane and wool: barely armour, but grounded (no Static Charge, never sought by lightning) and insulating. |
 | **Stormglass Spyglass** | Storm spirits in view glow through the rain, and the creature under the crosshair is painted for 20 seconds: your hammer's (or maul's) call-lightning then strikes it at any range. |
-| **Static Gloves** | Held, they soak up your dry static as charge (4 max) and let you touch iron doors safely; use to pour it into your Leyden Jars. Bare-handed, a charged player touching an iron or copper door gets a little zap. |
 | **Leyden Jar block** | Sneak-use a jar on the ground to set it down, up to four to a block. They act as one charge buffer for cables and machines; use a jar on them to fill it, an empty hand picks one back up. |
-| **Electrified Copper Door** | Opens by hand; redstone electrifies it instead of opening it, and it shocks monsters pressing against it. |
 | **Rain Condenser** | A copper basin that gathers water: a bucket per 20 seconds of rain, slowly from dew on clear nights (deserts too). Buckets, bottles and pipes take from it. |
 | **Fulgurite Tiles and Pillar** | Tiles with stairs, slab and wall, and a glowing pillar. Fulgurite glass and panes flicker with light when lightning strikes nearby. |
 | **Scorched Stone** | Strikes burn Lichtenberg figures into bare stone as well as grass; they weather away (hand-placed ones stay). |
@@ -101,7 +98,6 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Tempest Engine** | Late-game weather control around a Tempest Core. Pick a mode, feed it charge, pulse it with redstone: clear skies 16, rain 8, thunderstorm 32, supercell 64, Tempest 128. Needs open sky in the overworld, and every engine then rests for a day (`tempestEngineCooldown`). |
 | **Storm Tome** | Book + Static Essence = Static Tome; natural lightning turns it into a Storm Tome, which reads (use) into an enchanted book with a random storm enchantment (`#stormcatcher:storm_tome`). |
 | **Galvanized Iron** | Arc-smelted iron (4 sparks). One galvanized ingot + one piece of metal gear in a crafting grid coats it: galvanized gear no longer draws lightning. |
-| **Electrified Copper Trapdoor** | Opens by hand; redstone electrifies it, and it shocks monsters standing on or against it. |
 | **Channeling drowned** | A drowned that rises with a trident after a lightning strike carries Channeling. |
 | **Strike risk display** | The Conductor Helmet shows your current chance of being struck (none / low / moderate / high / extreme) in the top-left corner. |
 | **Storm warnings** | Villagers caught outdoors in a thunderstorm, or in the minutes before one, walk home to their beds (`stormWaryAnimals`). |
@@ -113,12 +109,11 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Recall** (enchantment) | Hammer and maul: a held press throws the weapon; it strikes, calls a bolt for one charge and flies back. A tap still calls lightning (or, sneaking with the maul, the barrage). |
 | **Bolt Beacons** | Ring a Tuning Fork on two beacons to link them; use one to ride a bolt to the other. One charge per 64 blocks, free under a thundering open sky. |
 | **Treadmill** | Its belt matches the pace of whoever walks forward on it, player or creature, and holds them mid-belt; anything that stops slowly rides off the back. A player walking it (or a creature kept on it) makes one charge every 3 minutes (`treadmillSecondsPerCharge`), a sprinting player twice as fast; use it (or look at it with Jade) to see the progress. |
-| **Spark Gap** | On a redstone pulse, dumps charge from touching sources (or cables) into the nearest monsters: one 6-damage arc per charge. |
 | **Void storms** | Every so often violet void storms bring lightning to the End's outer islands (`voidStorms`); all lightning in the End is drawn violet. |
 | **Storm Chaser's Almanac** | With Patchouli installed, a book + a fulgurite shard make an in-game guide to all of the above (English and French). |
 | **Insulated gear** | Any charged gear (not jars) + a Fulgurite Glass Pane in a crafting grid: lined with fulgurite glass, it never leaks charge. |
 | **Magnetic pulse** | Sneak-use the Electromagnet: for one charge, every creature wearing or holding metal within 10 blocks is yanked toward you. |
-| **Static Sheep / Static Wool** | Struck sheep become Static Sheep (they crackle); shearing one gives 1-3 Static Wool, a glowing wool that builds dry static twice as fast underfoot. |
+| **Static Sheep / Static Wool** | Struck sheep become Static Sheep (they crackle); shearing one gives 1-3 Static Wool, a glowing wool. |
 | **Plasma Core / Ionized Capacitor** | The Ionized tier: natural lightning striking a Ball Lightning Jar on the ground during a Supercell or Tempest fuses a Plasma Core. Built into a Capacitor Bank, it makes an Ionized Capacitor (256 charge, stacks with banks). Transmutation recipes can require a storm tier (`min_tier`). |
 | **Tempest Elemental** | The Storm's Wrath in a Tempest is led by this giant wraith (120 health): it lashes like a wraith and calls bolts onto the spot where its target stands. Always drops a Tempest Core. |
 | **Tesla Tower / Receiver** | Wireless charge: a tower beams up to 4 charge a second to its linked receiver within 256 blocks, losing a quarter in the air. Link them with a Tuning Fork. |
@@ -138,7 +133,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Lightning Transmutation** | Dropped items struck by lightning transform, driven by the `stormcatcher:lightning_transmutation` recipe type (`ingredient`, `result`, optional `chance` and `natural_only`). Built in: copper ingot → Charged Copper Ingot, glass bottle → Bottled Lightning (natural lightning only), sand → fulgurite, raw ores flash-smelted, clay → brick. |
 | **Leyden Jar** | Portable battery (16 charge). Fill at a collector, sneak-use to pour back. Carried, it refills a held hammer and catches kite strikes. Use to discharge into nearby hostiles. Like every item that holds charge, it shows a cyan charge bar in inventories, always visible (gear that also wears out shows it a row above its durability bar). |
 | **Storm Kite** | Fly it in plain rain and it calls the thunder in: after a minute aloft (`kiteSeedSeconds`) the rain turns into a thunderstorm, with distant thunder and a darkening sky on the way, unless every kite comes down first (once per rain). Fly it in a thunderstorm and it draws real lightning. The charge runs down the string into your Leyden Jars, then a held hammer, and otherwise into you. |
-| **Enchantments** (data-driven) | **Arcing** (weapons: chance to Static Charge), **Conductivity** (chestplate: lightning-proof, strikes bank charge; iron, chainmail or golden boots: dry static), **Grounded** (boots: immune to Static Charge), **Capacitance** (hammer +1 / jar +8 capacity), **Thunderous** (mace, treasure: rainy smashes call lightning), **Stormborn** (trident, treasure: Channeling in plain rain). |
+| **Enchantments** (data-driven) | **Arcing** (weapons: chance to Static Charge), **Conductivity** (chestplate: lightning-proof, strikes bank charge), **Grounded** (boots: immune to Static Charge), **Capacitance** (hammer +1 / jar +8 capacity), **Thunderous** (mace, treasure: rainy smashes call lightning), **Stormborn** (trident, treasure: Channeling in plain rain). |
 
 **Storm fronts.** Thunderstorms come about three times as often as in vanilla, where they need the rain and thunder
 timers to line up (one storm every 17 in-game days on average): here one rain in two brings thunder
@@ -156,14 +151,12 @@ lightning-proof **Stormsteed**, and a drowned struck by natural lightning has a 
 once per bolt). Other horses near a strike may rear and throw their rider, and phantoms never spawn while it thunders. In the last
 three minutes before a thunderstorm, distant thunder rolls in, closer and more often as it nears. Riptide in a
 thunderstorm becomes a bolt-dash that arcs through every monster you spin past.
-Fishing in a thunderstorm brings up storm loot one catch in twenty. Sprinting across wool or carpet in dry weather, in
-metal boots enchanted with Conductivity, builds static that your next melee hit discharges. Fulgurite tubes stand on
+Fishing in a thunderstorm brings up storm loot one catch in twenty. Fulgurite tubes stand on
 desert and beach sand. Thunder reaches you at the speed of sound (client option `thunderDelay`).
 Leather armour insulates: each piece cancels one piece of metal for lightning targeting and gives a 25% chance to
 shrug off Static Charge. A roof of copper grates is a Faraday cage: nothing under it can be struck or Static Charged.
 Struck breezes become Storm Breezes (their wind charges carry static), struck allays become faster Charged Allays,
-and overloading a creeper charges it. Ominous vaults may hold storm loot, and a breeze rod + Bottled Lightning make 4
-Thunder Charges. Elytra flights through storm rain ride updrafts. Greed has a cost: during a Supercell or Tempest, a
+and overloading a creeper charges it. Ominous vaults may hold storm loot. Elytra flights through storm rain ride updrafts. Greed has a cost: during a Supercell or Tempest, a
 player near 12 or more Storm Collectors (a Storm Array counts double; `wrathThreshold`) may suffer the **Storm's Wrath**,
 two or three Arc Wraiths descending on the collectors (at most once every 10 minutes; `stormsWrath` turns it off). In the Nether, ash storms bring dry lightning to the
 basalt deltas every so often. Polished fulgurite works as a beacon base.

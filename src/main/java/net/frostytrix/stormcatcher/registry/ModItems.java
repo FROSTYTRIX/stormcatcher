@@ -14,7 +14,6 @@ import net.frostytrix.stormcatcher.item.HailstoneItem;
 import net.frostytrix.stormcatcher.item.LeydenJarItem;
 import net.frostytrix.stormcatcher.item.MagnetBootsItem;
 import net.frostytrix.stormcatcher.item.RaincloudCrownItem;
-import net.frostytrix.stormcatcher.item.StaticGlovesItem;
 import net.frostytrix.stormcatcher.item.StormChartItem;
 import net.frostytrix.stormcatcher.item.StormKiteItem;
 import net.frostytrix.stormcatcher.item.StormShieldItem;
@@ -24,7 +23,6 @@ import net.frostytrix.stormcatcher.item.StormglassSpyglassItem;
 import net.frostytrix.stormcatcher.item.StrikeCompassItem;
 import net.frostytrix.stormcatcher.item.TempestMaulItem;
 import net.frostytrix.stormcatcher.item.TeslaGauntletItem;
-import net.frostytrix.stormcatcher.item.ThunderChargeItem;
 import net.frostytrix.stormcatcher.item.TuningForkItem;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -133,9 +131,6 @@ public final class ModItems {
 
     public static final DeferredItem<HailstoneItem> HAILSTONE = ITEMS.registerItem("hailstone", HailstoneItem::new,
             new Item.Properties().stacksTo(16));
-
-    public static final DeferredItem<ThunderChargeItem> THUNDER_CHARGE = ITEMS.registerItem("thunder_charge", ThunderChargeItem::new,
-            new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final DeferredItem<BlockItem> TESLA_COIL = ITEMS.registerSimpleBlockItem("tesla_coil", ModBlocks.TESLA_COIL,
             new Item.Properties().rarity(Rarity.UNCOMMON));
@@ -258,8 +253,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SCORCHED_STONE = ITEMS.registerSimpleBlockItem("scorched_stone", ModBlocks.SCORCHED_STONE);
     public static final DeferredItem<BlockItem> WEATHER_VANE = ITEMS.registerSimpleBlockItem("weather_vane", ModBlocks.WEATHER_VANE);
     public static final DeferredItem<BlockItem> AEOLIAN_TURBINE = ITEMS.registerSimpleBlockItem("aeolian_turbine", ModBlocks.AEOLIAN_TURBINE);
-    public static final DeferredItem<DoubleHighBlockItem> ELECTRIFIED_COPPER_DOOR = ITEMS.registerItem("electrified_copper_door",
-            properties -> new DoubleHighBlockItem(ModBlocks.ELECTRIFIED_COPPER_DOOR.get(), properties));
     public static final DeferredItem<BlockItem> RAIN_CONDENSER = ITEMS.registerSimpleBlockItem("rain_condenser", ModBlocks.RAIN_CONDENSER);
     public static final DeferredItem<BlockItem> TEMPEST_ENGINE = ITEMS.registerSimpleBlockItem("tempest_engine", ModBlocks.TEMPEST_ENGINE,
             new Item.Properties().rarity(Rarity.EPIC));
@@ -283,17 +276,11 @@ public final class ModItems {
     public static final DeferredItem<StormglassSpyglassItem> STORMGLASS_SPYGLASS = ITEMS.registerItem("stormglass_spyglass",
             StormglassSpyglassItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
-    public static final DeferredItem<StaticGlovesItem> STATIC_GLOVES = ITEMS.registerItem("static_gloves", StaticGlovesItem::new,
-            new Item.Properties().stacksTo(1));
-
     /** Smithing template for the Storm armour trim; dropped by Arc Wraiths now and then. */
     public static final DeferredItem<SmithingTemplateItem> STORM_ARMOR_TRIM_SMITHING_TEMPLATE = ITEMS.register(
             "storm_armor_trim_smithing_template", () -> SmithingTemplateItem.createArmorTrimTemplate(Stormcatcher.id("storm")));
 
-    public static final DeferredItem<BlockItem> ELECTRIFIED_COPPER_TRAPDOOR = ITEMS.registerSimpleBlockItem("electrified_copper_trapdoor",
-            ModBlocks.ELECTRIFIED_COPPER_TRAPDOOR);
     public static final DeferredItem<BlockItem> TREADMILL = ITEMS.registerSimpleBlockItem("treadmill", ModBlocks.TREADMILL);
-    public static final DeferredItem<BlockItem> SPARK_GAP = ITEMS.registerSimpleBlockItem("spark_gap", ModBlocks.SPARK_GAP);
     public static final DeferredItem<BlockItem> BOLT_BEACON = ITEMS.registerSimpleBlockItem("bolt_beacon", ModBlocks.BOLT_BEACON,
             new Item.Properties().rarity(Rarity.RARE));
 

@@ -9,12 +9,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import net.frostytrix.stormcatcher.Stormcatcher;
 import net.frostytrix.stormcatcher.StormcatcherConfig;
 import net.frostytrix.stormcatcher.block.BoltBeaconBlock;
-import net.frostytrix.stormcatcher.block.ElectrifiedTrapdoorBlock;
-import net.frostytrix.stormcatcher.block.SparkGapBlock;
 import net.frostytrix.stormcatcher.block.TreadmillBlock;
 import net.frostytrix.stormcatcher.block.entity.ArcFurnaceBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.BoltBeaconBlockEntity;
-import net.frostytrix.stormcatcher.block.entity.CapacitorBankBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.TreadmillBlockEntity;
 import net.frostytrix.stormcatcher.entity.ThrownStormHammer;
 import net.frostytrix.stormcatcher.event.LightningTransformations;
@@ -25,7 +22,6 @@ import net.frostytrix.stormcatcher.network.StormTierPayload;
 import net.frostytrix.stormcatcher.recipe.GalvanizingRecipe;
 import net.frostytrix.stormcatcher.registry.ModBlocks;
 import net.frostytrix.stormcatcher.registry.ModDataComponents;
-import net.frostytrix.stormcatcher.registry.ModEffects;
 import net.frostytrix.stormcatcher.registry.ModEnchantments;
 import net.frostytrix.stormcatcher.registry.ModItems;
 import net.frostytrix.stormcatcher.registry.ModTags;
@@ -55,16 +51,14 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Storm Tome, galvanizing, the Electrified Trapdoor, Channeling drowned, strike risk, Recall throws, Bolt Beacons,
- * the tuned Strike Compass, the Treadmill and the Spark Gap.
+ * The Storm Tome, galvanizing, Channeling drowned, strike risk, Recall throws, Bolt Beacons,
+ * the tuned Strike Compass and the Treadmill.
  */
 @GameTestHolder(Stormcatcher.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -103,19 +97,6 @@ public final class StormNetworkGameTests {
         helper.assertTrue(ConductiveStrikes.conductivity(zombie) == 1, "Bare iron draws lightning");
         zombie.setItemSlot(EquipmentSlot.CHEST, galvanized);
         helper.assertTrue(ConductiveStrikes.conductivity(zombie) == 0, "Galvanized iron doesn't");
-        helper.succeed();
-    }
-
-    @GameTest(template = PLATFORM)
-    public static void electrifiedTrapdoorShocksMonsters(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        helper.setBlock(CENTER, ModBlocks.ELECTRIFIED_COPPER_TRAPDOOR.get());
-        helper.setBlock(CENTER.north(), Blocks.REDSTONE_BLOCK);
-        helper.assertBlockProperty(CENTER, TrapDoorBlock.POWERED, true);
-        helper.assertBlockProperty(CENTER, TrapDoorBlock.OPEN, false);
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, CENTER.above());
-        helper.assertTrue(ElectrifiedTrapdoorBlock.zap(level, helper.absolutePos(CENTER)) == 1, "The electrified trapdoor shocks the zombie on it");
-        helper.assertTrue(zombie.hasEffect(ModEffects.STATIC_CHARGE), "...charging it");
         helper.succeed();
     }
 
@@ -264,22 +245,5 @@ public final class StormNetworkGameTests {
                 .thenWaitUntil(() -> helper.assertTrue(helper.relativeVec(pig.position()).z > 3.0 + pig.getBbWidth() / 2.0,
                         "Once it stops walking, the belt carries it off the back"))
                 .thenSucceed();
-    }
-
-    @GameTest(template = PLATFORM)
-    public static void sparkGapDumpsChargeIntoMonsters(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        helper.setBlock(CENTER, ModBlocks.SPARK_GAP.get());
-        helper.setBlock(CENTER.north(), ModBlocks.CAPACITOR_BANK.get());
-        CapacitorBankBlockEntity bank = helper.getBlockEntity(CENTER.north());
-        bank.setCharge(5);
-        BlockPos gap = helper.absolutePos(CENTER);
-        helper.assertTrue(SparkGapBlock.discharge(level, gap) == 0 && bank.getCharge() == 5, "With no monster near, it only sparks");
-        Zombie first = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 2, 2));
-        Zombie second = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 2, 2));
-        helper.assertTrue(SparkGapBlock.discharge(level, gap) == 2, "One arc per monster");
-        helper.assertTrue(bank.getCharge() == 3, "...one charge each, drawn from the bank");
-        helper.assertTrue(first.hasEffect(ModEffects.STATIC_CHARGE) && second.hasEffect(ModEffects.STATIC_CHARGE), "...charging them");
-        helper.succeed();
     }
 }

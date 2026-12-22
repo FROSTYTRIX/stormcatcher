@@ -55,11 +55,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.WEATHER_VANE.get());
                         output.accept(ModItems.AEOLIAN_TURBINE.get());
                         output.accept(ModItems.RAIN_CONDENSER.get());
-                        output.accept(ModItems.ELECTRIFIED_COPPER_DOOR.get());
                         output.accept(ModItems.TEMPEST_ENGINE.get());
-                        output.accept(ModItems.ELECTRIFIED_COPPER_TRAPDOOR.get());
                         output.accept(ModItems.TREADMILL.get());
-                        output.accept(ModItems.SPARK_GAP.get());
                         output.accept(ModItems.BOLT_BEACON.get());
                         output.accept(ModItems.TUNING_FORK.get());
                         output.accept(ModItems.IONIZED_CAPACITOR.get());
@@ -94,7 +91,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.STATIC_ESSENCE.get());
                         output.accept(ModItems.CHARGED_COPPER_INGOT.get());
                         output.accept(ModItems.BOTTLED_LIGHTNING.get());
-                        output.accept(ModItems.THUNDER_CHARGE.get());
                         output.accept(ModItems.HAILSTONE.get());
                         output.accept(ModItems.BALL_LIGHTNING_JAR.get());
                         output.accept(ModItems.ELECTROMAGNET.get());
@@ -117,7 +113,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.STORM_SHIELD.get());
                         output.accept(fullyCharged(new ItemStack(ModItems.STORM_SHIELD.get())));
                         output.accept(ModItems.STORMGLASS_SPYGLASS.get());
-                        output.accept(ModItems.STATIC_GLOVES.get());
                         output.accept(ModItems.MAGNET_BOOTS.get());
                         output.accept(ModItems.GROUNDING_BOOTS.get());
                         output.accept(ModItems.STORM_ARMOR_TRIM_SMITHING_TEMPLATE.get());

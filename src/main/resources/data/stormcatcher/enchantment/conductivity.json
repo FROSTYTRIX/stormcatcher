@@ -37,7 +37,6 @@
   "slots": [
     "chest"
   ],
-  "supported_items": "#stormcatcher:enchantable/conductivity",
-  "weight": 2,
-  "primary_items": "#minecraft:enchantable/chest_armor"
+  "supported_items": "#minecraft:enchantable/chest_armor",
+  "weight": 2
 }

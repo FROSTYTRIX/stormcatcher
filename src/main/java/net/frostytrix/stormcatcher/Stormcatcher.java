@@ -44,7 +44,6 @@ import net.frostytrix.stormcatcher.weather.AshStorms;
 import net.frostytrix.stormcatcher.weather.CloudJump;
 import net.frostytrix.stormcatcher.weather.CloudWhales;
 import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
-import net.frostytrix.stormcatcher.weather.DryStatic;
 import net.frostytrix.stormcatcher.weather.Foreshadowing;
 import net.frostytrix.stormcatcher.weather.RiptideDash;
 import net.frostytrix.stormcatcher.weather.StormFront;
@@ -110,8 +109,6 @@ public final class Stormcatcher {
         NeoForge.EVENT_BUS.addListener(StormcatcherCommand::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(CloudJump::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CloudJump::onRightClickItem);
-        NeoForge.EVENT_BUS.addListener(DryStatic::onPlayerTick);
-        NeoForge.EVENT_BUS.addListener(DryStatic::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(ArcLampBlock::onSpawnPositionCheck);
         NeoForge.EVENT_BUS.addListener(StormBehaviour::onPlayerSpawnPhantoms);
         NeoForge.EVENT_BUS.addListener(LichtenbergMarks::onPlayerTick);
@@ -137,7 +134,6 @@ public final class Stormcatcher {
         NeoForge.EVENT_BUS.addListener(MagnetBootsItem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(StormShieldItem::onShieldBlock);
         NeoForge.EVENT_BUS.addListener(StormShieldItem::onLivingIncomingDamage);
-        NeoForge.EVENT_BUS.addListener(DryStatic::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(StaticBees::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(StaticBees::onEntityTick);
         NeoForge.EVENT_BUS.addListener(StormAnimals::onEntityTick);

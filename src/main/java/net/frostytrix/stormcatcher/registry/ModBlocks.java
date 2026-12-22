@@ -9,8 +9,6 @@ import net.frostytrix.stormcatcher.block.BuddingFulguriteBlock;
 import net.frostytrix.stormcatcher.block.CapacitorBankBlock;
 import net.frostytrix.stormcatcher.block.CopperCableBlock;
 import net.frostytrix.stormcatcher.block.ElectrifiedCauldronBlock;
-import net.frostytrix.stormcatcher.block.ElectrifiedDoorBlock;
-import net.frostytrix.stormcatcher.block.ElectrifiedTrapdoorBlock;
 import net.frostytrix.stormcatcher.block.ElectroFishingSnareBlock;
 import net.frostytrix.stormcatcher.block.FulguriteGlassBlock;
 import net.frostytrix.stormcatcher.block.FulguriteGlassPaneBlock;
@@ -26,7 +24,6 @@ import net.frostytrix.stormcatcher.block.RainCondenserBlock;
 import net.frostytrix.stormcatcher.block.ScorchedGrassBlock;
 import net.frostytrix.stormcatcher.block.ScorchedStoneBlock;
 import net.frostytrix.stormcatcher.block.ShockFenceBlock;
-import net.frostytrix.stormcatcher.block.SparkGapBlock;
 import net.frostytrix.stormcatcher.block.StormAnvilBlock;
 import net.frostytrix.stormcatcher.block.StormBarometerBlock;
 import net.frostytrix.stormcatcher.block.StormCollectorBlock;
@@ -368,17 +365,6 @@ public final class ModBlocks {
                     .pushReaction(PushReaction.DESTROY)
                     .lightLevel(state -> state.getValue(LeydenJarBlock.CHARGED) ? 4 : 0));
 
-    /** A copper door that redstone electrifies instead of opening. */
-    public static final DeferredBlock<ElectrifiedDoorBlock> ELECTRIFIED_COPPER_DOOR = BLOCKS.registerBlock("electrified_copper_door",
-            ElectrifiedDoorBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE)
-                    .strength(3.0F, 6.0F)
-                    .sound(SoundType.COPPER)
-                    .requiresCorrectToolForDrops()
-                    .noOcclusion()
-                    .pushReaction(PushReaction.DESTROY));
-
     /** Gathers water from rain and dew. */
     public static final DeferredBlock<RainCondenserBlock> RAIN_CONDENSER = BLOCKS.registerBlock("rain_condenser", RainCondenserBlock::new,
             BlockBehaviour.Properties.of()
@@ -397,17 +383,6 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> 6));
 
-    /** The trapdoor partner of the Electrified Copper Door. */
-    public static final DeferredBlock<ElectrifiedTrapdoorBlock> ELECTRIFIED_COPPER_TRAPDOOR = BLOCKS.registerBlock("electrified_copper_trapdoor",
-            ElectrifiedTrapdoorBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE)
-                    .strength(3.0F, 6.0F)
-                    .sound(SoundType.COPPER)
-                    .requiresCorrectToolForDrops()
-                    .noOcclusion()
-                    .isValidSpawn(ModBlocks::neverSpawn));
-
     /** A belt that turns a walking creature's steps into charge. */
     public static final DeferredBlock<TreadmillBlock> TREADMILL = BLOCKS.registerBlock("treadmill", TreadmillBlock::new,
             BlockBehaviour.Properties.of()
@@ -415,15 +390,6 @@ public final class ModBlocks {
                     .strength(2.5F, 6.0F)
                     .sound(SoundType.COPPER)
                     .requiresCorrectToolForDrops());
-
-    /** Dumps stored charge into nearby monsters on a redstone pulse. */
-    public static final DeferredBlock<SparkGapBlock> SPARK_GAP = BLOCKS.registerBlock("spark_gap", SparkGapBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE)
-                    .strength(2.0F, 6.0F)
-                    .sound(SoundType.COPPER)
-                    .requiresCorrectToolForDrops()
-                    .noOcclusion());
 
     /** One end of a Bolt Network link: ride a bolt to its partner. */
     public static final DeferredBlock<BoltBeaconBlock> BOLT_BEACON = BLOCKS.registerBlock("bolt_beacon", BoltBeaconBlock::new,
@@ -434,7 +400,7 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> 7));
 
-    /** Light-blue fleece sheared from a Static Sheep: glows, and builds dry static twice as fast underfoot. */
+    /** Light-blue fleece sheared from a Static Sheep: it glows. */
     public static final DeferredBlock<Block> STATIC_WOOL = BLOCKS.registerBlock("static_wool", Block::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_BLUE)

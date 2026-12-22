@@ -12,7 +12,6 @@ import net.frostytrix.stormcatcher.block.entity.StormCollectorBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.TeslaCoilBlockEntity;
 import net.frostytrix.stormcatcher.entity.ArcWraith;
 import net.frostytrix.stormcatcher.entity.Hailstone;
-import net.frostytrix.stormcatcher.entity.ThunderCharge;
 import net.frostytrix.stormcatcher.event.LightningEvents;
 import net.frostytrix.stormcatcher.event.LightningTransformations;
 import net.frostytrix.stormcatcher.event.StormBehaviour;
@@ -47,7 +46,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
@@ -57,7 +55,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Once-per-bolt lightning rolls, the Stormsteed and spooked horses, grounded phantoms, the Tesla Coil,
- * the Electrified Cauldron, Storm-Tilled Soil, Nimbus, hail, the Thunder Charge, the Arc Wraith and Lichtenberg Marks.
+ * the Electrified Cauldron, Storm-Tilled Soil, Nimbus, hail, the Arc Wraith and Lichtenberg Marks.
  */
 @GameTestHolder(Stormcatcher.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -252,20 +250,6 @@ public final class StormMachinesGameTests {
         ItemEntity melting = new ItemEntity(level, bare.getX(), bare.getY(), bare.getZ(), new ItemStack(ModItems.HAILSTONE.get()));
         helper.assertTrue(melting.lifespan == HailstoneItem.MELT_TICKS, "Dropped hailstones melt quickly");
         helper.succeed();
-    }
-
-    @GameTest(template = PLATFORM)
-    public static void thunderChargeCallsArtificialLightning(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        ThunderCharge charge = new ThunderCharge(ModEntities.THUNDER_CHARGE.get(), level);
-        Vec3 start = helper.absoluteVec(Vec3.atCenterOf(CENTER).add(0.0, 1.0, 0.0));
-        charge.setPos(start.x, start.y, start.z);
-        charge.setDeltaMovement(0.0, -0.6, 0.0);
-        level.addFreshEntity(charge);
-        AABB area = new AABB(helper.absolutePos(CENTER)).inflate(2.0);
-        helper.succeedWhen(() -> helper.assertTrue(
-                level.getEntitiesOfClass(LightningBolt.class, area, bolt -> bolt.getTags().contains(LightningEvents.ARTIFICIAL_BOLT_TAG)).size() == 1,
-                "The burst should call one artificial bolt"));
     }
 
     @GameTest(template = PLATFORM)

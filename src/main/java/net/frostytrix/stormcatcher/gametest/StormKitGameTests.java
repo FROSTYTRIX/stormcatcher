@@ -4,14 +4,12 @@ import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
 import net.frostytrix.stormcatcher.Stormcatcher;
-import net.frostytrix.stormcatcher.block.ElectrifiedDoorBlock;
 import net.frostytrix.stormcatcher.block.LeydenJarBlock;
 import net.frostytrix.stormcatcher.block.entity.LeydenJarBlockEntity;
 import net.frostytrix.stormcatcher.item.MagnetBootsItem;
 import net.frostytrix.stormcatcher.item.StormShieldItem;
 import net.frostytrix.stormcatcher.item.StormcallerHammerItem;
 import net.frostytrix.stormcatcher.item.StormglassSpyglassItem;
-import net.frostytrix.stormcatcher.registry.ModAttachments;
 import net.frostytrix.stormcatcher.registry.ModBlocks;
 import net.frostytrix.stormcatcher.registry.ModEffects;
 import net.frostytrix.stormcatcher.registry.ModItems;
@@ -19,7 +17,6 @@ import net.frostytrix.stormcatcher.util.ChargeLeakage;
 import net.frostytrix.stormcatcher.util.StormArcs;
 import net.frostytrix.stormcatcher.util.StormCharge;
 import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
-import net.frostytrix.stormcatcher.weather.DryStatic;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -45,17 +42,15 @@ import net.minecraft.world.item.armortrim.TrimPattern;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The Storm Shield, Magnet and Grounding Boots, the Stormglass Spyglass, Static Gloves, Leyden Jars set down as blocks,
- * the Electrified Copper Door, the fulgurite tiles and pillar, the trims, Magnetite and charge leakage.
+ * The Storm Shield, Magnet and Grounding Boots, the Stormglass Spyglass, Leyden Jars set down as blocks,
+ * the fulgurite tiles and pillar, the trims, Magnetite and charge leakage.
  */
 @GameTestHolder(Stormcatcher.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -136,29 +131,6 @@ public final class StormKitGameTests {
     }
 
     @GameTest(template = PLATFORM)
-    public static void staticGlovesHarvestDryStatic(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack gloves = new ItemStack(ModItems.STATIC_GLOVES.get());
-        player.setItemInHand(InteractionHand.OFF_HAND, gloves);
-        player.setData(ModAttachments.STATIC_BUILDUP, DryStatic.THRESHOLD);
-        DryStatic.tick(level, player);
-        helper.assertTrue(StormCharge.get(gloves) == 1 && player.getData(ModAttachments.STATIC_BUILDUP) == 0,
-                "The gloves soak up a full crackle as one charge");
-
-        helper.setBlock(CENTER, Blocks.IRON_TRAPDOOR);
-        BlockPos knob = helper.absolutePos(CENTER);
-        player.setData(ModAttachments.STATIC_BUILDUP, DryStatic.THRESHOLD);
-        helper.assertTrue(DryStatic.touch(level, player, knob) && StormCharge.get(gloves) == 2, "Gloved, touching iron is safe");
-        player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
-        player.setData(ModAttachments.STATIC_BUILDUP, DryStatic.THRESHOLD);
-        float health = player.getHealth();
-        helper.assertTrue(DryStatic.touch(level, player, knob) && player.getHealth() < health, "Bare-handed, the static zaps you");
-        helper.assertFalse(DryStatic.touch(level, player, knob), "...and then it's gone");
-        helper.succeed();
-    }
-
-    @GameTest(template = PLATFORM)
     public static void leydenJarsSetDownAsABlock(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -187,20 +159,6 @@ public final class StormKitGameTests {
         ItemStack taken = jars.removeJar();
         helper.assertTrue(taken.is(ModItems.LEYDEN_JAR.get()) && StormCharge.get(taken) == 0 && jars.jarCount() == 1,
                 "The last jar comes back first, drained first");
-        helper.succeed();
-    }
-
-    @GameTest(template = PLATFORM)
-    public static void electrifiedDoorShocksMonsters(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        helper.setBlock(CENTER, ModBlocks.ELECTRIFIED_COPPER_DOOR.get().defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
-        helper.setBlock(CENTER.above(), ModBlocks.ELECTRIFIED_COPPER_DOOR.get().defaultBlockState().setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-        helper.setBlock(CENTER.north(), Blocks.REDSTONE_BLOCK);
-        helper.assertBlockProperty(CENTER, DoorBlock.POWERED, true);
-        helper.assertBlockProperty(CENTER, DoorBlock.OPEN, false);
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, CENTER.east());
-        helper.assertTrue(ElectrifiedDoorBlock.zap(level, helper.absolutePos(CENTER)) == 1, "Powered, the door shocks the zombie at it");
-        helper.assertTrue(zombie.hasEffect(ModEffects.STATIC_CHARGE), "...charging it");
         helper.succeed();
     }
 

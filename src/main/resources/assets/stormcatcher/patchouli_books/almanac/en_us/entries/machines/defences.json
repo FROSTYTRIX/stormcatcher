@@ -10,15 +10,9 @@
       "text": "stormcatcher.almanac.entry.defences.page1"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "stormcatcher:electrified_copper_door",
+      "type": "patchouli:text",
       "title": "stormcatcher.almanac.entry.defences.page2.title",
       "text": "stormcatcher.almanac.entry.defences.page2"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "stormcatcher.almanac.entry.defences.page3.title",
-      "text": "stormcatcher.almanac.entry.defences.page3"
     }
   ]
 }

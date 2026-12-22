@@ -11,12 +11,9 @@ import net.frostytrix.stormcatcher.block.entity.StormCollectorBlockEntity;
 import net.frostytrix.stormcatcher.item.StrikeCompassItem;
 import net.frostytrix.stormcatcher.registry.ModBlocks;
 import net.frostytrix.stormcatcher.registry.ModDataComponents;
-import net.frostytrix.stormcatcher.registry.ModEffects;
-import net.frostytrix.stormcatcher.registry.ModEnchantments;
 import net.frostytrix.stormcatcher.registry.ModItems;
 import net.frostytrix.stormcatcher.registry.ModTags;
 import net.frostytrix.stormcatcher.weather.CloudJump;
-import net.frostytrix.stormcatcher.weather.DryStatic;
 import net.frostytrix.stormcatcher.weather.StrikeLog;
 import net.frostytrix.stormcatcher.weather.ThunderTiming;
 import net.minecraft.core.BlockPos;
@@ -27,7 +24,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.IronGolem;
@@ -56,7 +52,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Scorched grass placement, thunder timing, the Strike Compass, Cloud in a Bottle, the Arc Lamp, lightning
- * transformations, fulgurite tubes, the thunderbolt banner pattern, storm fishing and dry static.
+ * transformations, fulgurite tubes, the thunderbolt banner pattern and storm fishing.
  */
 @GameTestHolder(Stormcatcher.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -245,42 +241,6 @@ public final class StormUtilitiesGameTests {
         level.setThunderLevel(0.0F);
         helper.assertTrue(caught, "Fishing in a thunderstorm should sometimes bring up storm loot");
         helper.succeed();
-    }
-
-    @GameTest(template = PLATFORM)
-    public static void dryStaticBuildsAndDischarges(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        helper.setBlock(new BlockPos(2, 1, 2), Blocks.WHITE_WOOL);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        Vec3 feet = helper.absoluteVec(Vec3.atBottomCenterOf(CENTER));
-        player.setPos(feet.x, feet.y, feet.z);
-        player.setSprinting(true);
-        player.setOnGround(true);
-
-        sprint(level, player);
-        helper.assertFalse(DryStatic.isCharged(player), "Without conductive boots, no static builds up");
-        player.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.LEATHER_BOOTS));
-        sprint(level, player);
-        helper.assertFalse(DryStatic.isCharged(player), "Leather boots don't pick up static");
-
-        ItemStack boots = new ItemStack(Items.IRON_BOOTS);
-        boots.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ModEnchantments.CONDUCTIVITY), 1);
-        player.setItemSlot(EquipmentSlot.FEET, boots);
-        sprint(level, player);
-        helper.assertTrue(DryStatic.isCharged(player), "Sprinting over wool in Conductivity iron boots builds static");
-
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 2));
-        float damage = DryStatic.discharge(level, player, zombie, 1.0F);
-        helper.assertTrue(damage == 1.0F + DryStatic.SHOCK_BONUS, "The next hit carries the static");
-        helper.assertTrue(zombie.hasEffect(ModEffects.STATIC_CHARGE), "The shock leaves Static Charge");
-        helper.assertFalse(DryStatic.isCharged(player), "Discharging spends the static");
-        helper.succeed();
-    }
-
-    private static void sprint(ServerLevel level, Player player) {
-        for (int tick = 0; tick < DryStatic.THRESHOLD; tick++) {
-            DryStatic.tick(level, player);
-        }
     }
 
     private static void fillLayer(ServerLevel level, BlockPos center, int radius, BlockState state) {

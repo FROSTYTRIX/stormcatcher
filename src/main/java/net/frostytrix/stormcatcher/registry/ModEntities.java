@@ -17,7 +17,6 @@ import net.frostytrix.stormcatcher.entity.TempestElemental;
 import net.frostytrix.stormcatcher.entity.ThrownBottledLightning;
 import net.frostytrix.stormcatcher.entity.ThrownFulgurLance;
 import net.frostytrix.stormcatcher.entity.ThrownStormHammer;
-import net.frostytrix.stormcatcher.entity.ThunderCharge;
 import net.frostytrix.stormcatcher.entity.Thunderhead;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
@@ -113,13 +112,6 @@ public final class ModEntities {
             EntityType.Builder.<Hailstone>of(Hailstone::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F)
                     .noSave()
-                    .clientTrackingRange(4)
-                    .updateInterval(10));
-
-    public static final DeferredHolder<EntityType<?>, EntityType<ThunderCharge>> THUNDER_CHARGE = register("thunder_charge",
-            EntityType.Builder.<ThunderCharge>of(ThunderCharge::new, MobCategory.MISC)
-                    .sized(0.3125F, 0.3125F)
-                    .eyeHeight(0.0F)
                     .clientTrackingRange(4)
                     .updateInterval(10));
 

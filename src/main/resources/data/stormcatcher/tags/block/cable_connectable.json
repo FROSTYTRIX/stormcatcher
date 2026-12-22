@@ -12,7 +12,6 @@
     "stormcatcher:leyden_jar",
     "stormcatcher:tempest_engine",
     "stormcatcher:treadmill",
-    "stormcatcher:spark_gap",
     "stormcatcher:bolt_beacon",
     "stormcatcher:ionized_capacitor",
     "stormcatcher:tesla_tower",
