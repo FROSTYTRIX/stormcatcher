@@ -1,5 +1,6 @@
 package net.frostytrix.stormcatcher.item;
 
+import java.util.Comparator;
 import java.util.List;
 import net.frostytrix.stormcatcher.registry.ModDamageTypes;
 import net.frostytrix.stormcatcher.registry.ModSounds;
@@ -33,7 +34,8 @@ import org.jetbrains.annotations.Nullable;
  * Hold use to fire a continuous arc from your hand, up to {@link #RANGE} blocks. Whatever the beam touches is zapped
  * every {@link #ZAP_INTERVAL} ticks for {@link #DAMAGE} and Static Charged, and the arc forks to one more hostile beside
  * it. Every second of firing is paid for with one charge as it starts, so short presses aren't free, and the beam cuts
- * out when the next one can't be. Works in either hand.
+ * out when the next one can't be. Sneak-use instead lets go of a {@linkplain #burst burst} all around you. Works in
+ * either hand.
  */
 public class TeslaGauntletItem extends Item implements ChargeStorageItem {
     public static final int CAPACITY = 16;
@@ -41,6 +43,9 @@ public class TeslaGauntletItem extends Item implements ChargeStorageItem {
     public static final float DAMAGE = 3.0F;
     public static final int ZAP_INTERVAL = 10;
     public static final int DRAIN_INTERVAL = 20;
+    public static final double BURST_RADIUS = 5.0;
+    public static final float BURST_DAMAGE = 4.0F;
+    private static final int BURST_COOLDOWN = 30;
     private static final int USE_DURATION = 72000;
 
     public TeslaGauntletItem(Properties properties) {
@@ -60,6 +65,13 @@ public class TeslaGauntletItem extends Item implements ChargeStorageItem {
                 player.displayClientMessage(Component.translatable("item.stormcatcher.tesla_gauntlet.empty").withStyle(ChatFormatting.GRAY), true);
             }
             return InteractionResultHolder.fail(stack);
+        }
+        if (player.isSecondaryUseActive()) {
+            if (level instanceof ServerLevel serverLevel && burst(serverLevel, player, stack) == 0) {
+                player.displayClientMessage(Component.translatable("item.stormcatcher.tesla_gauntlet.no_targets").withStyle(ChatFormatting.GRAY), true);
+                return InteractionResultHolder.fail(stack);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
@@ -109,6 +121,34 @@ public class TeslaGauntletItem extends Item implements ChargeStorageItem {
         return zapped;
     }
 
+    /**
+     * Arcs into the nearest hostiles within {@link #BURST_RADIUS} blocks, one charge each for as many as the gauntlet can
+     * pay for. Returns how many it hit; with none around, nothing is spent.
+     */
+    public static int burst(ServerLevel level, Player player, ItemStack stack) {
+        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(BURST_RADIUS),
+                        candidate -> StormArcs.isHostileTo(candidate, player))
+                .stream()
+                .sorted(Comparator.comparingDouble(candidate -> candidate.distanceToSqr(player)))
+                .limit(StormCharge.get(stack))
+                .toList();
+        if (targets.isEmpty()) {
+            return 0;
+        }
+        Vec3 origin = player.getEyePosition().subtract(0.0, 0.4, 0.0);
+        for (LivingEntity target : targets) {
+            StormArcs.drawArc(level, origin, StormArcs.center(target));
+            target.hurt(ModDamageTypes.staticArc(level, player, player), BURST_DAMAGE);
+            if (target.isAlive()) {
+                StormArcs.charge(level, target, player, StormArcs.STATIC_CHARGE_DURATION);
+            }
+        }
+        StormCharge.extract(stack, targets.size());
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.LIGHTNING_ARC.get(), SoundSource.PLAYERS, 1.0F, 1.1F);
+        player.getCooldowns().addCooldown(stack.getItem(), BURST_COOLDOWN);
+        return targets.size();
+    }
+
     /** The beam stops at the first block, or at the first creature before it (never your own pets). */
     public static HitResult trace(Level level, Player player) {
         Vec3 eye = player.getEyePosition();
@@ -133,5 +173,6 @@ public class TeslaGauntletItem extends Item implements ChargeStorageItem {
         tooltip.add(Component.translatable("item.stormcatcher.leyden_jar.charge", StormCharge.get(stack), StormCharge.capacity(stack))
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.translatable("item.stormcatcher.tesla_gauntlet.tooltip").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("item.stormcatcher.tesla_gauntlet.tooltip.burst").withStyle(ChatFormatting.GRAY));
     }
 }

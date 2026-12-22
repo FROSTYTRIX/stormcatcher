@@ -1,5 +1,7 @@
 package net.frostytrix.stormcatcher.gametest;
 
+import net.frostytrix.stormcatcher.registry.ModEffects;
+import net.minecraft.core.BlockPos;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
@@ -84,6 +86,29 @@ public final class GearInUseGameTests {
             player.tick();
             helper.assertFalse(player.isUsingItem(), item + ": ...and then it cuts out");
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void sneakingGauntletArcsAllAround(GameTestHelper helper) {
+        Player player = player(helper);
+        player.setShiftKeyDown(true);
+        ItemStack gauntlet = hold(player, ModItems.TESLA_GAUNTLET.get(), 6);
+        press(player, 5);
+        helper.assertTrue(StormCharge.get(gauntlet) == 6 && !player.isUsingItem(), "With nobody around, nothing is spent");
+
+        List<Zombie> zombies = List.of(helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(0, 2, 0)),
+                helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(4, 2, 4)));
+        press(player, 5);
+        helper.assertTrue(StormCharge.get(gauntlet) == 4, "One charge for each zombie, not " + (6 - StormCharge.get(gauntlet)));
+        for (Zombie zombie : zombies) {
+            helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth() && zombie.hasEffect(ModEffects.STATIC_CHARGE), "Both are hurt and charged");
+        }
+        helper.assertTrue(player.getCooldowns().isOnCooldown(gauntlet.getItem()), "...then it needs a moment");
+
+        ItemStack jar = hold(player, ModItems.LEYDEN_JAR.get(), 6);
+        press(player, 5);
+        helper.assertTrue(StormCharge.get(jar) == 6, "A Leyden Jar only stores charge");
         helper.succeed();
     }
 
