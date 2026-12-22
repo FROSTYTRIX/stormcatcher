@@ -217,8 +217,14 @@ public class StormcallerHammerItem extends Item implements ChargeStorageItem {
         }
     }
 
-    /** Recall: throws the weapon; it strikes, calls a bolt with one charge, and flies back. */
+    /**
+     * Recall: throws the weapon; it strikes, calls a bolt with one charge, and flies back. Like a trident, it stays in the
+     * hand when the throw would break it.
+     */
     protected void throwWeapon(Level level, Player player, ItemStack stack) {
+        if (stack.getDamageValue() >= stack.getMaxDamage() - 1) {
+            return;
+        }
         if (!level.isClientSide) {
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
             ThrownStormHammer thrown = new ThrownStormHammer(level, player, stack);

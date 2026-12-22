@@ -234,8 +234,9 @@ public final class StormGearGameTests {
         StormCharge.set(gauntlet, 2);
         helper.assertTrue(TeslaGauntletItem.fire(level, player, gauntlet, 0) == zombie, "The beam zaps the zombie it points at");
         helper.assertTrue(zombie.hasEffect(ModEffects.STATIC_CHARGE), "...and charges it");
+        helper.assertTrue(StormCharge.get(gauntlet) == 1, "The first second costs one charge");
         TeslaGauntletItem.fire(level, player, gauntlet, TeslaGauntletItem.DRAIN_INTERVAL);
-        helper.assertTrue(StormCharge.get(gauntlet) == 1, "A second of firing costs one charge");
+        helper.assertTrue(StormCharge.get(gauntlet) == 0, "...and the next one another");
         helper.succeed();
     }
 

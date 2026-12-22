@@ -1,5 +1,6 @@
 package net.frostytrix.stormcatcher.weather;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -76,15 +77,18 @@ public final class ConductiveStrikes {
     private static final class PendingStrike {
         private Vec3 pos;
         private final UUID targetId;
-        /** The player an unwarned strike follows; null for a helmet's warned strike, which stays where it was marked. */
+        /**
+         * The player an unwarned strike follows; null for a helmet's warned strike, which stays where it was marked. Held
+         * weakly: a player leads back to the level, which a strike caught by the world closing would keep in memory.
+         */
         @Nullable
-        private final Player seeking;
+        private final WeakReference<Player> seeking;
         private int ticks;
 
         private PendingStrike(Player target, boolean seeking) {
             this.pos = target.position();
             this.targetId = target.getUUID();
-            this.seeking = seeking ? target : null;
+            this.seeking = seeking ? new WeakReference<>(target) : null;
             this.ticks = seeking ? TELL_TICKS : WARNING_TICKS;
         }
     }
@@ -246,8 +250,8 @@ public final class ConductiveStrikes {
         Iterator<PendingStrike> iterator = pending.iterator();
         while (iterator.hasNext()) {
             PendingStrike strike = iterator.next();
-            Player target = strike.seeking;
-            if (target != null && (target.isRemoved() || !target.isAlive() || target.level() != level)) {
+            Player target = strike.seeking == null ? null : strike.seeking.get();
+            if (strike.seeking != null && (target == null || target.isRemoved() || !target.isAlive() || target.level() != level)) {
                 iterator.remove();
                 continue;
             }

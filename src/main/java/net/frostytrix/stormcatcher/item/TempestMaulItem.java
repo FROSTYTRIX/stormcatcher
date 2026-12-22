@@ -38,7 +38,7 @@ import net.minecraft.world.phys.Vec3;
  * everything the hammer does in combat (charged arcs, overloads, Thunderclap, lightning immunity) and holds
  * {@link #BASE_CAPACITY} charge, plus one per Capacitance level.
  * <ul>
- *     <li>Hold use, Flight: spin the maul and fly where you look, burning one charge per second.</li>
+ *     <li>Hold use, Flight: spin the maul and fly where you look, for one charge a second, paid as each second starts.</li>
  *     <li>Sneak-use, Sky Barrage: {@link #BARRAGE_COST} charge for five bolts around the point you aim at.</li>
  *     <li>With Recall: a held sneaking press throws the maul (it strikes, calls a bolt and flies back); a sneaking tap
  *     still calls the barrage, on release.</li>
@@ -126,18 +126,20 @@ public class TempestMaulItem extends StormcallerHammerItem {
         if (!(user instanceof Player player) || THROWING.contains(player)) {
             return;
         }
-        if (StormCharge.get(stack) <= 0) {
+        int flown = USE_DURATION - remainingUseDuration;
+        if (flown % FLIGHT_DRAIN_TICKS == 0 && !payForFlight(level, stack)) {
             player.stopUsingItem();
             return;
         }
         fly(player, stack);
-        int flown = USE_DURATION - remainingUseDuration;
         if (level instanceof ServerLevel serverLevel) {
             StormArcs.burst(serverLevel, player.position().add(0.0, 1.0, 0.0), 2, 0.3);
-            if (flown > 0 && flown % FLIGHT_DRAIN_TICKS == 0) {
-                StormCharge.extract(stack, 1);
-            }
         }
+    }
+
+    /** The next second of flight: the server spends the charge, the client only checks that there is some. */
+    private static boolean payForFlight(Level level, ItemStack stack) {
+        return level.isClientSide ? StormCharge.get(stack) > 0 : StormCharge.extract(stack, 1) > 0;
     }
 
     /** A Recall throw-or-barrage press ends: long enough throws the maul, a tap calls the barrage. Flight just stops. */

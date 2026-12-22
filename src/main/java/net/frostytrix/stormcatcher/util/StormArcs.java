@@ -1,5 +1,6 @@
 package net.frostytrix.stormcatcher.util;
 
+import java.lang.ref.WeakReference;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Map;
@@ -34,8 +35,11 @@ import org.jetbrains.annotations.Nullable;
  * Static Charge (I, II, III, then an Overload).
  */
 public final class StormArcs {
-    /** Who last charged each creature, for advancements that credit the player behind a shock. */
-    private static final Map<LivingEntity, Player> CHARGED_BY = new WeakHashMap<>();
+    /**
+     * Who last charged each creature, for advancements that credit the player behind a shock. The player is held weakly too:
+     * through their world they lead back to the creature, and would keep a closed world in memory.
+     */
+    private static final Map<LivingEntity, WeakReference<Player>> CHARGED_BY = new WeakHashMap<>();
 
     private static final double PARTICLES_PER_BLOCK = 4.0;
     private static final double JITTER = 0.18;
@@ -74,7 +78,7 @@ public final class StormArcs {
      */
     public static void charge(ServerLevel level, LivingEntity target, @Nullable Entity source, int duration) {
         if (source instanceof Player player) {
-            CHARGED_BY.put(target, player);
+            CHARGED_BY.put(target, new WeakReference<>(player));
         }
         MobEffectInstance current = target.getEffect(ModEffects.STATIC_CHARGE);
         if (current != null && current.getAmplifier() >= MAX_STATIC_AMPLIFIER) {
@@ -89,7 +93,8 @@ public final class StormArcs {
     /** The player who last Static-Charged {@code target}, if any (forgotten with the creature). */
     @Nullable
     public static Player chargedBy(LivingEntity target) {
-        return CHARGED_BY.get(target);
+        WeakReference<Player> player = CHARGED_BY.get(target);
+        return player == null ? null : player.get();
     }
 
     /**

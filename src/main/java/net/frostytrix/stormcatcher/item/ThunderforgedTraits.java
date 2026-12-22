@@ -108,7 +108,8 @@ public final class ThunderforgedTraits {
 
     /**
      * Adds {@code trait}'s modifier on top of the item's own (its component, or the item's defaults for armour, whose
-     * modifiers aren't stored in a component), so nothing it already had is lost.
+     * modifiers aren't stored in a component), so nothing it already had is lost. The modifier is named after the slot too:
+     * two worn pieces with the same trait would otherwise replace each other's bonus instead of adding up.
      */
     public static void apply(ItemStack stack, Trait trait) {
         ItemAttributeModifiers base = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
@@ -117,7 +118,8 @@ public final class ThunderforgedTraits {
         }
         EquipmentSlotGroup slots = stack.getItem() instanceof ArmorItem armor
                 ? EquipmentSlotGroup.bySlot(armor.getEquipmentSlot()) : EquipmentSlotGroup.MAINHAND;
-        AttributeModifier modifier = new AttributeModifier(Stormcatcher.id("thunderforged_" + trait.id), trait.amount, trait.operation);
+        AttributeModifier modifier = new AttributeModifier(Stormcatcher.id("thunderforged_" + trait.id + "." + slots.getSerializedName()),
+                trait.amount, trait.operation);
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, base.withModifierAdded(trait.attribute, modifier, slots));
         stack.set(ModDataComponents.THUNDERFORGED.get(), trait.id);
     }

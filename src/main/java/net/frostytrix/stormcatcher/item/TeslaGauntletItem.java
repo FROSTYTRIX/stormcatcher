@@ -32,7 +32,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Hold use to fire a continuous arc from your hand, up to {@link #RANGE} blocks. Whatever the beam touches is zapped
  * every {@link #ZAP_INTERVAL} ticks for {@link #DAMAGE} and Static Charged, and the arc forks to one more hostile beside
- * it. The beam burns one charge per second of firing and cuts out when empty. Works in either hand.
+ * it. Every second of firing is paid for with one charge as it starts, so short presses aren't free, and the beam cuts
+ * out when the next one can't be. Works in either hand.
  */
 public class TeslaGauntletItem extends Item implements ChargeStorageItem {
     public static final int CAPACITY = 16;
@@ -86,7 +87,7 @@ public class TeslaGauntletItem extends Item implements ChargeStorageItem {
      */
     @Nullable
     public static LivingEntity fire(ServerLevel level, Player player, ItemStack stack, int firedTicks) {
-        if (StormCharge.get(stack) <= 0) {
+        if (firedTicks % DRAIN_INTERVAL == 0 && StormCharge.extract(stack, 1) <= 0) {
             player.stopUsingItem();
             return null;
         }
@@ -104,9 +105,6 @@ public class TeslaGauntletItem extends Item implements ChargeStorageItem {
             StormArcs.chainDischarge(level, player, target, 1, 4.0, DAMAGE * 0.5F);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.LIGHTNING_ARC.get(), SoundSource.PLAYERS, 0.6F, 1.5F);
             zapped = target;
-        }
-        if (firedTicks > 0 && firedTicks % DRAIN_INTERVAL == 0) {
-            StormCharge.extract(stack, 1);
         }
         return zapped;
     }
