@@ -69,8 +69,10 @@ public final class StormSchedule {
         }
 
         // Vanilla flips the rain off and leaves the timer at 0 for one tick, then draws the new clear spell's length.
+        // A new world draws its first one on its very first tick.
         int rainTime = weather.getRainTime();
-        if (!weather.isRaining() && weather.getClearWeatherTime() <= 0 && state.lastRainTime == 0 && rainTime > 0) {
+        boolean justDrawn = state.lastRainTime == 0 || state.lastRainTime < 0 && level.getGameTime() <= 1;
+        if (!weather.isRaining() && weather.getClearWeatherTime() <= 0 && justDrawn && rainTime > 0) {
             planClearSpell(weather, level.getRandom(), StormcatcherConfig.CLEAR_WEATHER_SCALE.get(),
                     StormcatcherConfig.THUNDERSTORM_CHANCE.get());
             rainTime = weather.getRainTime();
