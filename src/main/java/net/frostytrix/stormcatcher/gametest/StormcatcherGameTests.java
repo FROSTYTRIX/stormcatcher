@@ -17,8 +17,11 @@ import net.frostytrix.stormcatcher.registry.ModItems;
 import net.frostytrix.stormcatcher.util.StormCharge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -29,9 +32,14 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -132,6 +140,57 @@ public final class StormcatcherGameTests {
                     level.setThunderLevel(0.0F);
                 })
                 .thenSucceed();
+    }
+
+    /** Placed the way a player does it, with a click on each side of a stone. */
+    @GameTest(template = PLATFORM)
+    public static void barometerHangsOnWalls(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos stone = CENTER.above();
+        helper.setBlock(stone, Blocks.STONE);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack barometers = new ItemStack(ModItems.STORM_BAROMETER.get(), 6);
+        player.setItemInHand(InteractionHand.MAIN_HAND, barometers);
+        for (Direction side : Direction.values()) {
+            BlockPos clicked = helper.absolutePos(stone);
+            barometers.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(clicked).relative(side, 0.5), side, clicked, false)));
+
+            BlockPos pos = stone.relative(side);
+            helper.assertBlockProperty(pos, StormBarometerBlock.FACE, side == Direction.UP ? AttachFace.FLOOR
+                    : side == Direction.DOWN ? AttachFace.CEILING : AttachFace.WALL);
+            if (side.getAxis().isHorizontal()) {
+                helper.assertBlockProperty(pos, StormBarometerBlock.FACING, side);
+            }
+            VoxelShape shape = helper.getBlockState(pos).getShape(level, helper.absolutePos(pos));
+            boolean positive = side.getAxisDirection() == Direction.AxisDirection.POSITIVE;
+            helper.assertTrue(positive ? shape.min(side.getAxis()) == 0.0 : shape.max(side.getAxis()) == 1.0,
+                    "The barometer should touch the " + side + " side of the stone");
+        }
+
+        helper.setBlock(stone, Blocks.AIR);
+        for (Direction side : Direction.values()) {
+            BlockPos pos = stone.relative(side);
+            if (side == Direction.UP) {
+                helper.assertBlockPresent(ModBlocks.STORM_BAROMETER.get(), pos);
+            } else {
+                helper.assertBlockNotPresent(ModBlocks.STORM_BAROMETER.get(), pos);
+            }
+        }
+        helper.assertItemEntityCountIs(ModItems.STORM_BAROMETER.get(), stone, 3.0, 5);
+        helper.succeed();
+    }
+
+    /** Worlds from before barometers could hang only saved the weather. */
+    @GameTest(template = PLATFORM)
+    public static void olderBarometersStayOnTheFloor(GameTestHelper helper) {
+        BlockState lying = ModBlocks.STORM_BAROMETER.get().defaultBlockState().setValue(StormBarometerBlock.WEATHER, WeatherState.RAIN);
+        CompoundTag saved = NbtUtils.writeBlockState(lying);
+        saved.getCompound("Properties").remove("face");
+        saved.getCompound("Properties").remove("facing");
+        BlockState loaded = NbtUtils.readBlockState(helper.getLevel().holderLookup(Registries.BLOCK), saved);
+        helper.assertTrue(loaded == lying && loaded.getValue(StormBarometerBlock.FACE) == AttachFace.FLOOR, "It should load as it was: " + loaded);
+        helper.succeed();
     }
 
     @GameTest(template = PLATFORM)

@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/template_daylight_detector",
+  "parent": "stormcatcher:block/storm_barometer_template",
   "textures": {
-    "top": "stormcatcher:block/storm_barometer_rain",
-    "side": "minecraft:block/daylight_detector_side"
+    "front": "stormcatcher:block/storm_barometer_rain"
   }
 }

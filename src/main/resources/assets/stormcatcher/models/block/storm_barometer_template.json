@@ -1,0 +1,850 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "textures": {
+    "particle": "stormcatcher:block/storm_barometer_case",
+    "case": "stormcatcher:block/storm_barometer_case",
+    "trim": "stormcatcher:block/machine_trim"
+  },
+  "elements": [
+    {
+      "name": "board_top",
+      "from": [
+        2,
+        0,
+        1
+      ],
+      "to": [
+        14,
+        2,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#front"
+        },
+        "down": {
+          "texture": "#case",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "board",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#front"
+        },
+        "down": {
+          "texture": "#case",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "board_bottom",
+      "from": [
+        2,
+        0,
+        14
+      ],
+      "to": [
+        14,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#case"
+        },
+        "south": {
+          "texture": "#case"
+        },
+        "west": {
+          "texture": "#case"
+        },
+        "east": {
+          "texture": "#case"
+        },
+        "up": {
+          "texture": "#front"
+        },
+        "down": {
+          "texture": "#case",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "ring_n",
+      "from": [
+        6,
+        2,
+        2
+      ],
+      "to": [
+        10,
+        5,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_nnw",
+      "from": [
+        4,
+        2,
+        3
+      ],
+      "to": [
+        6,
+        5,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_nne",
+      "from": [
+        10,
+        2,
+        3
+      ],
+      "to": [
+        12,
+        5,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_nww",
+      "from": [
+        3,
+        2,
+        4
+      ],
+      "to": [
+        4,
+        5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_nee",
+      "from": [
+        12,
+        2,
+        4
+      ],
+      "to": [
+        13,
+        5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_w",
+      "from": [
+        2,
+        2,
+        6
+      ],
+      "to": [
+        3,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_e",
+      "from": [
+        13,
+        2,
+        6
+      ],
+      "to": [
+        14,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_sww",
+      "from": [
+        3,
+        2,
+        10
+      ],
+      "to": [
+        4,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_see",
+      "from": [
+        12,
+        2,
+        10
+      ],
+      "to": [
+        13,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_ssw",
+      "from": [
+        4,
+        2,
+        12
+      ],
+      "to": [
+        6,
+        5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_sse",
+      "from": [
+        10,
+        2,
+        12
+      ],
+      "to": [
+        12,
+        5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            5,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "ring_s",
+      "from": [
+        6,
+        2,
+        13
+      ],
+      "to": [
+        10,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            3,
+            2,
+            7,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "dial_1",
+      "from": [
+        6,
+        2,
+        3
+      ],
+      "to": [
+        10,
+        4,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "dial_2",
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        4,
+        6
+      ],
+      "faces": {
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "dial_3",
+      "from": [
+        3,
+        2,
+        6
+      ],
+      "to": [
+        13,
+        4,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "dial_4",
+      "from": [
+        4,
+        2,
+        10
+      ],
+      "to": [
+        12,
+        4,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#front"
+        }
+      }
+    },
+    {
+      "name": "dial_5",
+      "from": [
+        6,
+        2,
+        12
+      ],
+      "to": [
+        10,
+        4,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#front"
+        }
+      }
+    }
+  ]
+}

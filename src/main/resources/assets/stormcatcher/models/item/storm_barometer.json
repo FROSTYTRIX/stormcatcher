@@ -1,3 +1,23 @@
 {
-  "parent": "stormcatcher:block/storm_barometer_clear"
+  "parent": "stormcatcher:block/storm_barometer_clear",
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
 }
