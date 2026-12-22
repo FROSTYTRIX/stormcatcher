@@ -72,6 +72,7 @@ public final class StormTicker {
         }
         for (ServerPlayer player : level.players()) {
             extraStrike(level, player, tier);
+            DryStorms.tick(level, player, tier);
             if (isThunderpeak(level, player.blockPosition()) && level.getRandom().nextInt(THUNDERPEAK_INTERVAL) == 0) {
                 strikeAround(level, player);
             }
@@ -110,7 +111,7 @@ public final class StormTicker {
         strikeAround(level, player);
     }
 
-    /** One natural bolt on open, rainy ground within {@link #EXTRA_STRIKE_RANGE} blocks of {@code player}. */
+    /** One natural bolt on open ground the storm reaches, within {@link #EXTRA_STRIKE_RANGE} blocks of {@code player}. */
     public static void strikeAround(ServerLevel level, ServerPlayer player) {
         RandomSource random = level.getRandom();
         int x = player.getBlockX() + random.nextInt(EXTRA_STRIKE_RANGE * 2 + 1) - EXTRA_STRIKE_RANGE;
@@ -120,7 +121,7 @@ public final class StormTicker {
             return;
         }
         BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column);
-        if (!level.isRainingAt(ground)) {
+        if (!DryStorms.reaches(level, ground)) {
             return;
         }
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);

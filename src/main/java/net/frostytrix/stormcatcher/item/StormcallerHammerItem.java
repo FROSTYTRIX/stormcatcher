@@ -11,6 +11,7 @@ import net.frostytrix.stormcatcher.registry.ModItems;
 import net.frostytrix.stormcatcher.registry.ModSounds;
 import net.frostytrix.stormcatcher.util.StormArcs;
 import net.frostytrix.stormcatcher.util.StormCharge;
+import net.frostytrix.stormcatcher.weather.DryStorms;
 import net.frostytrix.stormcatcher.weather.StormFront;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -349,7 +350,7 @@ public class StormcallerHammerItem extends Item implements ChargeStorageItem {
             }
         }
 
-        if (!serverLevel.isThundering() || !serverLevel.isRainingAt(BlockPos.containing(player.getEyePosition()))) {
+        if (!serverLevel.isThundering() || !DryStorms.reaches(serverLevel, BlockPos.containing(player.getEyePosition()))) {
             return;
         }
         if (serverLevel.getRandom().nextInt(StormFront.tier(serverLevel).scaledChance(StormcatcherConfig.HAMMER_STORM_CHARGE_CHANCE.get())) == 0) {

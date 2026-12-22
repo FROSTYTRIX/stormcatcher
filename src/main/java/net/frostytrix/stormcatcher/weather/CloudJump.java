@@ -105,7 +105,7 @@ public final class CloudJump {
         if (player.getY() >= CLOUD_ALTITUDE) {
             return true;
         }
-        return StormFront.tier(level).atLeast(StormTier.SUPERCELL) && level.isRainingAt(BlockPos.containing(player.getEyePosition()));
+        return StormFront.tier(level).atLeast(StormTier.SUPERCELL) && DryStorms.reaches(level, BlockPos.containing(player.getEyePosition()));
     }
 
     /** Fills a glass bottle with storm air instead of nothing, when the sky allows it. */

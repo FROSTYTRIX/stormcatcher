@@ -10,6 +10,7 @@ import net.frostytrix.stormcatcher.progression.StormAdvancements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
@@ -31,6 +32,9 @@ import net.minecraft.world.level.storage.ServerLevelData;
 public final class StormSchedule {
     /** Rain kept going at least this long past the moment a kite's storm is due, so the storm gets to break. */
     private static final int SEEDED_RAIN_MARGIN = 6000;
+    /** When a new world's first storm breaks: 30 to 45 minutes in. */
+    public static final int FIRST_STORM_MIN = 36000;
+    public static final int FIRST_STORM_MAX = 54000;
     /** A kite can dip out of the rain this long (a cloud overhead, a turn of the string) without losing its storm. */
     public static final int KITE_GRACE_TICKS = 40;
 
@@ -71,8 +75,12 @@ public final class StormSchedule {
         // Vanilla flips the rain off and leaves the timer at 0 for one tick, then draws the new clear spell's length.
         // A new world draws its first one on its very first tick.
         int rainTime = weather.getRainTime();
-        boolean justDrawn = state.lastRainTime == 0 || state.lastRainTime < 0 && level.getGameTime() <= 1;
-        if (!weather.isRaining() && weather.getClearWeatherTime() <= 0 && justDrawn && rainTime > 0) {
+        boolean newWorld = state.lastRainTime < 0 && level.getGameTime() <= 1;
+        boolean justDrawn = state.lastRainTime == 0 || newWorld;
+        if (newWorld && !weather.isRaining() && StormcatcherConfig.EARLY_FIRST_STORM.get()) {
+            planFirstStorm(weather, level.getRandom());
+            rainTime = weather.getRainTime();
+        } else if (!weather.isRaining() && weather.getClearWeatherTime() <= 0 && justDrawn && rainTime > 0) {
             planClearSpell(weather, level.getRandom(), StormcatcherConfig.CLEAR_WEATHER_SCALE.get(),
                     StormcatcherConfig.THUNDERSTORM_CHANCE.get());
             rainTime = weather.getRainTime();
@@ -122,6 +130,14 @@ public final class StormSchedule {
             weather.setThunderTime(plan.clearTicks());
         }
         return plan.thunderstorm();
+    }
+
+    /** A new world's first rain: soon, and always a thunderstorm. */
+    public static void planFirstStorm(ServerLevelData weather, RandomSource random) {
+        int ticks = Mth.nextInt(random, FIRST_STORM_MIN, FIRST_STORM_MAX);
+        weather.setRainTime(ticks);
+        weather.setThundering(false);
+        weather.setThunderTime(ticks);
     }
 
     /** A kite flew in the rain this tick ({@link StormKite}, server side). */

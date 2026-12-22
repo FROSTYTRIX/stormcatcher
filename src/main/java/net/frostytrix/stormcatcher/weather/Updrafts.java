@@ -27,7 +27,7 @@ public final class Updrafts {
 
     /** Applies one tick of updraft to {@code player} if it is gliding in storm rain. Returns true if it did. */
     public static boolean lift(Level level, Player player) {
-        if (!player.isFallFlying() || !level.isThundering() || !level.isRainingAt(player.blockPosition())) {
+        if (!player.isFallFlying() || !level.isThundering() || !DryStorms.reaches(level, player.blockPosition())) {
             return false;
         }
         Vec3 motion = player.getDeltaMovement();

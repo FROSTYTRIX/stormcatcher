@@ -39,6 +39,8 @@ public final class StormcatcherConfig {
 
     public static final ModConfigSpec.DoubleValue THUNDERSTORM_CHANCE;
     public static final ModConfigSpec.DoubleValue CLEAR_WEATHER_SCALE;
+    public static final ModConfigSpec.BooleanValue EARLY_FIRST_STORM;
+    public static final ModConfigSpec.BooleanValue DRY_STORMS;
     public static final ModConfigSpec.BooleanValue CONDUCTIVE_TARGETING;
     public static final ModConfigSpec.IntValue CONDUCTIVE_STRIKE_CHANCE;
     public static final ModConfigSpec.DoubleValue BALL_LIGHTNING_CHANCE;
@@ -189,6 +191,12 @@ public final class StormcatcherConfig {
         CLEAR_WEATHER_SCALE = builder
                 .comment("How long clear spells last, as a fraction of vanilla's. Lower values bring rain, and storms, more often.")
                 .defineInRange("clearWeatherScale", 1.0, 0.1, 1.0);
+        EARLY_FIRST_STORM = builder
+                .comment("A new world's first rain comes after 30 to 45 minutes, and always as a thunderstorm.")
+                .define("earlyFirstStorm", true);
+        DRY_STORMS = builder
+                .comment("Thunderstorms also bring lightning, without rain, to deserts, badlands and savannas (#stormcatcher:dry_storms).")
+                .define("dryStorms", true);
         CONDUCTIVE_TARGETING = builder
                 .comment("During thunderstorms, players in the open wearing or holding #stormcatcher:conductive_gear draw lightning.")
                 .define("conductiveTargeting", true);

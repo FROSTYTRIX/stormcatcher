@@ -39,7 +39,7 @@ public enum StrikeRisk {
 
     /** The risk for {@code player} under a storm of {@code tier}; {@link #NONE} unless it thunders on them. */
     public static StrikeRisk of(Player player, StormTier tier) {
-        if (!player.level().isThundering() || !player.level().isRainingAt(BlockPos.containing(player.getEyePosition()))) {
+        if (!player.level().isThundering() || !DryStorms.reaches(player.level(), BlockPos.containing(player.getEyePosition()))) {
             return NONE;
         }
         return fromChance(ConductiveStrikes.strikeChance(player, tier));

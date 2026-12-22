@@ -10,10 +10,12 @@ import net.frostytrix.stormcatcher.registry.ModItems;
 import net.frostytrix.stormcatcher.registry.ModSounds;
 import net.frostytrix.stormcatcher.util.StormArcs;
 import net.frostytrix.stormcatcher.util.StormCharge;
+import net.frostytrix.stormcatcher.weather.DryStorms;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -41,6 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -170,10 +173,31 @@ public class StormCollectorBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof StormCollectorBlockEntity collector) {
-            player.displayClientMessage(Component.translatable("block.stormcatcher.storm_collector.status",
-                    collector.getCharge(), collector.getCapacity()).withStyle(ChatFormatting.AQUA), true);
+            MutableComponent status = Component.translatable("block.stormcatcher.storm_collector.status",
+                    collector.getCharge(), collector.getCapacity()).withStyle(ChatFormatting.AQUA);
+            String problem = problem(level, pos.above());
+            if (problem != null && collector.getCharge() < collector.getCapacity()) {
+                status.append(Component.translatable("block.stormcatcher.storm_collector." + problem).withStyle(ChatFormatting.YELLOW));
+            }
+            player.displayClientMessage(status, true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Why the sky above a collector gives it little or nothing, as the end of a language key; null when all is well. */
+    @Nullable
+    public static String problem(Level level, BlockPos above) {
+        if (level.dimension() != Level.OVERWORLD) {
+            return null;
+        }
+        if (!level.canSeeSky(above) || level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, above).getY() > above.getY()) {
+            return "no_sky";
+        }
+        return switch (level.getBiome(above).value().getPrecipitationAt(above)) {
+            case RAIN -> null;
+            case SNOW -> "snow";
+            case NONE -> DryStorms.isDry(level, above) ? "dry_storms" : "dry";
+        };
     }
 
     @Override

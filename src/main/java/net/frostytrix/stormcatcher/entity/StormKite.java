@@ -10,6 +10,7 @@ import net.frostytrix.stormcatcher.registry.ModEntities;
 import net.frostytrix.stormcatcher.registry.ModSounds;
 import net.frostytrix.stormcatcher.util.StormArcs;
 import net.frostytrix.stormcatcher.util.StormCharge;
+import net.frostytrix.stormcatcher.weather.DryStorms;
 import net.frostytrix.stormcatcher.weather.Foreshadowing;
 import net.frostytrix.stormcatcher.weather.StormFront;
 import net.frostytrix.stormcatcher.weather.StormSchedule;
@@ -128,11 +129,11 @@ public class StormKite extends Entity {
             return;
         }
         ServerLevel serverLevel = (ServerLevel) this.level();
-        boolean inRain = serverLevel.isRainingAt(this.blockPosition());
-        if (inRain && !serverLevel.isThundering()) {
+        boolean inWeather = DryStorms.reaches(serverLevel, this.blockPosition());
+        if (inWeather && !serverLevel.isThundering()) {
             StormSchedule.kiteFlying(serverLevel, this);
         }
-        if (inRain && serverLevel.isThundering()
+        if (inWeather && serverLevel.isThundering()
                 && this.random.nextInt(StormFront.tier(serverLevel).scaledChance(StormcatcherConfig.KITE_STRIKE_CHANCE.get())) == 0) {
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel);
             if (bolt != null) {

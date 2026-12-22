@@ -60,6 +60,9 @@ public final class ModTags {
     /** Mountain peaks where any thunderstorm strikes far more often. */
     public static final TagKey<Biome> THUNDERPEAKS = TagKey.create(Registries.BIOME, Stormcatcher.id("thunderpeaks"));
 
+    /** Dry land where thunderstorms bring lightning but no rain. */
+    public static final TagKey<Biome> DRY_STORMS = TagKey.create(Registries.BIOME, Stormcatcher.id("dry_storms"));
+
     /** The enchantments a Storm Tome may turn into. */
     public static final TagKey<Enchantment> STORM_TOME_ENCHANTMENTS = TagKey.create(Registries.ENCHANTMENT, Stormcatcher.id("storm_tome"));
 

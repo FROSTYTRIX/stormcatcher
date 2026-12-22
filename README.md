@@ -34,7 +34,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Fulgurite geodes** | Generate underground in deserts, badlands and beaches, in shells of polished fulgurite, tuff and smooth basalt. Their **Budding Fulgurite** never grows on its own: every strike within 32 blocks (or grounded by a Grounding Rod nearby) grows buds into clusters, which drop 4 shards. |
 | **Polished Fulgurite** | 4 shards. Faintly glowing building block (light 4), reversible into 4 shards. |
 | **Fulgurite building set** | Polished fulgurite stairs, slab and wall; Fulgurite Bricks with stairs, slab and wall; Chiseled Fulgurite (glows); smoky, translucent Fulgurite Glass (smelt raw fulgurite) and panes. Crafting and stonecutter recipes. |
-| **Storm Collector** | Under open, rainy sky it slowly gains charge. In a thunderstorm it calls (harmless) lightning onto itself for +4. Nearby natural lightning also charges it. Glass bottle → Bottled Lightning; hammer → recharge; Static Essence → +2. Comparator output, light grows with charge, keeps its charge when mined. |
+| **Storm Collector** | Under open, rainy sky it slowly gains charge. In a thunderstorm it calls (harmless) lightning onto itself for +4, even in deserts, badlands and savannas, where storms bring lightning but no rain. Nearby natural lightning also charges it. Glass bottle → Bottled Lightning; hammer → recharge; Static Essence → +2. Comparator output, light grows with charge, keeps its charge when mined. |
 | **Storm Array** | A Storm Collector with a **Fulgurite Lens** on top and a lightning rod on each diagonal corner: double capacity, and it calls lightning and gathers rain twice as often. |
 | **Storm Barometer** | Goes on a floor, a wall or a ceiling. Redstone 0 / 7 / 15 for clear / rain / thunder; comparators read air **pressure** (15 settled, falling as rain nears, 1 under a Tempest). Right-click for a forecast that names the storm's tier, or use it in your hand to read the wind as well. |
 | **Bottled Lightning** | Throwable (and dispensable) real lightning strike. Combine with sand to farm fulgurite. |
@@ -135,7 +135,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 
 **Storm fronts.** Thunderstorms come about three times as often as in vanilla, where they need the rain and thunder
 timers to line up (one storm every 17 in-game days on average): here one rain in two brings thunder
-(`thunderstormChance`), and `clearWeatherScale` can shorten the clear spells between rains. Every thunderstorm rolls a
+(`thunderstormChance`), a new world's first one breaks after 30 to 45 minutes (`earlyFirstStorm`), and `clearWeatherScale` can shorten the clear spells between rains. Every thunderstorm rolls a
 tier: *Squall* (30%), *Thunderstorm* (45%), *Supercell* (20%) or
 *Tempest* (5%). The tier scales collector, kite and conductive strikes and hammer charging (x0.5 / x1 / x2 / x3), storm
 spirit spawns, and adds extra lightning around players in Supercells and Tempests. During a storm, players in the open

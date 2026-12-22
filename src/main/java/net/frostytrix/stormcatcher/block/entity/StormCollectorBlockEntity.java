@@ -8,6 +8,7 @@ import net.frostytrix.stormcatcher.registry.ModBlockEntities;
 import net.frostytrix.stormcatcher.registry.ModDataComponents;
 import net.frostytrix.stormcatcher.registry.ModSounds;
 import net.frostytrix.stormcatcher.util.StormArcs;
+import net.frostytrix.stormcatcher.weather.DryStorms;
 import net.frostytrix.stormcatcher.weather.StormFront;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -41,8 +42,8 @@ public class StormCollectorBlockEntity extends BlockEntity implements ChargeBuff
         if (!(level instanceof ServerLevel serverLevel) || collector.charge >= collector.getCapacity()) {
             return;
         }
-        // isRainingAt checks for open sky, a rainy (not snowy or dry) biome and active precipitation all at once.
-        if (!serverLevel.isRainingAt(pos.above())) {
+        // Open sky, and rain on it; dry land has no rain to gather, but its thunderstorms count.
+        if (!DryStorms.reaches(serverLevel, pos.above())) {
             return;
         }
 
@@ -52,7 +53,8 @@ public class StormCollectorBlockEntity extends BlockEntity implements ChargeBuff
             if (random.nextInt(Math.max(1, StormFront.tier(serverLevel).scaledChance(StormcatcherConfig.COLLECTOR_STRIKE_CHANCE.get()) / rate)) == 0) {
                 collector.callDownLightning(serverLevel);
             }
-        } else if (random.nextInt(Math.max(1, StormcatcherConfig.COLLECTOR_RAIN_CHANCE.get() / rate)) == 0) {
+        } else if (serverLevel.isRainingAt(pos.above())
+                && random.nextInt(Math.max(1, StormcatcherConfig.COLLECTOR_RAIN_CHANCE.get() / rate)) == 0) {
             collector.addCharge(1);
             StormArcs.burst(serverLevel, collector.coreCenter(), 6, 0.15);
             serverLevel.playSound(null, pos, ModSounds.STORM_COLLECTOR_CHARGE.get(), SoundSource.BLOCKS, 0.4F, 1.6F);

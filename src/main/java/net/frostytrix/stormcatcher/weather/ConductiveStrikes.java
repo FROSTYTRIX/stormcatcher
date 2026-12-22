@@ -201,7 +201,7 @@ public final class ConductiveStrikes {
 
     /** Out in the rain, where a bolt can reach. */
     private static boolean exposed(ServerLevel level, Player player) {
-        return level.isRainingAt(BlockPos.containing(player.getEyePosition()));
+        return DryStorms.reaches(level, BlockPos.containing(player.getEyePosition()));
     }
 
     /** A Conductor Helmet's warning: lightning will fall where {@code player} stands now. Returns false if one is pending. */

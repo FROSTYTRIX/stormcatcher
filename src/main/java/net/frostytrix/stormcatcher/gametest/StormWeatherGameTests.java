@@ -3,24 +3,44 @@ package net.frostytrix.stormcatcher.gametest;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import net.frostytrix.stormcatcher.Stormcatcher;
+import net.frostytrix.stormcatcher.block.StormCollectorBlock;
+import net.frostytrix.stormcatcher.block.entity.StormCollectorBlockEntity;
 import net.frostytrix.stormcatcher.entity.StormKite;
+import net.frostytrix.stormcatcher.registry.ModBlocks;
 import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
+import net.frostytrix.stormcatcher.weather.DryStorms;
 import net.frostytrix.stormcatcher.weather.Hazards;
 import net.frostytrix.stormcatcher.weather.StormSchedule;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerAdvancementManager;
+import net.minecraft.server.commands.FillBiomeCommand;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.PrimaryLevelData;
 import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -165,5 +185,90 @@ public final class StormWeatherGameTests {
                     helper.assertTrue(cancelled, "With the kite down, the thunder goes back to its own time");
                 })
                 .thenSucceed();
+    }
+
+    /** Every recipe made at a vanilla station shows up in the recipe book at some point. */
+    @GameTest(template = PLATFORM)
+    public static void everyRecipeCanBeUnlocked(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Set<ResourceLocation> unlocked = new HashSet<>();
+        for (AdvancementHolder holder : server.getAdvancements().getAllAdvancements()) {
+            unlocked.addAll(holder.value().rewards().recipes());
+        }
+        List<ResourceLocation> missing = new ArrayList<>();
+        for (RecipeHolder<?> recipe : server.getRecipeManager().getRecipes()) {
+            ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.value().getType());
+            if (recipe.id().getNamespace().equals(Stormcatcher.MOD_ID) && type != null && type.getNamespace().equals("minecraft")
+                    && !recipe.value().isSpecial() && !unlocked.contains(recipe.id())) {
+                missing.add(recipe.id());
+            }
+        }
+        helper.assertTrue(missing.isEmpty(), "No advancement unlocks " + missing);
+        helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void firstStormComesEarly(GameTestHelper helper) {
+        PrimaryLevelData weather = (PrimaryLevelData) helper.getLevel().getServer().getWorldData().overworldData();
+        int rain = weather.getRainTime();
+        int thunder = weather.getThunderTime();
+        boolean thundering = weather.isThundering();
+        StormSchedule.planFirstStorm(weather, helper.getLevel().getRandom());
+        boolean together = weather.getRainTime() == weather.getThunderTime();
+        int due = weather.getRainTime();
+        weather.setRainTime(rain);
+        weather.setThunderTime(thunder);
+        weather.setThundering(thundering);
+        helper.assertTrue(together, "The first rain brings thunder");
+        helper.assertTrue(due >= StormSchedule.FIRST_STORM_MIN && due <= StormSchedule.FIRST_STORM_MAX, "...30 to 45 minutes in");
+        helper.succeed();
+    }
+
+    /** Own batch: it changes the global weather, and the biome under the test. */
+    @GameTest(template = PLATFORM, batch = "dry_storm", skyAccess = true)
+    public static void dryStormsReachTheDesert(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        BlockPos rod = new BlockPos(4, 2, 4);
+        Holder<Biome> before = level.getBiome(pos);
+        Holder<Biome> desert = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.DESERT);
+        BlockPos from = pos.offset(-12, -8, -12);
+        BlockPos to = pos.offset(12, 12, 12);
+        FillBiomeCommand.fill(level, from, to, desert);
+        try {
+            helper.setBlock(new BlockPos(2, 2, 2), ModBlocks.STORM_COLLECTOR.get());
+            StormCollectorBlockEntity collector = helper.getBlockEntity(new BlockPos(2, 2, 2));
+            helper.assertTrue("dry_storms".equals(StormCollectorBlock.problem(level, pos.above())), "The collector says why rain won't fill it");
+
+            level.setWeatherParameters(0, 6000, true, false);
+            level.setRainLevel(1.0F);
+            for (int i = 0; i < 20000; i++) {
+                StormCollectorBlockEntity.serverTick(level, pos, collector.getBlockState(), collector);
+            }
+            helper.assertTrue(collector.getCharge() == 0, "Rain elsewhere gives a desert collector nothing");
+
+            level.setWeatherParameters(0, 6000, true, true);
+            level.setThunderLevel(1.0F);
+            helper.assertFalse(level.isRainingAt(pos.above()), "It doesn't rain in a desert");
+            helper.assertTrue(DryStorms.reaches(level, pos.above()), "...but the storm reaches it");
+            for (int i = 0; i < 20000 && collector.getCharge() == 0; i++) {
+                StormCollectorBlockEntity.serverTick(level, pos, collector.getBlockState(), collector);
+            }
+            helper.assertTrue(collector.getCharge() > 0, "Thunderstorms charge it");
+
+            helper.setBlock(rod, Blocks.LIGHTNING_ROD);
+            AABB around = new AABB(pos).inflate(130.0);
+            level.getEntitiesOfClass(LightningBolt.class, around).forEach(LightningBolt::discard);
+            helper.assertTrue(DryStorms.strike(level, pos), "Bolts of its own fall there");
+            List<LightningBolt> bolts = level.getEntitiesOfClass(LightningBolt.class, around);
+            helper.assertTrue(bolts.size() == 1 && level.getBlockState(bolts.get(0).blockPosition().below()).is(Blocks.LIGHTNING_ROD),
+                    "...and Lightning Rods catch them");
+        } finally {
+            level.setWeatherParameters(6000, 0, false, false);
+            level.setRainLevel(0.0F);
+            level.setThunderLevel(0.0F);
+            FillBiomeCommand.fill(level, from, to, before);
+        }
+        helper.succeed();
     }
 }

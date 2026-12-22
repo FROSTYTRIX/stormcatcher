@@ -13,6 +13,7 @@ import net.frostytrix.stormcatcher.registry.ModBlockEntities;
 import net.frostytrix.stormcatcher.registry.ModDataComponents;
 import net.frostytrix.stormcatcher.registry.ModSounds;
 import net.frostytrix.stormcatcher.util.StormArcs;
+import net.frostytrix.stormcatcher.weather.DryStorms;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -155,7 +156,7 @@ public class BoltBeaconBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(origin) instanceof BoltBeaconBlockEntity beacon) || beacon.getLink().isEmpty()) {
             return -1;
         }
-        if (level.isThundering() && level.isRainingAt(origin.above())) {
+        if (level.isThundering() && DryStorms.reaches(level, origin.above())) {
             return 0;
         }
         double distance = Math.sqrt(beacon.getLink().get().pos().distSqr(origin));
