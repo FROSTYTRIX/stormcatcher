@@ -42,6 +42,7 @@ import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -325,6 +326,14 @@ public final class StormSkiesGameTests {
         helper.assertTrue(engine.fire(level, TempestEngineBlock.Mode.CLEAR) == TempestEngineBlockEntity.Result.COOLING_DOWN,
                 "Then every engine rests");
         helper.assertFalse(engine.canSupply(), "Machines can't drain an engine");
+
+        front.setEngineReadyAt(0L);
+        int before = engine.getCharge();
+        helper.setBlock(CENTER, helper.getBlockState(CENTER).setValue(TempestEngineBlock.MODE, TempestEngineBlock.Mode.RAIN));
+        helper.setBlock(CENTER.north(), Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACING, Direction.NORTH));
+        helper.pullLever(CENTER.north());
+        helper.assertTrue(engine.getCharge() == before - TempestEngineBlock.Mode.RAIN.cost() && !level.getLevelData().isThundering(),
+                "A lever on the engine's side fires it, in the mode it shows");
 
         level.setWeatherParameters(TempestEngineBlockEntity.WEATHER_TICKS, 0, false, false);
         front.setTier(StormTier.NONE);

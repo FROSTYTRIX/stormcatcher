@@ -1,213 +1,163 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "stormcatcher:block/van_de_graaff_dome",
-    "base": "stormcatcher:block/tesla_coil_base",
-    "belt": "stormcatcher:block/van_de_graaff_belt",
-    "dome": "stormcatcher:block/van_de_graaff_dome"
+    "ball": "stormcatcher:block/van_de_graaff_ball",
+    "cap": "stormcatcher:block/van_de_graaff_cap",
+    "parts": "stormcatcher:block/van_de_graaff_parts",
+    "particle": "stormcatcher:block/van_de_graaff_ball",
+    "trim": "stormcatcher:block/machine_trim",
+    "steel": "stormcatcher:block/machine_steel",
+    "copper": "stormcatcher:block/machine_copper",
+    "port": "stormcatcher:block/machine_port"
   },
   "elements": [
     {
       "name": "base",
       "from": [
-        2,
+        3,
         0,
-        2
+        3
       ],
       "to": [
-        14,
-        3,
-        14
+        13,
+        2,
+        13
       ],
       "faces": {
         "north": {
-          "texture": "#base"
+          "texture": "#trim",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
         },
         "south": {
-          "texture": "#base"
+          "texture": "#trim",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
         },
         "west": {
-          "texture": "#base"
+          "texture": "#trim",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
         },
         "east": {
-          "texture": "#base"
+          "texture": "#trim",
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ]
         },
         "up": {
-          "texture": "#base"
+          "texture": "#copper"
         },
         "down": {
-          "texture": "#base",
+          "texture": "#copper",
           "cullface": "down"
         }
       }
     },
     {
-      "name": "belt",
+      "name": "column",
       "from": [
         6,
-        3,
+        2,
         6
       ],
       "to": [
         10,
-        9,
+        6,
         10
       ],
       "faces": {
         "north": {
-          "texture": "#belt"
-        },
-        "south": {
-          "texture": "#belt"
-        },
-        "west": {
-          "texture": "#belt"
-        },
-        "east": {
-          "texture": "#belt"
-        },
-        "up": {
-          "texture": "#belt"
-        },
-        "down": {
-          "texture": "#belt"
-        }
-      }
-    },
-    {
-      "name": "dome_collar",
-      "from": [
-        4,
-        9,
-        4
-      ],
-      "to": [
-        12,
-        10,
-        12
-      ],
-      "faces": {
-        "north": {
+          "texture": "#parts",
           "uv": [
-            4,
-            15,
-            12,
-            16
-          ],
-          "texture": "#dome"
-        },
-        "south": {
-          "uv": [
-            4,
-            15,
-            12,
-            16
-          ],
-          "texture": "#dome"
-        },
-        "west": {
-          "uv": [
-            4,
-            15,
-            12,
-            16
-          ],
-          "texture": "#dome"
-        },
-        "east": {
-          "uv": [
-            4,
-            15,
-            12,
-            16
-          ],
-          "texture": "#dome"
-        },
-        "down": {
-          "uv": [
-            4,
+            0,
             1,
-            12,
-            9
-          ],
-          "texture": "#dome"
+            4,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            1,
+            4,
+            5
+          ]
         }
       }
     },
     {
-      "name": "dome_body",
+      "name": "ball_bottom",
       "from": [
-        3,
-        10,
-        3
+        5,
+        6,
+        5
       ],
       "to": [
-        13,
-        14,
-        13
+        11,
+        7,
+        11
       ],
       "faces": {
         "north": {
-          "uv": [
-            3,
-            11,
-            13,
-            15
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "south": {
-          "uv": [
-            3,
-            11,
-            13,
-            15
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "west": {
-          "uv": [
-            3,
-            11,
-            13,
-            15
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "east": {
-          "uv": [
-            3,
-            11,
-            13,
-            15
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "up": {
-          "uv": [
-            3,
-            0,
-            13,
-            10
-          ],
-          "texture": "#dome"
+          "texture": "#cap"
         },
         "down": {
-          "uv": [
-            3,
-            0,
-            13,
-            10
-          ],
-          "texture": "#dome"
+          "texture": "#cap"
         }
       }
     },
     {
-      "name": "dome_shoulder",
+      "name": "ball",
       "from": [
         4,
-        14,
+        7,
         4
       ],
       "to": [
@@ -217,54 +167,93 @@
       ],
       "faces": {
         "north": {
-          "uv": [
-            4,
-            10,
-            12,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "south": {
-          "uv": [
-            4,
-            10,
-            12,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "west": {
-          "uv": [
-            4,
-            10,
-            12,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "east": {
-          "uv": [
-            4,
-            10,
-            12,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "up": {
-          "uv": [
-            4,
-            1,
-            12,
-            9
-          ],
-          "texture": "#dome"
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
         }
       }
     },
     {
-      "name": "dome_cap",
+      "name": "ball_we",
+      "from": [
+        3,
+        8,
+        4
+      ],
+      "to": [
+        13,
+        14,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_ns",
+      "from": [
+        4,
+        8,
+        3
+      ],
+      "to": [
+        12,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball"
+        },
+        "south": {
+          "texture": "#ball"
+        },
+        "west": {
+          "texture": "#ball"
+        },
+        "east": {
+          "texture": "#ball"
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "ball_top",
       "from": [
         5,
         15,
@@ -277,49 +266,317 @@
       ],
       "faces": {
         "north": {
-          "uv": [
-            5,
-            10,
-            11,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "south": {
-          "uv": [
-            5,
-            10,
-            11,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "west": {
-          "uv": [
-            5,
-            10,
-            11,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "east": {
-          "uv": [
-            5,
-            10,
-            11,
-            11
-          ],
-          "texture": "#dome"
+          "texture": "#ball"
         },
         "up": {
+          "texture": "#cap",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    },
+    {
+      "name": "bevel_1",
+      "from": [
+        1.636,
+        8.01,
+        7.293
+      ],
+      "to": [
+        14.364,
+        13.99,
+        8.707
+      ],
+      "faces": {
+        "west": {
+          "texture": "#ball",
+          "uv": [
+            14,
+            2,
+            15.414,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#ball",
+          "uv": [
+            14,
+            2,
+            15.414,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#cap",
+          "uv": [
+            3,
+            7,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#cap",
+          "uv": [
+            3,
+            7,
+            13,
+            8
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false
+    },
+    {
+      "name": "bevel_2",
+      "from": [
+        7.293,
+        8.01,
+        1.636
+      ],
+      "to": [
+        8.707,
+        13.99,
+        14.364
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ball",
+          "uv": [
+            14,
+            2,
+            15.414,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#ball",
+          "uv": [
+            14,
+            2,
+            15.414,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#cap",
+          "uv": [
+            7,
+            3,
+            8,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#cap",
+          "uv": [
+            7,
+            3,
+            8,
+            13
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false
+    },
+    {
+      "name": "crank_axle",
+      "from": [
+        13,
+        0.5,
+        7
+      ],
+      "to": [
+        14,
+        1.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
           "uv": [
             5,
-            2,
-            11,
-            8
+            1,
+            7,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            1,
+            7,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            1,
+            7,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            1,
+            7,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "crank_arm",
+      "from": [
+        14,
+        0.5,
+        7
+      ],
+      "to": [
+        15,
+        4.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            7,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            7,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            7,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            7,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            7,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "crank_handle",
+      "from": [
+        15,
+        3.5,
+        7
+      ],
+      "to": [
+        16,
+        4.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            0,
+            10,
+            1
           ],
-          "texture": "#dome"
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#parts",
+          "uv": [
+            8,
+            0,
+            10,
+            2
+          ]
         }
       }
     }

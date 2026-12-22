@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "charged=false": {
       "model": "stormcatcher:block/tesla_coil"
+    },
+    "charged=true": {
+      "model": "stormcatcher:block/tesla_coil_charged"
     }
   }
 }

@@ -45,9 +45,10 @@ public class VanDeGraaffGeneratorBlock extends BaseEntityBlock {
     public static final BooleanProperty CHARGED = BooleanProperty.create("charged");
 
     private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(2.0, 0.0, 2.0, 14.0, 3.0, 14.0),
-            Block.box(6.0, 3.0, 6.0, 10.0, 9.0, 10.0),
-            Block.box(3.0, 9.0, 3.0, 13.0, 16.0, 13.0));
+            Block.box(3.0, 0.0, 3.0, 13.0, 2.0, 13.0),
+            Block.box(6.0, 2.0, 6.0, 10.0, 6.0, 10.0),
+            Block.box(3.0, 6.0, 3.0, 13.0, 16.0, 13.0),
+            Block.box(13.0, 0.0, 7.0, 16.0, 5.0, 9.0));
 
     public VanDeGraaffGeneratorBlock(Properties properties) {
         super(properties);

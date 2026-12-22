@@ -24,6 +24,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -40,6 +41,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,6 +56,11 @@ public class ArcFurnaceBlock extends BaseEntityBlock {
     public static final MapCodec<ArcFurnaceBlock> CODEC = simpleCodec(ArcFurnaceBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    /** Brick body, copper rim and the electrodes standing on it. */
+    private static final VoxelShape SHAPE = Shapes.or(
+            Block.box(1.0, 0.0, 1.0, 15.0, 9.0, 15.0),
+            Block.box(0.0, 9.0, 0.0, 16.0, 11.0, 16.0),
+            Block.box(3.0, 11.0, 3.0, 13.0, 16.0, 13.0));
 
     public ArcFurnaceBlock(Properties properties) {
         super(properties);
@@ -81,6 +90,16 @@ public class ArcFurnaceBlock extends BaseEntityBlock {
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
         return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return MachineShapes.STURDY_SIDES;
     }
 
     @Override
@@ -182,7 +201,7 @@ public class ArcFurnaceBlock extends BaseEntityBlock {
         Direction facing = state.getValue(FACING);
         double x = pos.getX() + 0.5 + facing.getStepX() * 0.52 + (random.nextDouble() - 0.5) * 0.4;
         double z = pos.getZ() + 0.5 + facing.getStepZ() * 0.52 + (random.nextDouble() - 0.5) * 0.4;
-        level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, pos.getY() + 0.3 + random.nextDouble() * 0.4, z, 0.0, 0.02, 0.0);
+        level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, pos.getY() + 0.15 + random.nextDouble() * 0.3, z, 0.0, 0.02, 0.0);
     }
 
     @Override

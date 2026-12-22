@@ -1,8 +1,548 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/block",
   "textures": {
-    "side": "stormcatcher:block/storm_transformer_side",
-    "top": "stormcatcher:block/storm_transformer_top",
-    "bottom": "stormcatcher:block/storm_transformer_top"
-  }
+    "cu": "stormcatcher:block/storm_transformer_copper",
+    "red": "stormcatcher:block/storm_transformer_red",
+    "core": "stormcatcher:block/storm_transformer_core",
+    "particle": "stormcatcher:block/storm_transformer_core",
+    "trim": "stormcatcher:block/machine_trim",
+    "steel": "stormcatcher:block/machine_steel",
+    "copper": "stormcatcher:block/machine_copper",
+    "port": "stormcatcher:block/machine_port"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            10,
+            16,
+            13
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            10,
+            16,
+            13
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            10,
+            16,
+            13
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            10,
+            16,
+            13
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "core_bottom",
+      "from": [
+        2,
+        3,
+        4
+      ],
+      "to": [
+        14,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core"
+        },
+        "south": {
+          "texture": "#core"
+        },
+        "west": {
+          "texture": "#core"
+        },
+        "east": {
+          "texture": "#core"
+        },
+        "up": {
+          "texture": "#core"
+        },
+        "down": {
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "core_top",
+      "from": [
+        2,
+        13,
+        4
+      ],
+      "to": [
+        14,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#core"
+        },
+        "south": {
+          "texture": "#core"
+        },
+        "west": {
+          "texture": "#core"
+        },
+        "east": {
+          "texture": "#core"
+        },
+        "up": {
+          "texture": "#core",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "winding_red",
+      "from": [
+        1,
+        5,
+        3
+      ],
+      "to": [
+        7,
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#red",
+          "uv": [
+            3,
+            0,
+            9,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#red",
+          "uv": [
+            3,
+            0,
+            9,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#red",
+          "uv": [
+            1,
+            0,
+            11,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#red",
+          "uv": [
+            1,
+            0,
+            11,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#red",
+          "uv": [
+            1,
+            9,
+            11,
+            15
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#red",
+          "uv": [
+            1,
+            9,
+            11,
+            15
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "winding_red_bulge",
+      "from": [
+        2,
+        5.05,
+        2
+      ],
+      "to": [
+        6,
+        12.95,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#red",
+          "uv": [
+            4,
+            0,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#red",
+          "uv": [
+            4,
+            0,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#red",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#red",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#red",
+          "uv": [
+            0,
+            10,
+            12,
+            14
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#red",
+          "uv": [
+            0,
+            10,
+            12,
+            14
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "winding_copper",
+      "from": [
+        9,
+        5,
+        3
+      ],
+      "to": [
+        15,
+        13,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cu",
+          "uv": [
+            3,
+            0,
+            9,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#cu",
+          "uv": [
+            3,
+            0,
+            9,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#cu",
+          "uv": [
+            1,
+            0,
+            11,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cu",
+          "uv": [
+            1,
+            0,
+            11,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#cu",
+          "uv": [
+            1,
+            9,
+            11,
+            15
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#cu",
+          "uv": [
+            1,
+            9,
+            11,
+            15
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "winding_copper_bulge",
+      "from": [
+        10,
+        5.05,
+        2
+      ],
+      "to": [
+        14,
+        12.95,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cu",
+          "uv": [
+            4,
+            0,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#cu",
+          "uv": [
+            4,
+            0,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#cu",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#cu",
+          "uv": [
+            0,
+            0,
+            12,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#cu",
+          "uv": [
+            0,
+            10,
+            12,
+            14
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#cu",
+          "uv": [
+            0,
+            10,
+            12,
+            14
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "name": "port_north",
+      "from": [
+        6,
+        6,
+        0
+      ],
+      "to": [
+        10,
+        10,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port"
+        },
+        "east": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    },
+    {
+      "name": "port_south",
+      "from": [
+        6,
+        6,
+        12
+      ],
+      "to": [
+        10,
+        10,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port"
+        },
+        "east": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    },
+    {
+      "name": "port_west",
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        1,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port"
+        },
+        "south": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    },
+    {
+      "name": "port_east",
+      "from": [
+        15,
+        6,
+        6
+      ],
+      "to": [
+        16,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port"
+        },
+        "south": {
+          "texture": "#port"
+        },
+        "east": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    }
+  ]
 }

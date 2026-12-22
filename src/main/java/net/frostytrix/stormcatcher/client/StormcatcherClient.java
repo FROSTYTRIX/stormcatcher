@@ -24,6 +24,7 @@ import net.frostytrix.stormcatcher.client.renderer.StormLightningRenderer;
 import net.frostytrix.stormcatcher.client.renderer.StormShieldRenderer;
 import net.frostytrix.stormcatcher.client.renderer.StormWispRenderer;
 import net.frostytrix.stormcatcher.client.renderer.TempestElementalRenderer;
+import net.frostytrix.stormcatcher.client.renderer.TempestEngineRenderer;
 import net.frostytrix.stormcatcher.client.renderer.ThrownStormHammerRenderer;
 import net.frostytrix.stormcatcher.client.renderer.ThunderheadRenderer;
 import net.frostytrix.stormcatcher.client.renderer.WeatherVaneRenderer;
@@ -136,6 +137,7 @@ public final class StormcatcherClient {
         event.registerEntityRenderer(ModEntities.THUNDER_CHARGE.get(), WindChargeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.STORM_COLLECTOR.get(), StormCollectorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WEATHER_VANE.get(), WeatherVaneRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.TEMPEST_ENGINE.get(), TempestEngineRenderer::new);
     }
 
     /** Models no block or item names, which the game wouldn't load on its own. */

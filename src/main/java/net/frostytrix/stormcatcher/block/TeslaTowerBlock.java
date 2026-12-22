@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,7 +46,10 @@ import org.jetbrains.annotations.Nullable;
  */
 public class TeslaTowerBlock extends BaseEntityBlock {
     public static final MapCodec<TeslaTowerBlock> CODEC = simpleCodec(TeslaTowerBlock::new);
-    private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 16.0, 12.0);
+    private static final VoxelShape SHAPE = Shapes.or(
+            Block.box(2.0, 0.0, 2.0, 14.0, 2.0, 14.0),
+            Block.box(4.0, 2.0, 4.0, 12.0, 10.0, 12.0),
+            Block.box(3.0, 10.0, 3.0, 13.0, 16.0, 13.0));
 
     public TeslaTowerBlock(Properties properties) {
         super(properties);

@@ -1,8 +1,561 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/block",
   "textures": {
-    "front": "stormcatcher:block/arc_furnace_front_on",
     "side": "stormcatcher:block/arc_furnace_side",
-    "top": "stormcatcher:block/arc_furnace_top"
-  }
+    "front": "stormcatcher:block/arc_furnace_front_on",
+    "top": "stormcatcher:block/arc_furnace_top",
+    "rod": "stormcatcher:block/arc_furnace_electrode_on",
+    "particle": "stormcatcher:block/arc_furnace_side",
+    "trim": "stormcatcher:block/machine_trim",
+    "steel": "stormcatcher:block/machine_steel",
+    "copper": "stormcatcher:block/machine_copper",
+    "port": "stormcatcher:block/machine_port"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        9,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#steel",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "rim",
+      "from": [
+        0,
+        9,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "port_south",
+      "from": [
+        6,
+        6,
+        15
+      ],
+      "to": [
+        10,
+        9,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port"
+        },
+        "east": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    },
+    {
+      "name": "port_west",
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        1,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port"
+        },
+        "south": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    },
+    {
+      "name": "port_east",
+      "from": [
+        15,
+        6,
+        6
+      ],
+      "to": [
+        16,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port"
+        },
+        "south": {
+          "texture": "#port"
+        },
+        "east": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        },
+        "down": {
+          "texture": "#port"
+        }
+      }
+    },
+    {
+      "name": "collar_1",
+      "from": [
+        2.5,
+        11,
+        7.5
+      ],
+      "to": [
+        7.5,
+        12,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            2,
+            13,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "electrode_1",
+      "from": [
+        3.5,
+        12,
+        8.5
+      ],
+      "to": [
+        6.5,
+        16,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            4,
+            0,
+            7,
+            3
+          ],
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "collar_2",
+      "from": [
+        8.5,
+        11,
+        7.5
+      ],
+      "to": [
+        13.5,
+        12,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            2,
+            13,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "electrode_2",
+      "from": [
+        9.5,
+        12,
+        8.5
+      ],
+      "to": [
+        12.5,
+        16,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            4,
+            0,
+            7,
+            3
+          ],
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "name": "collar_3",
+      "from": [
+        5.5,
+        11,
+        1.5
+      ],
+      "to": [
+        10.5,
+        12,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            0,
+            13,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            8,
+            2,
+            13,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "electrode_3",
+      "from": [
+        6.5,
+        12,
+        2.5
+      ],
+      "to": [
+        9.5,
+        16,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            4,
+            0,
+            7,
+            3
+          ],
+          "cullface": "up"
+        }
+      }
+    }
+  ]
 }

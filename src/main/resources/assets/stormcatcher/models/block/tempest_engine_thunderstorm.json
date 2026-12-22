@@ -1,0 +1,1038 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "rim": "stormcatcher:block/tempest_engine_rim_thunderstorm",
+    "claw": "stormcatcher:block/tempest_engine_claw",
+    "top": "stormcatcher:block/tempest_engine_top",
+    "body": "stormcatcher:block/tempest_engine_body",
+    "particle": "stormcatcher:block/machine_copper",
+    "trim": "stormcatcher:block/machine_trim",
+    "steel": "stormcatcher:block/machine_steel",
+    "copper": "stormcatcher:block/machine_copper",
+    "port": "stormcatcher:block/machine_port"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            5,
+            16,
+            7
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            5,
+            16,
+            7
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            5,
+            16,
+            7
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            5,
+            16,
+            7
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "body",
+      "from": [
+        1,
+        2,
+        1
+      ],
+      "to": [
+        15,
+        7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "uv": [
+            1,
+            9,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            1,
+            9,
+            15,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            1,
+            9,
+            15,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            1,
+            9,
+            15,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "rim",
+      "from": [
+        0,
+        7,
+        0
+      ],
+      "to": [
+        16,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "name": "pylon_foot_nw",
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        4,
+        13,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_nw",
+      "from": [
+        1,
+        13,
+        1
+      ],
+      "to": [
+        4,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_tip_nw",
+      "from": [
+        2.5,
+        15,
+        2.5
+      ],
+      "to": [
+        4.5,
+        17,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      }
+    },
+    {
+      "name": "pylon_foot_sw",
+      "from": [
+        0,
+        11,
+        12
+      ],
+      "to": [
+        4,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_sw",
+      "from": [
+        1,
+        13,
+        12
+      ],
+      "to": [
+        4,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_tip_sw",
+      "from": [
+        2.5,
+        15,
+        11.5
+      ],
+      "to": [
+        4.5,
+        17,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      }
+    },
+    {
+      "name": "pylon_foot_ne",
+      "from": [
+        12,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_ne",
+      "from": [
+        12,
+        13,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_tip_ne",
+      "from": [
+        11.5,
+        15,
+        2.5
+      ],
+      "to": [
+        13.5,
+        17,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      }
+    },
+    {
+      "name": "pylon_foot_se",
+      "from": [
+        12,
+        11,
+        12
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            0,
+            8,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_se",
+      "from": [
+        12,
+        13,
+        12
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            0,
+            8,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "pylon_tip_se",
+      "from": [
+        11.5,
+        15,
+        11.5
+      ],
+      "to": [
+        13.5,
+        17,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            12,
+            6,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#claw",
+          "uv": [
+            4,
+            14,
+            6,
+            16
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      }
+    }
+  ]
+}

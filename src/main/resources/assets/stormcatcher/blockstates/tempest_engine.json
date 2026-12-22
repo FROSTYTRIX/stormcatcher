@@ -1,34 +1,19 @@
 {
   "variants": {
-    "mode=clear,powered=false": {
-      "model": "stormcatcher:block/tempest_engine"
+    "mode=clear": {
+      "model": "stormcatcher:block/tempest_engine_clear"
     },
-    "mode=clear,powered=true": {
-      "model": "stormcatcher:block/tempest_engine"
+    "mode=rain": {
+      "model": "stormcatcher:block/tempest_engine_rain"
     },
-    "mode=rain,powered=false": {
-      "model": "stormcatcher:block/tempest_engine"
+    "mode=thunderstorm": {
+      "model": "stormcatcher:block/tempest_engine_thunderstorm"
     },
-    "mode=rain,powered=true": {
-      "model": "stormcatcher:block/tempest_engine"
+    "mode=supercell": {
+      "model": "stormcatcher:block/tempest_engine_supercell"
     },
-    "mode=thunderstorm,powered=false": {
-      "model": "stormcatcher:block/tempest_engine"
-    },
-    "mode=thunderstorm,powered=true": {
-      "model": "stormcatcher:block/tempest_engine"
-    },
-    "mode=supercell,powered=false": {
-      "model": "stormcatcher:block/tempest_engine"
-    },
-    "mode=supercell,powered=true": {
-      "model": "stormcatcher:block/tempest_engine"
-    },
-    "mode=tempest,powered=false": {
-      "model": "stormcatcher:block/tempest_engine"
-    },
-    "mode=tempest,powered=true": {
-      "model": "stormcatcher:block/tempest_engine"
+    "mode=tempest": {
+      "model": "stormcatcher:block/tempest_engine_tempest"
     }
   }
 }

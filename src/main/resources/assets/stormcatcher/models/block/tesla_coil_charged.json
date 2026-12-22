@@ -1,0 +1,726 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "ring": "stormcatcher:block/tesla_coil_ring",
+    "parts": "stormcatcher:block/tesla_coil_parts",
+    "particle": "stormcatcher:block/machine_steel",
+    "trim": "stormcatcher:block/machine_trim",
+    "steel": "stormcatcher:block/machine_steel",
+    "copper": "stormcatcher:block/machine_copper",
+    "port": "stormcatcher:block/machine_port"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "step",
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            13,
+            13,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            13,
+            13,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            13,
+            13,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            13,
+            13,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            4,
+            13,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "coil",
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        12,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "ring_north",
+      "from": [
+        5,
+        11,
+        2
+      ],
+      "to": [
+        11,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_south",
+      "from": [
+        5,
+        11,
+        11
+      ],
+      "to": [
+        11,
+        14,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_west",
+      "from": [
+        2,
+        11,
+        5
+      ],
+      "to": [
+        5,
+        14,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_east",
+      "from": [
+        11,
+        11,
+        5
+      ],
+      "to": [
+        14,
+        14,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_nw",
+      "from": [
+        3,
+        11,
+        3
+      ],
+      "to": [
+        5,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_ne",
+      "from": [
+        11,
+        11,
+        3
+      ],
+      "to": [
+        13,
+        14,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_sw",
+      "from": [
+        3,
+        11,
+        11
+      ],
+      "to": [
+        5,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_se",
+      "from": [
+        11,
+        11,
+        11
+      ],
+      "to": [
+        13,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            3,
+            0,
+            5,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "ring_floor",
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#ring"
+        },
+        "down": {
+          "texture": "#ring"
+        }
+      }
+    },
+    {
+      "name": "tip",
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#parts",
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#parts",
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#parts",
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#parts",
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#parts",
+          "uv": [
+            14,
+            7,
+            16,
+            9
+          ],
+          "cullface": "up"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      }
+    }
+  ]
+}

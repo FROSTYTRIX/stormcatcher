@@ -4,7 +4,8 @@
     "particle": "stormcatcher:block/treadmill_side",
     "side": "stormcatcher:block/treadmill_side",
     "belt": "stormcatcher:block/treadmill_belt",
-    "bottom": "stormcatcher:block/treadmill_bottom"
+    "bottom": "stormcatcher:block/treadmill_bottom",
+    "port": "stormcatcher:block/machine_port"
   },
   "elements": [
     {
@@ -65,6 +66,68 @@
         "down": {
           "texture": "#bottom",
           "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "contact",
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        2,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port"
+        },
+        "south": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#port"
+        },
+        "up": {
+          "texture": "#port"
+        }
+      }
+    },
+    {
+      "name": "contact",
+      "from": [
+        14,
+        6,
+        6
+      ],
+      "to": [
+        16,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#port"
+        },
+        "south": {
+          "texture": "#port"
+        },
+        "west": {
+          "texture": "#port"
+        },
+        "east": {
+          "texture": "#port",
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#port"
         }
       }
     }

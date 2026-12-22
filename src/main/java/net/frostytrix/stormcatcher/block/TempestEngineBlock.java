@@ -23,6 +23,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -36,6 +37,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -48,6 +52,15 @@ public class TempestEngineBlock extends BaseEntityBlock {
     public static final MapCodec<TempestEngineBlock> CODEC = simpleCodec(TempestEngineBlock::new);
     public static final EnumProperty<Mode> MODE = EnumProperty.create("mode", Mode.class);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    /** The pedestal and its four pylons; the core floats above. */
+    private static final VoxelShape SHAPE = Shapes.or(
+            Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0),
+            Block.box(1.0, 2.0, 1.0, 15.0, 7.0, 15.0),
+            Block.box(0.0, 7.0, 0.0, 16.0, 11.0, 16.0),
+            Block.box(0.0, 11.0, 0.0, 4.0, 16.0, 4.0),
+            Block.box(12.0, 11.0, 0.0, 16.0, 16.0, 4.0),
+            Block.box(0.0, 11.0, 12.0, 4.0, 16.0, 16.0),
+            Block.box(12.0, 11.0, 12.0, 16.0, 16.0, 16.0));
     private static final double MESSAGE_RANGE = 32.0;
 
     /** What the engine does to the sky, and what it costs. */
@@ -102,6 +115,16 @@ public class TempestEngineBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(MODE, POWERED);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return MachineShapes.STURDY_SIDES;
     }
 
     @Override
@@ -169,11 +192,13 @@ public class TempestEngineBlock extends BaseEntityBlock {
                 ? Mth.ceil(engine.getCharge() * 15.0F / engine.getCapacity()) : 0;
     }
 
+    /** Wisps of cloud rise around the core, never in front of its middle. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(3) == 0) {
-            level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6, pos.getY() + 1.05,
-                    pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6, 0.0, 0.03, 0.0);
+        if (random.nextInt(6) == 0) {
+            float angle = random.nextFloat() * Mth.TWO_PI;
+            level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5 + Mth.cos(angle) * 0.45, pos.getY() + 0.8, pos.getZ() + 0.5 + Mth.sin(angle) * 0.45,
+                    0.0, 0.02, 0.0);
         }
     }
 

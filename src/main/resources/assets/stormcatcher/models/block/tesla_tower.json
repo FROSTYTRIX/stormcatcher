@@ -1,213 +1,298 @@
 {
   "parent": "minecraft:block/block",
-  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "stormcatcher:block/tesla_tower_mast",
-    "mast": "stormcatcher:block/tesla_tower_mast",
-    "sphere": "stormcatcher:block/tesla_tower_sphere",
-    "base": "minecraft:block/cut_copper"
+    "lattice": "stormcatcher:block/tesla_tower_lattice",
+    "orb": "stormcatcher:block/tesla_tower_lens",
+    "particle": "stormcatcher:block/machine_copper",
+    "trim": "stormcatcher:block/machine_trim",
+    "steel": "stormcatcher:block/machine_steel",
+    "copper": "stormcatcher:block/machine_copper",
+    "port": "stormcatcher:block/machine_port"
   },
   "elements": [
     {
+      "name": "base",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        2,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "feed",
+      "from": [
+        7,
+        2,
+        7
+      ],
+      "to": [
+        9,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#trim",
+          "uv": [
+            0,
+            8,
+            2,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "name": "lattice_north",
       "from": [
         3,
-        0,
+        2,
         3
       ],
       "to": [
         13,
+        13,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lattice",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#lattice",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          2,
+          3
+        ],
+        "axis": "x",
+        "angle": 22.5
+      }
+    },
+    {
+      "name": "lattice_south",
+      "from": [
+        3,
         2,
+        13
+      ],
+      "to": [
+        13,
+        13,
         13
       ],
       "faces": {
         "north": {
-          "texture": "#base"
+          "texture": "#lattice",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
         },
         "south": {
-          "texture": "#base"
-        },
-        "west": {
-          "texture": "#base"
-        },
-        "east": {
-          "texture": "#base"
-        },
-        "up": {
-          "texture": "#base"
-        },
-        "down": {
-          "texture": "#base"
+          "texture": "#lattice",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
         }
       },
-      "name": "base"
+      "rotation": {
+        "origin": [
+          8,
+          2,
+          13
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
     },
     {
+      "name": "lattice_west",
       "from": [
-        6,
+        3,
         2,
-        6
+        3
       ],
       "to": [
-        10,
-        11,
-        10
+        3,
+        13,
+        13
       ],
       "faces": {
-        "north": {
-          "texture": "#mast"
-        },
-        "south": {
-          "texture": "#mast"
-        },
         "west": {
-          "texture": "#mast"
+          "texture": "#lattice",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
         },
         "east": {
-          "texture": "#mast"
-        },
-        "up": {
-          "texture": "#mast"
-        },
-        "down": {
-          "texture": "#mast"
+          "texture": "#lattice",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
         }
       },
-      "name": "mast"
-    },
-    {
-      "name": "sphere_low",
-      "from": [
-        5,
-        11,
-        5
-      ],
-      "to": [
-        11,
-        12,
-        11
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            5,
-            12,
-            11,
-            13
-          ],
-          "texture": "#sphere"
-        },
-        "south": {
-          "uv": [
-            5,
-            12,
-            11,
-            13
-          ],
-          "texture": "#sphere"
-        },
-        "west": {
-          "uv": [
-            5,
-            12,
-            11,
-            13
-          ],
-          "texture": "#sphere"
-        },
-        "east": {
-          "uv": [
-            5,
-            12,
-            11,
-            13
-          ],
-          "texture": "#sphere"
-        },
-        "down": {
-          "uv": [
-            5,
-            1,
-            11,
-            7
-          ],
-          "texture": "#sphere"
-        }
+      "rotation": {
+        "origin": [
+          3,
+          2,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
       }
     },
     {
-      "name": "sphere_mid",
+      "name": "lattice_east",
       "from": [
-        4,
-        12,
-        4
+        13,
+        2,
+        3
       ],
       "to": [
-        12,
-        15,
-        12
+        13,
+        13,
+        13
       ],
       "faces": {
-        "north": {
-          "uv": [
-            4,
-            9,
-            12,
-            12
-          ],
-          "texture": "#sphere"
-        },
-        "south": {
-          "uv": [
-            4,
-            9,
-            12,
-            12
-          ],
-          "texture": "#sphere"
-        },
         "west": {
+          "texture": "#lattice",
           "uv": [
-            4,
-            9,
-            12,
-            12
-          ],
-          "texture": "#sphere"
+            3,
+            3,
+            13,
+            14
+          ]
         },
         "east": {
+          "texture": "#lattice",
           "uv": [
-            4,
-            9,
-            12,
-            12
-          ],
-          "texture": "#sphere"
-        },
-        "up": {
-          "uv": [
-            4,
-            0,
-            12,
-            8
-          ],
-          "texture": "#sphere"
-        },
-        "down": {
-          "uv": [
-            4,
-            0,
-            12,
-            8
-          ],
-          "texture": "#sphere"
+            3,
+            3,
+            13,
+            14
+          ]
         }
+      },
+      "rotation": {
+        "origin": [
+          13,
+          2,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
       }
     },
     {
-      "name": "sphere_top",
+      "name": "lens",
       "from": [
         5,
-        15,
+        10,
         5
       ],
       "to": [
@@ -217,49 +302,281 @@
       ],
       "faces": {
         "north": {
+          "texture": "#orb",
           "uv": [
             5,
-            8,
+            1,
             11,
-            9
-          ],
-          "texture": "#sphere"
+            7
+          ]
         },
         "south": {
+          "texture": "#orb",
           "uv": [
             5,
-            8,
+            1,
             11,
-            9
-          ],
-          "texture": "#sphere"
+            7
+          ]
         },
         "west": {
+          "texture": "#orb",
           "uv": [
             5,
-            8,
+            1,
             11,
-            9
-          ],
-          "texture": "#sphere"
+            7
+          ]
         },
         "east": {
+          "texture": "#orb",
           "uv": [
             5,
-            8,
+            1,
             11,
-            9
-          ],
-          "texture": "#sphere"
+            7
+          ]
         },
         "up": {
+          "texture": "#orb",
           "uv": [
             5,
             1,
             11,
             7
           ],
-          "texture": "#sphere"
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#orb",
+          "uv": [
+            5,
+            1,
+            11,
+            7
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 9,
+        "sky_light": 9,
+        "ambient_occlusion": false
+      }
+    },
+    {
+      "name": "lens_we",
+      "from": [
+        4,
+        11,
+        5
+      ],
+      "to": [
+        12,
+        15,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#orb",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#orb",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#orb",
+          "uv": [
+            5,
+            2,
+            11,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#orb",
+          "uv": [
+            5,
+            2,
+            11,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#orb",
+          "uv": [
+            4,
+            1,
+            12,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#orb",
+          "uv": [
+            4,
+            1,
+            12,
+            7
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 9,
+        "sky_light": 9,
+        "ambient_occlusion": false
+      }
+    },
+    {
+      "name": "lens_ns",
+      "from": [
+        5,
+        11,
+        4
+      ],
+      "to": [
+        11,
+        15,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#orb",
+          "uv": [
+            5,
+            2,
+            11,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#orb",
+          "uv": [
+            5,
+            2,
+            11,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#orb",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#orb",
+          "uv": [
+            4,
+            2,
+            12,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#orb",
+          "uv": [
+            5,
+            0,
+            11,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#orb",
+          "uv": [
+            5,
+            0,
+            11,
+            8
+          ]
+        }
+      },
+      "neoforge_data": {
+        "block_light": 9,
+        "sky_light": 9,
+        "ambient_occlusion": false
+      }
+    },
+    {
+      "name": "lens_ring",
+      "from": [
+        3,
+        12.5,
+        3
+      ],
+      "to": [
+        13,
+        13.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#orb",
+          "uv": [
+            0,
+            8,
+            10,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#orb",
+          "uv": [
+            0,
+            8,
+            10,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#orb",
+          "uv": [
+            0,
+            8,
+            10,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#orb",
+          "uv": [
+            0,
+            8,
+            10,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#orb",
+          "uv": [
+            0,
+            10,
+            10,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#orb",
+          "uv": [
+            0,
+            10,
+            10,
+            16
+          ]
         }
       }
     }

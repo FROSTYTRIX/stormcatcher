@@ -28,6 +28,7 @@ import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
 import net.frostytrix.stormcatcher.weather.Foreshadowing;
 import net.frostytrix.stormcatcher.weather.RiptideDash;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -47,7 +48,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -272,6 +276,20 @@ public final class ChargeMachinesGameTests {
                 "The struck-by-lightning statistic is registered");
         helper.assertTrue(ModItems.GALVANIC_PICKAXE.get().getDefaultInstance().is(ItemTags.PICKAXES),
                 "The Galvanic Pickaxe is a pickaxe for enchanting");
+        helper.succeed();
+    }
+
+    @GameTest(template = PLATFORM)
+    public static void leversHoldOnToMachines(GameTestHelper helper) {
+        for (Block machine : List.of(ModBlocks.ARC_FURNACE.get(), ModBlocks.CAPACITOR_BANK.get(), ModBlocks.IONIZED_CAPACITOR.get(),
+                ModBlocks.STORM_TRANSFORMER.get(), ModBlocks.TEMPEST_ENGINE.get())) {
+            helper.setBlock(CENTER, machine);
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                BlockState lever = Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACING, side);
+                helper.assertTrue(lever.canSurvive(helper.getLevel(), helper.absolutePos(CENTER.relative(side))),
+                        "A lever holds on to the " + side + " side of " + machine);
+            }
+        }
         helper.succeed();
     }
 }

@@ -26,6 +26,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A sculk sensor for the sky: every strike within {@code detectorRange} makes it emit a one-second redstone pulse,
@@ -34,6 +37,10 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 public class LightningDetectorBlock extends Block {
     public static final MapCodec<LightningDetectorBlock> CODEC = simpleCodec(LightningDetectorBlock::new);
     public static final IntegerProperty POWER = BlockStateProperties.POWER;
+    /** The box and the crystal on it. */
+    private static final VoxelShape SHAPE = Shapes.or(
+            Block.box(1.0, 0.0, 1.0, 15.0, 9.0, 15.0),
+            Block.box(6.0, 9.0, 6.0, 10.0, 16.0, 10.0));
     private static final int PULSE_TICKS = 20;
 
     public LightningDetectorBlock(Properties properties) {
@@ -49,6 +56,11 @@ public class LightningDetectorBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(POWER);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
     }
 
     /** Called for every lightning strike; pulses each detector in range. */
@@ -95,8 +107,8 @@ public class LightningDetectorBlock extends Block {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (state.getValue(POWER) > 0) {
-            level.addParticle(ParticleTypes.ELECTRIC_SPARK, pos.getX() + random.nextDouble(), pos.getY() + 1.05, pos.getZ() + random.nextDouble(),
-                    0.0, 0.05, 0.0);
+            level.addParticle(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.65 + random.nextDouble() * 0.4,
+                    pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0.0, 0.05, 0.0);
         }
     }
 
