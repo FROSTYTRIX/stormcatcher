@@ -259,7 +259,7 @@ public class StormcatcherJadePlugin implements IWailaPlugin {
             if (data.contains(CRANKED)) {
                 tooltip.add(Component.translatable("jade.stormcatcher.generator_cranked", data.getInt(CRANKED)).withStyle(ChatFormatting.GRAY));
             }
-            if (accessor.getBlockState().hasProperty(CapacitorBankBlock.POWERED) && accessor.getBlockState().getValue(CapacitorBankBlock.POWERED)) {
+            if (accessor.getBlock() instanceof CapacitorBankBlock && accessor.getBlockState().getValue(CapacitorBankBlock.POWERED)) {
                 tooltip.add(Component.translatable("jade.stormcatcher.locked").withStyle(ChatFormatting.RED));
             }
         }

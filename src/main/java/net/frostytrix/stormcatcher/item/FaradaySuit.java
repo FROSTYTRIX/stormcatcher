@@ -40,11 +40,22 @@ public final class FaradaySuit {
     public static final float STRIDE_PER_CHARGE = 40.0F;
     public static final int SUIT_STRIKE_CHARGE = 4;
     private static final int HAMMER_FEED_INTERVAL = 20;
-    /** Larger jumps in walked distance are teleports or mounts, not steps. */
-    private static final float MAX_STEP = 2.0F;
+    /** Larger moves in one tick are teleports or mounts, not steps. */
+    private static final double MAX_STEP = 2.0;
 
-    /** Per player: walked distance at the last tick, and distance walked on copper since the last charge. */
-    private static final Map<Player, float[]> STRIDES = new WeakHashMap<>();
+    private static final Map<Player, Stride> STRIDES = new WeakHashMap<>();
+
+    /** Where a player stood at the last tick, and how far they walked on copper since the last charge. */
+    private static final class Stride {
+        private double x;
+        private double z;
+        private float onCopper;
+
+        private Stride(Player player) {
+            this.x = player.getX();
+            this.z = player.getZ();
+        }
+    }
 
     private FaradaySuit() {
     }
@@ -81,11 +92,12 @@ public final class FaradaySuit {
             return;
         }
         if (player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.CONDUCTOR_BOOTS.get())) {
-            float[] stride = STRIDES.computeIfAbsent(player, key -> new float[] {player.walkDist, 0.0F});
-            float step = player.walkDist - stride[0];
-            stride[0] = player.walkDist;
-            if (step > 0.0F && step < MAX_STEP && player.onGround() && level.getBlockState(player.getOnPos()).is(ModTags.CONDUCTOR_FLOOR)) {
-                walkOnCopper(level, player, chest, step);
+            Stride stride = STRIDES.computeIfAbsent(player, Stride::new);
+            double step = Math.hypot(player.getX() - stride.x, player.getZ() - stride.z);
+            stride.x = player.getX();
+            stride.z = player.getZ();
+            if (step > 0.0 && step < MAX_STEP && player.onGround() && !player.isPassenger() && level.getBlockState(player.getOnPos()).is(ModTags.CONDUCTOR_FLOOR)) {
+                walkOnCopper(level, player, chest, (float) step);
             }
         }
         if (player.tickCount % HAMMER_FEED_INTERVAL == 0 && charged) {
@@ -95,12 +107,12 @@ public final class FaradaySuit {
 
     /** Counts {@code distance} walked on copper; returns true when that completes a charge for the chestplate. */
     public static boolean walkOnCopper(ServerLevel level, Player player, ItemStack chest, float distance) {
-        float[] stride = STRIDES.computeIfAbsent(player, key -> new float[] {player.walkDist, 0.0F});
-        stride[1] += distance;
-        if (stride[1] < STRIDE_PER_CHARGE) {
+        Stride stride = STRIDES.computeIfAbsent(player, Stride::new);
+        stride.onCopper += distance;
+        if (stride.onCopper < STRIDE_PER_CHARGE) {
             return false;
         }
-        stride[1] -= STRIDE_PER_CHARGE;
+        stride.onCopper -= STRIDE_PER_CHARGE;
         if (StormCharge.insert(chest, 1) <= 0) {
             return false;
         }

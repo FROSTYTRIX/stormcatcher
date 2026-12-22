@@ -23,7 +23,7 @@ public final class LightningTransmutation {
     /** Marks freshly transmuted items; they are briefly shielded from the very strike (and fire) that made them. */
     public static final String TRANSMUTED_ITEM_TAG = Stormcatcher.MOD_ID + ".transmuted";
     /** How long, in ticks, a transmuted item ignores lightning and fire damage. */
-    public static final int PROTECTION_TICKS = 200;
+    public static final int PROTECTION_TICKS = 1200;
 
     private LightningTransmutation() {
     }

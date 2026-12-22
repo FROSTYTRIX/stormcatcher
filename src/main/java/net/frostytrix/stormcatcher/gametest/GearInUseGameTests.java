@@ -1,34 +1,47 @@
 package net.frostytrix.stormcatcher.gametest;
 
-import net.frostytrix.stormcatcher.registry.ModEffects;
-import net.minecraft.core.BlockPos;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.List;
 import net.frostytrix.stormcatcher.Stormcatcher;
 import net.frostytrix.stormcatcher.entity.ThrownStormHammer;
+import net.frostytrix.stormcatcher.event.TempestCoreDrops;
+import net.frostytrix.stormcatcher.item.FaradaySuit;
 import net.frostytrix.stormcatcher.item.StormcallerHammerItem;
 import net.frostytrix.stormcatcher.item.ThunderforgedTraits;
+import net.frostytrix.stormcatcher.registry.ModEffects;
 import net.frostytrix.stormcatcher.registry.ModEnchantments;
+import net.frostytrix.stormcatcher.registry.ModEntities;
 import net.frostytrix.stormcatcher.registry.ModItems;
 import net.frostytrix.stormcatcher.util.StormArcs;
 import net.frostytrix.stormcatcher.util.StormCharge;
+import net.frostytrix.stormcatcher.weather.StormFront;
+import net.frostytrix.stormcatcher.weather.StormTier;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -181,5 +194,71 @@ public final class GearInUseGameTests {
         Player player = player(helper);
         StormArcs.charge(helper.getLevel(), zombie, player, StormArcs.STATIC_CHARGE_DURATION);
         return new WeakReference<>(player);
+    }
+
+    /** Real steps, as the boots see them: 40 blocks of copper floor make one charge. */
+    @GameTest(template = PLATFORM)
+    public static void bootsCountRealBlocks(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.CONDUCTOR_CHESTPLATE.get()));
+        player.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.CONDUCTOR_BOOTS.get()));
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.COPPER_BLOCK);
+        Vec3 feet = helper.absoluteVec(new Vec3(2.25, 2.0, 2.5));
+        player.setPos(feet.x, feet.y, feet.z);
+        player.setOnGround(true);
+        FaradaySuit.tick(level, player);
+        for (int step = 1; step <= 78; step++) {
+            player.setPos(feet.x + (step % 2) * 0.5, feet.y, feet.z);
+            FaradaySuit.tick(level, player);
+        }
+        helper.assertTrue(StormCharge.get(FaradaySuit.chestplate(player)) == 0, "39 blocks aren't enough");
+        for (int step = 1; step <= 4; step++) {
+            player.setPos(feet.x + (step % 2) * 0.5, feet.y, feet.z);
+            FaradaySuit.tick(level, player);
+        }
+        helper.assertTrue(StormCharge.get(FaradaySuit.chestplate(player)) == 1, "41 blocks make one charge");
+        helper.succeed();
+    }
+
+    /** The fire a bolt lights under a lightning-proof player goes out, and so do they. */
+    @GameTest(template = PLATFORM)
+    public static void lightningProofGearDoesNotBurn(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos spot = new BlockPos(2, 2, 2);
+        Vec3 feet = helper.absoluteVec(Vec3.atBottomCenterOf(spot));
+        player.setPos(feet.x, feet.y, feet.z);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.STORMCALLER_HAMMER.get()));
+        helper.setBlock(spot, Blocks.FIRE);
+        player.igniteForSeconds(8.0F);
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        helper.assertTrue(bolt != null && EventHooks.onEntityStruckByLightning(player, bolt), "The hammer's wielder is lightning-proof");
+        helper.assertBlockNotPresent(Blocks.FIRE, spot);
+        helper.assertTrue(player.getRemainingFireTicks() <= 0, "...and doesn't keep burning");
+        helper.succeed();
+    }
+
+    /** Wraiths get their Tempest Core from this rule, the Tempest Elemental from its loot table: one each. */
+    @GameTest(template = PLATFORM, batch = "tempest_cores")
+    public static void oneTempestCoreEach(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        StormFront front = StormFront.get(level.getServer());
+        StormTier before = front.getTier();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        try {
+            front.setTier(StormTier.TEMPEST);
+            helper.assertTrue(coresAdded(level, player, ModEntities.ARC_WRAITH.get()) == 1, "A wraith killed in a Tempest drops a core");
+            helper.assertTrue(coresAdded(level, player, ModEntities.TEMPEST_ELEMENTAL.get()) == 0, "The elemental gets no second one");
+        } finally {
+            front.setTier(before);
+        }
+        helper.succeed();
+    }
+
+    private static int coresAdded(ServerLevel level, Player killer, EntityType<? extends LivingEntity> type) {
+        List<ItemEntity> drops = new ArrayList<>();
+        TempestCoreDrops.onLivingDrops(new LivingDropsEvent(type.create(level), level.damageSources().playerAttack(killer), drops, true));
+        return drops.size();
     }
 }

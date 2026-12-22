@@ -47,6 +47,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
@@ -253,6 +254,7 @@ public final class LightningEvents {
             return;
         }
         event.setCanceled(true);
+        smotherFire(living);
 
         if (!(living instanceof Player player) || !(player.level() instanceof ServerLevel level) || !isNatural(bolt) || !firstHit) {
             return;
@@ -288,7 +290,22 @@ public final class LightningEvents {
         LichtenbergMarks.onProtectedStrike(level, player);
     }
 
-    /** Transmuted items survive the fire their own strike starts, for a few seconds. */
+    /** Whoever lightning can't hurt doesn't burn in the fire it lights under them either; no rain puts it out in a desert. */
+    private static void smotherFire(LivingEntity living) {
+        boolean lit = false;
+        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(living.getBoundingBox().getMinPosition()),
+                BlockPos.containing(living.getBoundingBox().getMaxPosition()))) {
+            if (living.level().getBlockState(pos).is(Blocks.FIRE)) {
+                living.level().removeBlock(pos, false);
+                lit = true;
+            }
+        }
+        if (lit) {
+            living.clearFire();
+        }
+    }
+
+    /** Transmuted items survive the fire their own strike starts, until it burns out. */
     public static void onEntityInvulnerabilityCheck(EntityInvulnerabilityCheckEvent event) {
         if (event.getEntity() instanceof ItemEntity item && LightningTransmutation.isProtected(item)
                 && (event.getSource().is(DamageTypeTags.IS_FIRE) || event.getSource().is(DamageTypeTags.IS_LIGHTNING))) {
