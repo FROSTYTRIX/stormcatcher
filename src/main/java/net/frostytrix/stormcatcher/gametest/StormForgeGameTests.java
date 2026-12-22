@@ -3,8 +3,10 @@ package net.frostytrix.stormcatcher.gametest;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import net.frostytrix.stormcatcher.Stormcatcher;
 import net.frostytrix.stormcatcher.block.ArcLampBlock;
 import net.frostytrix.stormcatcher.block.CopperCableBlock;
@@ -56,6 +58,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -203,12 +207,18 @@ public final class StormForgeGameTests {
         helper.assertTrue(Math.abs(player.getDeltaMovement().length() - TempestMaulItem.FLIGHT_SPEED) < 0.01, "Flight carries you along your look");
         helper.assertTrue(player.isAutoSpinAttack(), "...spinning");
 
-        AABB around = new AABB(target, target).inflate(6.0);
-        List<LightningBolt> others = level.getEntitiesOfClass(LightningBolt.class, around); // from the tests next door
-        helper.assertTrue(TempestMaulItem.barrageAt(level, player, target) == 5, "Sky Barrage calls five bolts");
-        List<LightningBolt> bolts = level.getEntitiesOfClass(LightningBolt.class, around,
-                bolt -> !others.contains(bolt) && bolt.getTags().contains(LightningEvents.ARTIFICIAL_BOLT_TAG));
-        helper.assertTrue(bolts.size() == 5, "...all of them artificial, not " + bolts.size() + " (" + others.size() + " others)");
+        // Caught as they join: a search would miss one that lands past the test's edge, in a chunk that isn't loaded.
+        List<LightningBolt> bolts = new ArrayList<>();
+        Consumer<EntityJoinLevelEvent> listener = event -> {
+            if (event.getEntity() instanceof LightningBolt bolt && bolt.getTags().contains(LightningEvents.ARTIFICIAL_BOLT_TAG)) {
+                bolts.add(bolt);
+            }
+        };
+        NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, listener);
+        int called = TempestMaulItem.barrageAt(level, player, target);
+        NeoForge.EVENT_BUS.unregister(listener);
+        helper.assertTrue(called == 5, "Sky Barrage calls five bolts");
+        helper.assertTrue(bolts.size() == 5, "...all of them artificial, not " + bolts.size());
         // Gone before they strike, so nothing outside the test catches fire.
         bolts.forEach(LightningBolt::discard);
         helper.assertFalse(TempestCoreDrops.dropsCore(level), "Tempest Cores only drop during a Tempest");

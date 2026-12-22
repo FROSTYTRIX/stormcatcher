@@ -3,6 +3,8 @@ package net.frostytrix.stormcatcher.gametest;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Set;
 import net.frostytrix.stormcatcher.Stormcatcher;
 import net.frostytrix.stormcatcher.block.ArcLampBlock;
@@ -21,6 +23,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.locale.Language;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -247,5 +250,22 @@ public final class StormUtilitiesGameTests {
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
             level.setBlock(pos, state, Block.UPDATE_CLIENTS);
         }
+    }
+
+    /** A bare percent sign in a text shows up in game as "Format error". */
+    @GameTest(template = PLATFORM)
+    public static void everyTextFormatsCleanly(GameTestHelper helper) {
+        for (String language : new String[] {"en_us", "fr_fr"}) {
+            String path = "/assets/" + Stormcatcher.MOD_ID + "/lang/" + language + ".json";
+            try (InputStream in = Stormcatcher.class.getResourceAsStream(path)) {
+                Language.loadFromJson(in, (key, text) -> {
+                    String leftover = text.replaceAll("%%|%(\\d+\\$)?s", "");
+                    helper.assertTrue(!leftover.contains("%"), language + " has a bare percent sign in " + key);
+                });
+            } catch (IOException e) {
+                helper.fail("Could not read " + path);
+            }
+        }
+        helper.succeed();
     }
 }
