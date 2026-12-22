@@ -40,10 +40,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * A storm-tech turret: it spends stored charge to zap monsters in range with arcs of static. Each charge pays for
+ * A storm-tech turret: it spends stored charge to zap monsters in range, two at a time, with arcs of static. Each charge pays for
  * {@link TeslaCoilBlockEntity#ZAPS_PER_CHARGE} zaps. It refuels from a touching charge buffer (Storm Collector, Capacitor
  * Bank, Van de Graaff Generator) or from a Leyden Jar (or hammer) used on it. A redstone signal switches it off. Under a thundering open sky it is overcharged: zaps cost
- * nothing, come twice as fast and fork to a second target. Comparators read its charge.
+ * nothing and come twice as fast. Comparators read its charge.
  */
 public class TeslaCoilBlock extends BaseEntityBlock {
     public static final MapCodec<TeslaCoilBlock> CODEC = simpleCodec(TeslaCoilBlock::new);

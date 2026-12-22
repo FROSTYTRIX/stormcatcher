@@ -20,11 +20,13 @@ import org.jetbrains.annotations.Nullable;
  * The storm's own retaliation: a towering Arc Wraith that only the Storm's Wrath brings down, in a Tempest, onto
  * players who hoard too many collectors. It lashes and forks like a wraith, and every {@link #STRIKE_INTERVAL} ticks it
  * marks the ground under its target and calls a bolt there {@link #CHARGE_TICKS} ticks later. Its own bolts never heal
- * it. It always leaves a Tempest Core behind.
+ * it, and any other gives back only {@link #STRIKE_HEALING} health: in a Tempest, a full recovery would never let the fight
+ * end. It always leaves a Tempest Core behind.
  */
 public class TempestElemental extends ArcWraith {
     public static final int STRIKE_INTERVAL = 120;
     public static final int CHARGE_TICKS = 30;
+    public static final float STRIKE_HEALING = 20.0F;
     public static final double STRIKE_RANGE = 32.0;
     public static final String OWN_BOLT_TAG = Stormcatcher.MOD_ID + ".tempest_elemental";
 
@@ -40,7 +42,7 @@ public class TempestElemental extends ArcWraith {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 120.0)
+                .add(Attributes.MAX_HEALTH, 200.0)
                 .add(Attributes.ARMOR, 8.0)
                 .add(Attributes.FLYING_SPEED, 0.14)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
@@ -115,6 +117,12 @@ public class TempestElemental extends ArcWraith {
     @Override
     protected float getSoundVolume() {
         return 1.5F;
+    }
+
+    /** Once per bolt, which hits several times as it flashes. */
+    @Override
+    protected float lightningHealing(LightningBolt lightning) {
+        return LightningEvents.isFirstHit(lightning, this) ? STRIKE_HEALING : 0.0F;
     }
 
     @Override

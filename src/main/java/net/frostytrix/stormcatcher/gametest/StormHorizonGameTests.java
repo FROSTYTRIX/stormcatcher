@@ -164,6 +164,12 @@ public final class StormHorizonGameTests {
             bolt = elemental.updateStrike(level);
         }
         helper.assertTrue(bolt != null && bolt.getTags().contains(TempestElemental.OWN_BOLT_TAG), "It calls its own bolt onto the marked spot");
+        elemental.setHealth(50.0F);
+        elemental.thunderHit(helper.getLevel(), bolt);
+        helper.assertTrue(elemental.getHealth() == 50.0F, "Its own bolts give it nothing");
+        LightningBolt other = EntityType.LIGHTNING_BOLT.create(helper.getLevel());
+        elemental.thunderHit(helper.getLevel(), other);
+        helper.assertTrue(elemental.getHealth() == 50.0F + TempestElemental.STRIKE_HEALING, "Others give back a little, not everything");
         bolt.discard();
         spirits.forEach(ArcWraith::discard);
         helper.succeed();

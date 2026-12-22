@@ -27,11 +27,13 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Stores the Tesla Coil's energy, counted in zaps ({@link #ZAPS_PER_CHARGE} per storm charge), and fires it at the
- * nearest monster it can see every {@code teslaInterval} ticks.
+ * two nearest monsters it can see every {@code teslaInterval} ticks.
  */
 public class TeslaCoilBlockEntity extends BlockEntity {
     public static final int CAPACITY = 16;
     public static final int ZAPS_PER_CHARGE = 4;
+    /** Monsters hit by one zap. */
+    public static final int TARGETS = 2;
     private static final String TAG_ZAPS = "Zaps";
 
     private int zaps;
@@ -54,17 +56,17 @@ public class TeslaCoilBlockEntity extends BlockEntity {
         }
     }
 
-    /** Thunder overhead feeds the coil directly: free zaps that fork to a second target. */
+    /** Thunder overhead feeds the coil directly: its zaps are free and come twice as fast. */
     public static boolean isOvercharged(Level level, BlockPos pos) {
         return level.isThundering() && level.canSeeSky(pos.above());
     }
 
-    /** Zaps the nearest visible monsters (two when overcharged). Returns how many were hit. */
+    /** One zap at the {@link #TARGETS} nearest visible monsters. Returns how many were hit. */
     public int fire(ServerLevel level, boolean overcharged) {
         if (!overcharged && zaps <= 0) {
             return 0;
         }
-        List<LivingEntity> targets = findTargets(level, overcharged ? 2 : 1);
+        List<LivingEntity> targets = findTargets(level, TARGETS);
         if (targets.isEmpty()) {
             return 0;
         }

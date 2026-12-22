@@ -142,10 +142,15 @@ public abstract class StormSpirit extends Monster {
         this.discard();
     }
 
+    /** Health one hit of {@code lightning} gives back: all of it. */
+    protected float lightningHealing(LightningBolt lightning) {
+        return this.getMaxHealth();
+    }
+
     /** Lightning feeds a storm spirit instead of hurting it. */
     @Override
     public void thunderHit(ServerLevel level, LightningBolt lightning) {
-        this.heal(this.getMaxHealth());
+        this.heal(lightningHealing(lightning));
         this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1));
         this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1));
     }
