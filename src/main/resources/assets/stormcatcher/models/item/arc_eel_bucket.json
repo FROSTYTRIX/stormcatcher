@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "stormcatcher:item/arc_eel_bucket"
+    "layer0": "minecraft:item/water_bucket",
+    "layer1": "stormcatcher:item/arc_eel_bucket"
   }
 }

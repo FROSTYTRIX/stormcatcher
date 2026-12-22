@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "stormcatcher:item/galvanic_pickaxe"
+    "layer0": "minecraft:item/iron_pickaxe",
+    "layer1": "stormcatcher:item/galvanic_pickaxe"
   }
 }

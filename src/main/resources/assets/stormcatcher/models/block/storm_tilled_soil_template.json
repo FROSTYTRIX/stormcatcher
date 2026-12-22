@@ -1,10 +1,13 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "particle": "#dirt"
+    "particle": "#dirt",
+    "dirt": "minecraft:block/dirt"
   },
   "elements": [
     {
+      "name": "soil",
       "from": [
         0,
         0,
@@ -29,9 +32,9 @@
         "up": {
           "uv": [
             0,
+            0,
             16,
-            16,
-            0
+            16
           ],
           "texture": "#top"
         },
@@ -74,6 +77,30 @@
           ],
           "texture": "#dirt",
           "cullface": "east"
+        }
+      }
+    },
+    {
+      "name": "sparks",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sparks"
         }
       }
     }

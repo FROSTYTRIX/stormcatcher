@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/template_farmland",
+  "parent": "stormcatcher:block/storm_tilled_soil_template",
   "textures": {
-    "dirt": "minecraft:block/dirt",
-    "top": "stormcatcher:block/storm_tilled_soil_low"
+    "top": "minecraft:block/farmland",
+    "sparks": "stormcatcher:block/storm_tilled_soil_low"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "stormcatcher:item/bottled_lightning"
+    "layer0": "minecraft:item/ominous_bottle",
+    "layer1": "stormcatcher:item/bottled_lightning"
   }
 }
