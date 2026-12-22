@@ -8,7 +8,6 @@ import net.frostytrix.stormcatcher.Stormcatcher;
 import net.frostytrix.stormcatcher.StormcatcherConfig;
 import net.frostytrix.stormcatcher.block.ElectroFishingSnareBlock;
 import net.frostytrix.stormcatcher.block.StormArray;
-import net.frostytrix.stormcatcher.block.StormBarometerBlock;
 import net.frostytrix.stormcatcher.block.entity.ElectroFishingSnareBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.StormCollectorBlockEntity;
 import net.frostytrix.stormcatcher.block.entity.StormTransformerBlockEntity;
@@ -34,15 +33,12 @@ import net.frostytrix.stormcatcher.weather.AshStorms;
 import net.frostytrix.stormcatcher.weather.ConductiveStrikes;
 import net.frostytrix.stormcatcher.weather.FaradayCage;
 import net.frostytrix.stormcatcher.weather.LightningCharring;
-import net.frostytrix.stormcatcher.weather.StrikeLog;
 import net.frostytrix.stormcatcher.weather.Updrafts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -167,19 +163,6 @@ public final class StormGearGameTests {
         helper.assertTrue(collector.getCapacity() == baseCapacity * StormArray.CAPACITY_FACTOR, "An array doubles the capacity");
         helper.setBlock(CENTER.offset(1, 0, 1), Blocks.AIR);
         helper.assertFalse(collector.isArray(), "A missing rod breaks the array");
-        helper.succeed();
-    }
-
-    @GameTest(template = PLATFORM)
-    public static void barometerReportsTheLastStrike(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        BlockPos barometer = helper.absolutePos(CENTER);
-        BlockPos strike = barometer.east(30);
-        StrikeLog.record(level, strike);
-        Component report = StormBarometerBlock.strikeReport(level, barometer);
-        helper.assertTrue(report.getContents() instanceof TranslatableContents contents
-                && contents.getKey().equals("block.stormcatcher.storm_barometer.strike")
-                && contents.getArgs()[0].equals(30), "The barometer names the strike 30 blocks away");
         helper.succeed();
     }
 

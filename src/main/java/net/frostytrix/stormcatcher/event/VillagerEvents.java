@@ -54,7 +54,7 @@ public final class VillagerEvents {
         trades.get(1).add(sells(ModItems.STORM_BAROMETER.get(), 1, 4, 12, 1));
         trades.get(2).add(buys(ModItems.FULGURITE_SHARD.get(), 6, 16, 10));
         trades.get(2).add(sells(ModItems.STORM_KITE.get(), 1, 6, 8, 5));
-        trades.get(2).add(sells(ModItems.STORM_CHART.get(), 1, 3, 12, 5));
+        trades.get(2).add(sells(ModItems.STRIKE_COMPASS.get(), 1, 5, 12, 5));
         trades.get(3).add(buys(ModItems.STATIC_ESSENCE.get(), 2, 12, 20));
         trades.get(3).add(sells(ModItems.BOTTLED_LIGHTNING.get(), 2, 7, 8, 10));
         trades.get(3).add(sells(ModItems.LIGHTNING_DETECTOR.get(), 1, 8, 8, 10));

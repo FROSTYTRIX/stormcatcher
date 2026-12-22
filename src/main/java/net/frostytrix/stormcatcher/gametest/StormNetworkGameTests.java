@@ -1,5 +1,7 @@
 package net.frostytrix.stormcatcher.gametest;
 
+import net.frostytrix.stormcatcher.weather.StrikeLog;
+import net.minecraft.world.level.block.Blocks;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
@@ -58,7 +60,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * The Storm Tome, galvanizing, Channeling drowned, strike risk, Recall throws, Bolt Beacons,
- * the tuned Strike Compass and the Treadmill.
+ * the Strike Compass and the Treadmill.
  */
 @GameTestHolder(Stormcatcher.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -179,14 +181,27 @@ public final class StormNetworkGameTests {
     }
 
     @GameTest(template = PLATFORM)
-    public static void tunedCompassFindsFulgurite(GameTestHelper helper) {
+    public static void compassFallsBackToFulgurite(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        helper.setBlock(new BlockPos(4, 2, 4), ModBlocks.FULGURITE.get());
-        Optional<BlockPos> found = StrikeCompassItem.nearestFulgurite(level, helper.absolutePos(new BlockPos(0, 2, 0)));
-        helper.assertTrue(found.isPresent() && found.get().equals(helper.absolutePos(new BlockPos(4, 2, 4))), "A tuned compass finds the fulgurite");
-        ItemStack tuned = level.getRecipeManager().byKey(Stormcatcher.id("tuned_strike_compass"))
-                .map(recipe -> recipe.value().getResultItem(level.registryAccess())).orElse(ItemStack.EMPTY);
-        helper.assertTrue(StrikeCompassItem.isTuned(tuned), "A fulgurite shard tunes the Strike Compass");
+        BlockPos holder = helper.absolutePos(new BlockPos(0, 2, 0));
+        BlockPos deposit = helper.absolutePos(new BlockPos(4, 2, 4));
+        level.setBlockAndUpdate(deposit, ModBlocks.FULGURITE.get().defaultBlockState());
+        Optional<BlockPos> found = StrikeCompassItem.nearestFulgurite(level, holder);
+        helper.assertTrue(found.isPresent() && found.get().equals(deposit), "The compass finds the fulgurite");
+
+        // Other tests log strikes in this world, so this one looks from far outside their reach.
+        BlockPos far = holder.offset(100000, 0, 0);
+        level.getChunk(far);
+        ItemStack compass = new ItemStack(ModItems.STRIKE_COMPASS.get());
+        level.setBlockAndUpdate(far.east(3), ModBlocks.FULGURITE.get().defaultBlockState());
+        StrikeCompassItem.updateTarget(compass, level, far);
+        helper.assertTrue(compass.has(ModDataComponents.COMPASS_ON_FULGURITE.get())
+                && compass.get(ModDataComponents.STRIKE_TARGET.get()).pos().equals(far.east(3)), "With no recent strike it points at fulgurite");
+        StrikeLog.record(level, far.west(20));
+        StrikeCompassItem.updateTarget(compass, level, far);
+        helper.assertTrue(!compass.has(ModDataComponents.COMPASS_ON_FULGURITE.get())
+                && compass.get(ModDataComponents.STRIKE_TARGET.get()).pos().equals(far.west(20)), "...and a strike takes over");
+        level.setBlockAndUpdate(far.east(3), Blocks.AIR.defaultBlockState());
         helper.succeed();
     }
 

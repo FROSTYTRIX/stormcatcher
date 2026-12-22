@@ -36,7 +36,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Fulgurite building set** | Polished fulgurite stairs, slab and wall; Fulgurite Bricks with stairs, slab and wall; Chiseled Fulgurite (glows); smoky, translucent Fulgurite Glass (smelt raw fulgurite) and panes. Crafting and stonecutter recipes. |
 | **Storm Collector** | Under open, rainy sky it slowly gains charge. In a thunderstorm it calls (harmless) lightning onto itself for +4. Nearby natural lightning also charges it. Glass bottle → Bottled Lightning; hammer → recharge; Static Essence → +2. Comparator output, light grows with charge, keeps its charge when mined. |
 | **Storm Array** | A Storm Collector with a **Fulgurite Lens** on top and a lightning rod on each diagonal corner: double capacity, and it calls lightning and gathers rain twice as often. |
-| **Storm Barometer** | Goes on a floor, a wall or a ceiling. Redstone 0 / 7 / 15 for clear / rain / thunder; comparators read air **pressure** (15 settled, falling as rain nears, 1 under a Tempest). Right-click for a forecast that names the storm's tier. Sneak-use reports how far away and how long ago the last nearby strike fell. |
+| **Storm Barometer** | Goes on a floor, a wall or a ceiling. Redstone 0 / 7 / 15 for clear / rain / thunder; comparators read air **pressure** (15 settled, falling as rain nears, 1 under a Tempest). Right-click for a forecast that names the storm's tier, or use it in your hand to read the wind as well. |
 | **Bottled Lightning** | Throwable (and dispensable) real lightning strike. Combine with sand to farm fulgurite. |
 | **Stormcaller Hammer** | 8 damage, 1024 durability, stores up to 5 charge. Charged hits arc to up to 4 nearby hostiles and apply Static Charge. Hitting a Static-Charged target **overloads** it. Use spends 2 charge to call lightning (48 blocks). The wielder is immune to lightning, and natural lightning fully recharges the hammer. Sneak-use: **Stormstep**, a spinning dash (1 charge). A charged hit while falling 2.5+ blocks: **Thunderclap**, a shockwave that arcs into every hostile around the target (1 more charge, harder the further you fell) and cancels your fall. |
 | **Storm Wisp** (mob) | Floats in during thunderstorms, fires Static Bolts, is healed and empowered by lightning, fades when the storm passes. Drops Static Essence. |
@@ -52,7 +52,7 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Electromagnet** | Use to switch on. Carried, it pulls loose items and experience within 8 blocks to your feet (never the items you threw away yourself). Holds 16 charge, one charge per 30 seconds of pulling. |
 | **Galvanic Pickaxe** | Iron-tier pickaxe that stores 16 charge. Mining an ore (`#c:ores`) breaks the whole connected vein, up to 32 blocks, for 1 charge (each block still wears the pickaxe). Sneak to mine one block. |
 | **Ball Lightning in a Jar** | Catch a wild Ball Lightning with a glass bottle. Uncork it and the tame orb hunts monsters for 10 seconds, then bursts, sparing players and animals. |
-| **Strike Compass** | Compass + 4 fulgurite shards. Points at the most recent lightning strike within 256 blocks (last 10 minutes); spins when there is none. |
+| **Strike Compass** | Compass + 4 fulgurite shards. Points at the most recent lightning strike within 256 blocks (last 10 minutes), or else at the nearest fulgurite within 48 blocks. Spins when there is neither. |
 | **Cloud in a Bottle** | Use a glass bottle at cloud height (y 192+) or under a Supercell/Tempest sky. Carried, it gives one extra jump in mid-air per flight (let go of jump, then press it again). The jump resets your fall, so using it near the ground means a safe landing. |
 | **Nimbus** | 4 Clouds in a Bottle → 4 blocks of solid cloud (the bottles come back). Landing on it never hurts, from any height. |
 | **Tesla Coil** | Spends storm charge zapping the nearest visible monster within 8 blocks (4 damage + Static Charge; four zaps per charge). Refuels from a touching charge source or a Leyden Jar; redstone switches it off; under a thundering sky it fires twice as fast, forks to two targets and costs nothing. Comparator output. |
@@ -105,7 +105,6 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Buried relics** | Fulgurite stubs in desert and beach sand mark suspicious sand with storm relics (shards, essence, lenses, the Storm trim template...). |
 | **Cloud Layer** | Banks of solid Nimbus drift between y 192 and 224 over the whole overworld. |
 | **Thunderpeaks** | Jagged, frozen and stony peaks draw extra lightning in every thunderstorm. |
-| **Tuned Strike Compass** | Strike Compass + fulgurite shard: it points at the nearest fulgurite within 48 blocks instead of the latest strike. |
 | **Recall** (enchantment) | Hammer and maul: a held press throws the weapon; it strikes, calls a bolt for one charge and flies back. A tap still calls lightning (or, sneaking with the maul, the barrage). |
 | **Bolt Beacons** | Ring a Tuning Fork on two beacons to link them; use one to ride a bolt to the other. One charge per 64 blocks, free under a thundering open sky. |
 | **Treadmill** | Its belt matches the pace of whoever walks forward on it, player or creature, and holds them mid-belt; anything that stops slowly rides off the back. A player walking it (or a creature kept on it) makes one charge every 3 minutes (`treadmillSecondsPerCharge`), a sprinting player twice as fast; use it (or look at it with Jade) to see the progress. |
@@ -119,7 +118,6 @@ folder, on the server and in every player's game. JEI, Jade and Patchouli are op
 | **Tesla Tower / Receiver** | Wireless charge: a tower beams up to 4 charge a second to its linked receiver within 256 blocks, losing a quarter in the air. Link them with a Tuning Fork. |
 | **Strike maps** | A filled map held in the hand marks the lightning that fell on it in the last ten minutes. |
 | **Storm Society journals** | Four lore journals (written books, translated) in storm chaser's caches and buried relics. |
-| **Storm Chart** | Map + barometer: use it to read the forecast, the wind and the last strike nearby. Meteorologists sell it. |
 | **Glassed Dunes** | Patches of desert glassed by countless strikes: scorched sand, fulgurite, glassed sandstone and fulgurite tubes. |
 | **Stormscars** | Old strike craters in meadows and plains: fulgurite and coarse dirt, charred stumps and Lichtenberg scars that never heal. |
 | **Struck tree roots** | Lightning-struck trees have fulgurite fused into the dirt beneath them. |

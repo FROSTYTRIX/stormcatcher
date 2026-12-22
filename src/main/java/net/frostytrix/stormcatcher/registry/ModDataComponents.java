@@ -64,9 +64,9 @@ public final class ModDataComponents {
                     .persistent(Unit.CODEC)
                     .networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
-    /** A Strike Compass tuned with a fulgurite shard: it points at the nearest fulgurite instead of the latest strike. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> COMPASS_TUNED =
-            DATA_COMPONENTS.registerComponentType("compass_tuned", builder -> builder
+    /** On a Strike Compass that found no recent strike: its target is the nearest fulgurite. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> COMPASS_ON_FULGURITE =
+            DATA_COMPONENTS.registerComponentType("compass_on_fulgurite", builder -> builder
                     .persistent(Unit.CODEC)
                     .networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 

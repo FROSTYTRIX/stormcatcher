@@ -107,7 +107,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.STATIC_TOME.get());
                         output.accept(ModItems.STORM_TOME.get());
                         output.accept(ModItems.PLASMA_CORE.get());
-                        output.accept(ModItems.STORM_CHART.get());
                         output.accept(ModItems.STATIC_WOOL.get());
                         output.accept(ModItems.FULGUR_LANCE.get());
                         output.accept(ModItems.STORM_SHIELD.get());

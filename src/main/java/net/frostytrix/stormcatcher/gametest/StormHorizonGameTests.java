@@ -1,5 +1,6 @@
 package net.frostytrix.stormcatcher.gametest;
 
+import net.minecraft.world.InteractionHand;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.CENTER;
 import static net.frostytrix.stormcatcher.gametest.StormcatcherGameTests.PLATFORM;
 
@@ -17,7 +18,7 @@ import net.frostytrix.stormcatcher.entity.CloudWhale;
 import net.frostytrix.stormcatcher.entity.TempestElemental;
 import net.frostytrix.stormcatcher.event.StaticSheep;
 import net.frostytrix.stormcatcher.item.ElectromagnetItem;
-import net.frostytrix.stormcatcher.item.StormChartItem;
+import net.frostytrix.stormcatcher.item.StormBarometerItem;
 import net.frostytrix.stormcatcher.network.ForecastPayload;
 import net.frostytrix.stormcatcher.recipe.InsulatingRecipe;
 import net.frostytrix.stormcatcher.recipe.LightningTransmutationRecipe;
@@ -73,7 +74,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Insulated gear, the magnetic pulse, Static Sheep, the Ionized tier, the Tempest Elemental, Tesla Towers, strike maps,
- * the Storm Society journals and the Storm Chart, the Glassed Dunes, Stormscars, struck-tree roots, static drawn to metal,
+ * the Storm Society journals and the held Storm Barometer, the Glassed Dunes, Stormscars, struck-tree roots, static drawn to metal,
  * the gathering gloom and the Cloud Whale.
  */
 @GameTestHolder(Stormcatcher.MOD_ID)
@@ -203,7 +204,7 @@ public final class StormHorizonGameTests {
     }
 
     @GameTest(template = PLATFORM)
-    public static void journalsAndTheStormChart(GameTestHelper helper) {
+    public static void journalsAndTheHeldBarometer(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         LootTable journals = level.getServer().reloadableRegistries()
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Stormcatcher.id("items/storm_society_journal")));
@@ -213,7 +214,10 @@ public final class StormHorizonGameTests {
         helper.assertTrue(content != null && content.pages().size() == 2 && content.title().raw().startsWith("Storm Society Journal"),
                 "...with two pages and its title");
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        helper.assertTrue(StormChartItem.read(level, player).size() == 3, "A Storm Chart reads forecast, wind and the last strike");
+        ItemStack barometer = new ItemStack(ModItems.STORM_BAROMETER.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, barometer);
+        helper.assertTrue(barometer.use(level, player, InteractionHand.MAIN_HAND).getResult().consumesAction()
+                && StormBarometerItem.read(level).size() == 2, "Used in the air, a barometer reads the forecast and the wind");
         helper.succeed();
     }
 

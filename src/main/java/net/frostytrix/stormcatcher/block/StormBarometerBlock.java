@@ -5,7 +5,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import net.frostytrix.stormcatcher.weather.StormFront;
-import net.frostytrix.stormcatcher.weather.StrikeLog;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -48,8 +47,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *     <li>Comparator: barometric pressure, from 15 (settled fair weather) falling as rain approaches, down to 1 under
  *     a Tempest. See {@link #pressure}.</li>
  *     <li>Right-click: the forecast, read straight from the world's weather timers, naming the storm's tier.</li>
- *     <li>Sneak-right-click: how far away and how long ago the last lightning strike within {@link #STRIKE_REPORT_RANGE}
- *     blocks fell.</li>
+ *     <li>Used in the hand ({@link net.frostytrix.stormcatcher.item.StormBarometerItem}): the forecast and the wind.</li>
  * </ul>
  */
 public class StormBarometerBlock extends HorizontalDirectionalBlock {
@@ -70,7 +68,6 @@ public class StormBarometerBlock extends HorizontalDirectionalBlock {
     private static final int MIN_FAIR_PRESSURE = 8;
     /** In fair weather, pressure rises one step for every two minutes until the next rain. */
     private static final int TICKS_PER_PRESSURE_STEP = 2400;
-    public static final double STRIKE_REPORT_RANGE = 256.0;
 
     public StormBarometerBlock(Properties properties) {
         super(properties);
@@ -203,8 +200,7 @@ public class StormBarometerBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (level instanceof ServerLevel serverLevel) {
-            player.displayClientMessage(player.isSecondaryUseActive() ? strikeReport(serverLevel, pos)
-                    : Component.translatable("block.stormcatcher.storm_barometer.reading", pressure(serverLevel), forecast(serverLevel)), true);
+            player.displayClientMessage(reading(serverLevel), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -214,15 +210,12 @@ public class StormBarometerBlock extends HorizontalDirectionalBlock {
         tooltip.add(Component.translatable("block.stormcatcher.storm_barometer.tooltip").withStyle(ChatFormatting.GRAY));
     }
 
-    /** "Last strike: N blocks away, M ago", from the {@link StrikeLog}. */
-    public static Component strikeReport(ServerLevel level, BlockPos pos) {
-        return StrikeLog.latestStrikeNear(level, pos, STRIKE_REPORT_RANGE)
-                .map(strike -> message("strike", ChatFormatting.YELLOW, (int) Math.round(Math.sqrt(strike.pos().distSqr(pos))),
-                        duration((int) Math.max(0L, level.getGameTime() - strike.gameTime()))))
-                .orElseGet(() -> message("no_strike", ChatFormatting.GRAY));
+    /** The pressure and the forecast. */
+    public static Component reading(ServerLevel level) {
+        return Component.translatable("block.stormcatcher.storm_barometer.reading", pressure(level), forecast(level));
     }
 
-    /** The forecast line, read from the world's weather timers (also used by the Storm Chart). */
+    /** The forecast line, read from the world's weather timers. */
     public static Component forecast(ServerLevel level) {
         if (!level.dimensionType().hasSkyLight() || level.dimensionType().hasCeiling()) {
             return message("forecast.none", ChatFormatting.GRAY);

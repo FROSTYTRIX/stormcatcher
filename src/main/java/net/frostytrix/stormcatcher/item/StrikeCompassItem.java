@@ -12,6 +12,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,41 +23,36 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 
 /**
  * A compass whose needle swings toward the most recent lightning strike within {@link #SEARCH_RADIUS} blocks in the last
- * ten minutes (see {@link StrikeLog}). Tuned with a fulgurite shard ({@code stormcatcher:compass_tuned}), it points at
- * the nearest fulgurite ({@code #stormcatcher:fulgurite_deposits}) within {@link #TUNED_RADIUS} blocks instead. With
- * nothing to point at, it spins like a compass in the Nether.
+ * ten minutes (see {@link StrikeLog}). Without one it points at the nearest fulgurite
+ * ({@code #stormcatcher:fulgurite_deposits}) within {@link #FULGURITE_RADIUS} blocks, and with neither it spins like a
+ * compass in the Nether.
  */
 public class StrikeCompassItem extends Item {
     public static final double SEARCH_RADIUS = 256.0;
-    public static final int TUNED_RADIUS = 48;
-    private static final int UPDATE_INTERVAL = 20;
-    private static final int TUNED_UPDATE_INTERVAL = 40;
+    public static final int FULGURITE_RADIUS = 48;
+    private static final int UPDATE_INTERVAL = 40;
 
     public StrikeCompassItem(Properties properties) {
         super(properties);
     }
 
-    public static boolean isTuned(ItemStack stack) {
-        return stack.has(ModDataComponents.COMPASS_TUNED.get());
-    }
-
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return;
-        }
-        if (isTuned(stack)) {
-            if (level.getGameTime() % TUNED_UPDATE_INTERVAL == 0) {
-                point(stack, nearestFulgurite(serverLevel, entity.blockPosition()).map(pos -> GlobalPos.of(level.dimension(), pos)).orElse(null));
-            }
-        } else if (level.getGameTime() % UPDATE_INTERVAL == 0) {
+        if (level instanceof ServerLevel serverLevel && level.getGameTime() % UPDATE_INTERVAL == 0) {
             updateTarget(stack, serverLevel, entity.blockPosition());
         }
     }
 
-    /** Points {@code stack} at the latest strike near {@code holder}, or clears it. */
+    /** Points {@code stack} at the latest strike near {@code holder}, else at the nearest fulgurite, else at nothing. */
     public static void updateTarget(ItemStack stack, ServerLevel level, BlockPos holder) {
-        point(stack, StrikeLog.latestNear(level, holder, SEARCH_RADIUS).map(pos -> GlobalPos.of(level.dimension(), pos)).orElse(null));
+        Optional<BlockPos> strike = StrikeLog.latestNear(level, holder, SEARCH_RADIUS);
+        Optional<BlockPos> target = strike.or(() -> nearestFulgurite(level, holder));
+        point(stack, target.map(pos -> GlobalPos.of(level.dimension(), pos)).orElse(null));
+        if (strike.isEmpty() && target.isPresent()) {
+            stack.set(ModDataComponents.COMPASS_ON_FULGURITE.get(), Unit.INSTANCE);
+        } else {
+            stack.remove(ModDataComponents.COMPASS_ON_FULGURITE.get());
+        }
     }
 
     private static void point(ItemStack stack, GlobalPos target) {
@@ -71,17 +67,17 @@ public class StrikeCompassItem extends Item {
     }
 
     /**
-     * The nearest fulgurite deposit within {@link #TUNED_RADIUS} blocks of {@code center}, in loaded chunks. Chunk
+     * The nearest fulgurite deposit within {@link #FULGURITE_RADIUS} blocks of {@code center}, in loaded chunks. Chunk
      * sections whose palette holds no fulgurite are skipped without looking at their blocks.
      */
     public static Optional<BlockPos> nearestFulgurite(ServerLevel level, BlockPos center) {
         BlockPos best = null;
-        double bestDistance = (double) TUNED_RADIUS * TUNED_RADIUS;
-        int chunkRadius = SectionPos.blockToSectionCoord(TUNED_RADIUS) + 1;
+        double bestDistance = (double) FULGURITE_RADIUS * FULGURITE_RADIUS;
+        int chunkRadius = SectionPos.blockToSectionCoord(FULGURITE_RADIUS) + 1;
         int centerChunkX = SectionPos.blockToSectionCoord(center.getX());
         int centerChunkZ = SectionPos.blockToSectionCoord(center.getZ());
-        int minSection = Math.max(level.getMinSection(), SectionPos.blockToSectionCoord(center.getY() - TUNED_RADIUS));
-        int maxSection = Math.min(level.getMaxSection() - 1, SectionPos.blockToSectionCoord(center.getY() + TUNED_RADIUS));
+        int minSection = Math.max(level.getMinSection(), SectionPos.blockToSectionCoord(center.getY() - FULGURITE_RADIUS));
+        int maxSection = Math.min(level.getMaxSection() - 1, SectionPos.blockToSectionCoord(center.getY() + FULGURITE_RADIUS));
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int chunkX = centerChunkX - chunkRadius; chunkX <= centerChunkX + chunkRadius; chunkX++) {
             for (int chunkZ = centerChunkZ - chunkRadius; chunkZ <= centerChunkZ + chunkRadius; chunkZ++) {
@@ -119,12 +115,7 @@ public class StrikeCompassItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         boolean tracking = stack.has(ModDataComponents.STRIKE_TARGET.get());
-        if (isTuned(stack)) {
-            tooltip.add(Component.translatable(tracking ? "item.stormcatcher.strike_compass.tuned_tracking" : "item.stormcatcher.strike_compass.tuned_idle")
-                    .withStyle(tracking ? ChatFormatting.AQUA : ChatFormatting.GRAY));
-            return;
-        }
-        tooltip.add(Component.translatable(tracking ? "item.stormcatcher.strike_compass.tracking" : "item.stormcatcher.strike_compass.idle")
-                .withStyle(tracking ? ChatFormatting.AQUA : ChatFormatting.GRAY));
+        String key = !tracking ? "idle" : stack.has(ModDataComponents.COMPASS_ON_FULGURITE.get()) ? "fulgurite" : "tracking";
+        tooltip.add(Component.translatable("item.stormcatcher.strike_compass." + key).withStyle(tracking ? ChatFormatting.AQUA : ChatFormatting.GRAY));
     }
 }

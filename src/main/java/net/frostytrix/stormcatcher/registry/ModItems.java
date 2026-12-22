@@ -14,7 +14,7 @@ import net.frostytrix.stormcatcher.item.HailstoneItem;
 import net.frostytrix.stormcatcher.item.LeydenJarItem;
 import net.frostytrix.stormcatcher.item.MagnetBootsItem;
 import net.frostytrix.stormcatcher.item.RaincloudCrownItem;
-import net.frostytrix.stormcatcher.item.StormChartItem;
+import net.frostytrix.stormcatcher.item.StormBarometerItem;
 import net.frostytrix.stormcatcher.item.StormKiteItem;
 import net.frostytrix.stormcatcher.item.StormShieldItem;
 import net.frostytrix.stormcatcher.item.StormTomeItem;
@@ -73,8 +73,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STORM_COLLECTOR = ITEMS.registerSimpleBlockItem("storm_collector",
             ModBlocks.STORM_COLLECTOR, new Item.Properties().rarity(Rarity.UNCOMMON));
 
-    public static final DeferredItem<BlockItem> STORM_BAROMETER = ITEMS.registerSimpleBlockItem("storm_barometer",
-            ModBlocks.STORM_BAROMETER);
+    public static final DeferredItem<StormBarometerItem> STORM_BAROMETER = ITEMS.registerItem("storm_barometer",
+            StormBarometerItem::new);
 
     public static final DeferredItem<BlockItem> GROUNDING_ROD = ITEMS.registerSimpleBlockItem("grounding_rod", ModBlocks.GROUNDING_ROD);
 
@@ -306,9 +306,6 @@ public final class ModItems {
     /** Ball lightning a Supercell's natural lightning fused in its jar: the heart of the Ionized tier. */
     public static final DeferredItem<Item> PLASMA_CORE = ITEMS.registerSimpleItem("plasma_core",
             new Item.Properties().rarity(Rarity.RARE));
-
-    public static final DeferredItem<StormChartItem> STORM_CHART = ITEMS.registerItem("storm_chart", StormChartItem::new,
-            new Item.Properties().stacksTo(1));
 
     public static final DeferredItem<DeferredSpawnEggItem> TEMPEST_ELEMENTAL_SPAWN_EGG = ITEMS.registerItem("tempest_elemental_spawn_egg",
             properties -> new DeferredSpawnEggItem(ModEntities.TEMPEST_ELEMENTAL, 0x1A0F33, 0xE0C8FF, properties));

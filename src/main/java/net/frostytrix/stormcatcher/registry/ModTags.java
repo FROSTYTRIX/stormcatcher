@@ -54,7 +54,7 @@ public final class ModTags {
     /** Walls Magnet Boots climb: iron and other ferrous blocks. */
     public static final TagKey<Block> MAGNETIC = TagKey.create(Registries.BLOCK, Stormcatcher.id("magnetic"));
 
-    /** What a tuned Strike Compass points at. */
+    /** What a Strike Compass points at when there is no recent strike. */
     public static final TagKey<Block> FULGURITE_DEPOSITS = TagKey.create(Registries.BLOCK, Stormcatcher.id("fulgurite_deposits"));
 
     /** Mountain peaks where any thunderstorm strikes far more often. */
